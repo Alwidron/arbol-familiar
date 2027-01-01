@@ -22,7 +22,8 @@
     6: "3× tatarabuelo/a",
     7: "4× tatarabuelo/a",
     8: "5× tatarabuelo/a",
-    9: "6× tatarabuelo/a"
+    9: "6× tatarabuelo/a",
+    10: "7× tatarabuelo/a"
   };
 
   const state = {
@@ -34,7 +35,7 @@
     history: [],
     rippleActive: false,
     rippleIds: new Set(),
-    growGen: 9,
+    growGen: 10,
     growTimer: null,
     // Pan & Zoom for radial fan chart
     tx: 0,
@@ -108,7 +109,7 @@
       const totalInGen = Math.pow(2, gen - 1);
       const slotIdx = ahn - totalInGen;
       ahnMap.set(ahn, { p, gen, slotIdx, totalInGen, childId, empty: false });
-      if (gen >= 9) continue;
+      if (gen >= 10) continue;
 
       const fAhn = ahn * 2;
       const mAhn = ahn * 2 + 1;
@@ -191,7 +192,7 @@
   const fanSvg = document.getElementById("fan-svg");
   const fanViewport = document.getElementById("fan-viewport");
 
-  const RING_RADII = [0, 74, 142, 212, 286, 366, 452, 544, 642, 742];
+  const RING_RADII = [0, 74, 142, 212, 286, 366, 452, 544, 642, 742, 842];
   const FAN_START = -225; // degrees (bottom-left to bottom-right = 270° open fan!)
   const FAN_SPAN = 270;
 
@@ -384,7 +385,7 @@
   function fitFan() {
     const rect = fanViewport.getBoundingClientRect();
     const minDim = Math.min(rect.width, rect.height);
-    const maxR = RING_RADII[Math.min(state.growGen, 9)] + 24;
+    const maxR = RING_RADII[Math.min(state.growGen, 10)] + 24;
     state.scale = +(Math.max(0.28, Math.min(1.15, (minDim * 0.48) / maxR))).toFixed(3);
     state.tx = 0;
     state.ty = rect.width <= 768 ? 10 : 30;
@@ -433,7 +434,7 @@
     if (state.growTimer) {
       clearInterval(state.growTimer);
       state.growTimer = null;
-      state.growGen = 9;
+      state.growGen = 10;
       growPill.hidden = true;
       renderFanChart();
       fitFan();
@@ -441,15 +442,15 @@
     }
     state.growGen = 1;
     growPill.hidden = false;
-    growPill.textContent = "Generación 1 de 9";
+    growPill.textContent = "Generación 1 de 10";
     renderFanChart();
     fitFan();
     state.growTimer = setInterval(() => {
       state.growGen++;
-      growPill.textContent = `Generación ${state.growGen} de 9`;
+      growPill.textContent = `Generación ${state.growGen} de 10`;
       renderFanChart();
       fitFan();
-      if (state.growGen >= 9) {
+      if (state.growGen >= 10) {
         clearInterval(state.growTimer);
         state.growTimer = null;
         setTimeout(() => { growPill.hidden = true; }, 1400);
