@@ -4,8 +4,8 @@ window.FAMILY_DATA = {
   lastUpdated: "1 ene 2027",
   stats: [
     { value: "8", label: "generaciones (hasta 1748)" },
-    { value: "16", label: "padrones manuscritos leídos" },
-    { value: "9", label: "actas civiles/eclesiásticas leídas" },
+    { value: "18", label: "padrones manuscritos leídos" },
+    { value: "13", label: "actas/quintas/hospital leídas" },
     { value: "4", label: "Registros Civiles solicitados" },
     { value: "1", label: "Archivo Diocesano enviado" },
     { value: "4", label: "colaboradores avisados en FS" }
@@ -410,15 +410,16 @@ window.FAMILY_DATA = {
       branch: "romero",
       role: "direct",
       grade: "lead",
-      lifespan: "? – ~1989",
+      lifespan: "¿Mar 1897? – ~1989",
+      birth: "Hipótesis: Mar 1897 · San Fernando (Casa #178, 1904)",
       death: "Alrededor de 1989 (memoria familiar)",
-      placesSummary: "San Fernando / Cádiz (por confirmar)",
+      placesSummary: "San Fernando · vecino de Ángela en 1904",
       father: null,
       mother: null,
       spouses: ["ORAL-AS"],
       children: ["P7BH-Q5W"],
       fsSourcesCount: 0,
-      gapReason: "Evidencia oral familiar (sin registro aún; segundo apellido «Bernal?» incierto). El literal de María del Carmen (San Fernando, 1928) lo confirmará.",
+      gapReason: "HIPÓTESIS FUERTE (sin probar aún): en el padrón de 1904 (004988691/374) «Rafael Romero Bernal» (7 años, n. mar 1897, hijo de Pedro Romero de Chiclana y María Bernal) vivía en la casa #178, LITERALMENTE al lado de «Ángeles Susino» (#177). Confirmar con el literal de 1928.",
       summary: "Abuelo materno de la madre (pista oral familiar); fallecido alrededor de 1989.",
       notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de confirmar apellido «Bernal»."],
       timeline: [{ year: "~1989", text: "Fallece alrededor de 1989.", meta: "Memoria familiar — sin acta todavía" }],
@@ -431,15 +432,16 @@ window.FAMILY_DATA = {
       branch: "romero",
       role: "direct",
       grade: "lead",
-      lifespan: "? – [?ago] 1979",
+      lifespan: "¿~1898? – [?ago] 1979",
+      birth: "Hipótesis: ~1898 · San Fernando (Casa #177, 1904)",
       death: "[?agosto] de 1979 (memoria familiar)",
-      placesSummary: "San Fernando / Cádiz (por confirmar)",
+      placesSummary: "San Fernando · Pago Herrera",
       father: null,
       mother: null,
       spouses: ["ORAL-RR"],
       children: ["P7BH-Q5W"],
       fsSourcesCount: 0,
-      gapReason: "Evidencia oral familiar (sin registro aún; mes «agosto?» incierto). El apellido «Sucino» es muy poco común y facilitará la búsqueda en Cádiz.",
+      gapReason: "HIPÓTESIS FUERTE (sin probar aún): en 1904 (004988691/374, #177) y ~1907–08 (004988690/358, Pago Herrera) aparece «Ángeles Susino / Angela Sucino Martinez» (n. ~1898, hija de Juan Sucino Lagostena, Hortelano, y Ana Martinez Vila/Vela), ¡vecina puerta con puerta de Rafael Romero Bernal! Confirmar con el literal de 1928.",
       summary: "Abuela materna de la madre (pista oral familiar); fallecida hacia agosto de 1979.",
       notes: ["Fuente: memoria familiar (1 ene 2027). Mes de fallecimiento por confirmar."],
       timeline: [{ year: "1979", text: "Fallece en [?agosto] de 1979.", meta: "Memoria familiar — sin acta todavía" }],
@@ -554,7 +556,7 @@ window.FAMILY_DATA = {
       children: ["COL-FRA-1875", "COL-LUI-1876", "P71J-YBZ", "COL-CON-1882"],
       fsSourcesCount: 8,
       hasAlert: true,
-      alertSummary: "La fuente adjunta del hospital de Jerez de 1869 lleva la nota «Padres Vicente y Ana? Escrito como Romero» — posible homónimo que debe verificarse antes de fiarse.",
+      alertSummary: "AUDITORÍA 1868–1874 COMPLETADA: el hospital de 1869 (Vicente y Ana, Carrero, de Jerez) y Quintas 1874 #4 (Calle Molineros) son de «Romero», NO Roncero; Quintas 1868 (Calle Molineros 24) probablemente también. Los Barrios tiene 0 libros en el catálogo de FS.",
       gapReason: "Sin padres añadidos en el árbol. Su defunción (1899–1904) no está indexada en FamilySearch (solo 36 defunciones indexadas en todo San Fernando); solicitada al Registro Civil.",
       summary: "Natural de Los Barrios, pasó por Jerez (quintas 1868/1874) y se mudó a San Fernando hacia 1880–81 como empleado.",
       notes: [
@@ -1165,10 +1167,16 @@ window.FAMILY_DATA = {
       detail: "Tendría 12 años al nacer Juan Rodríguez de Avalo (GZVC-663). Probablemente nació ~10 años antes; conviene abrir las 8 fuentes adjuntas en FamilySearch."
     },
     {
-      title: "Hospital de Jerez 1869 en Francisco Roncero Ortega (G4H8-HZW)",
-      status: "alert",
-      statusLabel: "Revisar homónimo",
-      detail: "La nota adjunta indica «Padres Vicente y Ana? Escrito como Romero. Alta por oftalmia Granulosa». Comprobar si es otro hombre antes de darlo por bueno."
+      title: "Vecinos puerta con puerta en 1904: Rafael Romero Bernal × Ángela Sucino",
+      status: "probable",
+      statusLabel: "Gran pista",
+      detail: "Padrón de San Fernando 1904 (004988691/374): Casa #177 = Juan Susino Lagostena (Hortelano) + Ana Martinez Vila + Ángeles (6, n. 1898); Casa #178 = Pedro Romero (Chiclana) + María Bernal + Rafael Romero Bernal (7, n. mar 1897). Confirmar con literal de 1928."
+    },
+    {
+      title: "Quintas 1868/1874 y hospital 1869 en Francisco Roncero Ortega",
+      status: "resolved",
+      statusLabel: "Descartados",
+      detail: "1869 hospital (100604070/276: Romero, de Jerez, padres Vicente y Ana, Carrero) y 1874 #4 (004496972/138: Romero, Calle Molineros) son homónimos. 1868 #1 (Calle Molineros 24) probablemente también. Los Barrios y Chiclana tienen 0 libros en el catálogo de FS."
     },
     {
       title: "Huecos de indexación confirmados con controles",
@@ -1184,6 +1192,7 @@ window.FAMILY_DATA = {
     { canonical: "Romualdo", seen: "Roumaldo (1894, 1912 idx) · Ramualdo (1914–19 idx)", note: "Metátesis habitual en índices" },
     { canonical: "Terán", seen: "Tesan Trujillo (1889–90 idx!) · Feran (~1909) · Veran (1907–09) · Torres (1914!)", note: "Casi invisible sin búsquedas flexibles" },
     { canonical: "Pastoriza", seen: "Castorena (1899 idx) · Parbula (1852 civil idx)", note: "Muy deformado por OCR/indexación" },
+    { canonical: "Sucino", seen: "Susino (1904 tinta!) · Sucino (~1907–08 tinta)", note: "Variante s/c habitual en San Fernando" },
     { canonical: "Ábalos", seen: "Abalos · Avalo · de Avalo · Abalo", note: "Variaciones ortográficas del siglo XIX" },
     { canonical: "Estudillo", seen: "Aparece en Ana Terán Estudillo y Ana/Carmen Sánchez Estudillo", note: "Posible parentesco o mismo entorno local" }
   ],
