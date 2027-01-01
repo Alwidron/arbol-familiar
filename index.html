@@ -26,12 +26,17 @@
         </div>
         <div>
           <p class="eyebrow">Edición pública sin personas vivas · metodología <em>paper-trail</em></p>
-          <h1>Árbol Familiar · Vidal – Muñoz – Roncero – Romero</h1>
+          <h1><span class="title-desktop">Árbol Familiar · Vidal – Muñoz – Roncero – Romero</span><span class="title-mobile">Árbol Familiar</span></h1>
         </div>
       </div>
 
       <div class="header-actions">
         <span class="updated-pill" id="last-updated">Actualizado: 1 ene 2027</span>
+        <button type="button" class="icon-btn mobile-only" id="mobile-controls-toggle" aria-expanded="false" aria-controls="search-wrap" aria-label="Buscar y filtrar" title="Buscar y filtrar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
           <span class="theme-icon-light" aria-hidden="true">☾</span>
           <span class="theme-icon-dark" aria-hidden="true">☀</span>
@@ -43,13 +48,13 @@
 
     <nav class="toolbar" aria-label="Vistas y filtros">
       <div class="tabs" role="tablist" aria-label="Secciones del archivo">
-        <button type="button" role="tab" class="tab-btn active" data-view="tree" aria-selected="true" id="tab-tree">Árbol interactivo</button>
-        <button type="button" role="tab" class="tab-btn" data-view="generations" aria-selected="false" id="tab-generations">Por generaciones</button>
-        <button type="button" role="tab" class="tab-btn" data-view="audit" aria-selected="false" id="tab-audit">Alertas y pistas</button>
-        <button type="button" role="tab" class="tab-btn" data-view="requests" aria-selected="false" id="tab-requests">Solicitudes enviadas</button>
+        <button type="button" role="tab" class="tab-btn active" data-view="tree" aria-selected="true" id="tab-tree"><span class="tab-label-desktop">Árbol interactivo</span><span class="tab-label-mobile">Árbol</span></button>
+        <button type="button" role="tab" class="tab-btn" data-view="generations" aria-selected="false" id="tab-generations"><span class="tab-label-desktop">Por generaciones</span><span class="tab-label-mobile">Lista</span></button>
+        <button type="button" role="tab" class="tab-btn" data-view="audit" aria-selected="false" id="tab-audit"><span class="tab-label-desktop">Alertas y pistas</span><span class="tab-label-mobile">Alertas</span></button>
+        <button type="button" role="tab" class="tab-btn" data-view="requests" aria-selected="false" id="tab-requests"><span class="tab-label-desktop">Solicitudes enviadas</span><span class="tab-label-mobile">Envíos</span></button>
       </div>
 
-      <div class="search-wrap">
+      <div class="search-wrap" id="search-wrap">
         <label for="search-input" class="sr-only">Buscar antepasado, ID, pueblo u oficio</label>
         <input type="search" id="search-input" placeholder="Buscar nombre, ID, pueblo, oficio… (/)" autocomplete="off" />
       </div>
@@ -102,6 +107,11 @@
             <div class="tree-columns" id="tree-columns"></div>
           </div>
         </div>
+      </div>
+      <div class="mobile-zoom-fab mobile-only" aria-label="Zoom del árbol">
+        <button type="button" class="icon-btn sm" id="m-zoom-out" aria-label="Alejar árbol">−</button>
+        <button type="button" class="text-btn sm" id="m-zoom-reset">Ajustar</button>
+        <button type="button" class="icon-btn sm" id="m-zoom-in" aria-label="Acercar árbol">+</button>
       </div>
       <p class="tree-hint">Pulsa cualquier persona para abrir la ficha detallada de su vida, cronología de padrones, fuentes originales y enlaces a sus familiares.</p>
     </section>
