@@ -460,7 +460,7 @@ html, body {
   .hide-xs { display: none; }
   .float-bottom-left { left: 8px; right: 8px; bottom: 8px; max-width: none; }
   .dock-pill { justify-content: space-between; width: 100%; }
-  .dock-btn { padding: 7px 9px; font-size: 0.76rem; }
+  .dock-btn { padding: 7px 6px; font-size: 0.72rem; }
   .float-bottom-right { bottom: 60px; right: 10px; }
   .person-card {
     top: auto; left: 8px; right: 8px; bottom: 8px;
