@@ -258,20 +258,40 @@
     applyZoom();
   });
   document.getElementById("zoom-out").addEventListener("click", () => {
-    state.zoom = Math.max(0.55, +(state.zoom - 0.1).toFixed(2));
+    state.zoom = Math.max(0.45, +(state.zoom - 0.1).toFixed(2));
     applyZoom();
   });
-  document.getElementById("zoom-reset").addEventListener("click", () => {
+  function fitTree() {
     const scroller = document.getElementById("tree-scroll");
     const columns = document.getElementById("tree-columns");
     if (scroller && columns && columns.scrollWidth > 0) {
-      const fit = Math.min(1, Math.max(0.55, (scroller.clientWidth - 40) / columns.scrollWidth));
+      const pad = window.innerWidth <= 720 ? 24 : 40;
+      const fit = Math.min(1, Math.max(0.45, (scroller.clientWidth - pad) / columns.scrollWidth));
       state.zoom = +fit.toFixed(2);
     } else {
       state.zoom = 1;
     }
     applyZoom();
-  });
+  }
+  document.getElementById("zoom-reset").addEventListener("click", fitTree);
+
+  // Mobile floating zoom pill
+  const mZoomIn = document.getElementById("m-zoom-in");
+  const mZoomOut = document.getElementById("m-zoom-out");
+  const mZoomReset = document.getElementById("m-zoom-reset");
+  if (mZoomIn) mZoomIn.addEventListener("click", () => { state.zoom = Math.min(1.4, +(state.zoom + 0.12).toFixed(2)); applyZoom(); });
+  if (mZoomOut) mZoomOut.addEventListener("click", () => { state.zoom = Math.max(0.45, +(state.zoom - 0.12).toFixed(2)); applyZoom(); });
+  if (mZoomReset) mZoomReset.addEventListener("click", fitTree);
+
+  // Mobile search/filter collapsible toggle
+  const mobileToggle = document.getElementById("mobile-controls-toggle");
+  if (mobileToggle) {
+    mobileToggle.addEventListener("click", () => {
+      const open = document.body.classList.toggle("mobile-controls-open");
+      mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) document.getElementById("search-input").focus();
+    });
+  }
 
   // Render Generations & Collaterals view
   function renderGenerations() {
