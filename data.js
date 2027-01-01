@@ -5,7 +5,7 @@ window.FAMILY_DATA = {
   stats: [
     { value: "8", label: "generaciones (hasta 1748)" },
     { value: "22", label: "padrones manuscritos leídos" },
-    { value: "13", label: "actas/quintas/hospital leídas" },
+    { value: "19", label: "actas/quintas/notaría leídas" },
     { value: "4", label: "Registros Civiles solicitados" },
     { value: "1", label: "Archivo Diocesano enviado" },
     { value: "4", label: "colaboradores avisados en FS" }
@@ -812,18 +812,36 @@ window.FAMILY_DATA = {
       role: "direct",
       grade: "gap",
       lifespan: "1788 – fallecido",
-      birth: "1788 · Madrid, España (Propietario — confirmado 1848 img 611)",
+      birth: "1788 · Madrid (confirmado «natural de Madrid» en 1848 img 611)",
       death: "Fallecido (sin fecha/lugar)",
-      placesSummary: "Madrid → San Fernando",
+      occupation: "Calafate en el Arsenal de la Carraca (1846) · Propietario (1848)",
+      placesSummary: "Madrid → San Fernando · Calafate / Propietario",
       father: null, mother: null,
       spouses: ["GWJB-9MH"],
       children: ["GWJB-MRP", "COL-FVS-1835"],
       fsSourcesCount: 0,
-      gapReason: "0 fuentes y sin padres. Confirmar su procedencia madrileña con el matrimonio de Juan (1846) o actas parroquiales de San Fernando.",
-      summary: "Único antepasado registrado fuera de Andalucía (Madrid, 1788).",
-      notes: ["Última edición visible en FS: 8 ago 2020."],
-      timeline: [{ year: "1788", text: "Nace en Madrid (según árbol FS).", meta: "0 fuentes" }],
-      sources: []
+      hasAlert: true,
+      alertSummary: "GRAN PISTA (2 sep 1814, Poder especial 005413929/884): «Francisco Vidal», casado en San Fernando, hermano de Manuel Vidal e hijo del difunto D. Antonio Vidal, reclama 500 pesos sobre una casa en Calle de la Cruz Verde, Madrid. Falta confirmar que es el mismo esposo de Josefa Soler.",
+      gapReason: "Confirmado «natural de Madrid» (1848) y «Calafate en la Carraca» (1846). Falta confirmar si el Francisco Vidal del Poder de 1814 (padre D. Antonio Vidal) es el mismo hombre que casó con Josefa Soler.",
+      summary: "Calafate del Arsenal de la Carraca y Propietario, natural de Madrid; con una extraordinaria pista notarial de 1814 (Calle de la Cruz Verde, Madrid).",
+      notes: [
+        "En 1846 (bautismo de Miguel José, img 244) figura como «Calafate en dicho Arsenal de la Carraca»; en 1848 (img 611) como «Propietario natural de Madrid»; en 1849 (img 689) como natural de San Fernando.",
+        "Hijos conocidos: Juan (~1821–51), Mª Cristina (1832, m. Valentin Carrillo) y Francisco (1835, Matriculado de Mar en 1855 y 1858)."
+      ],
+      timeline: [
+        { year: "1788", text: "Nace en Madrid (según árbol FS y acta de 1848).", meta: "DGS 004988696/611" },
+        { year: "1814", text: "HIPÓTESIS FUERTE (2 sep): otorga Poder especial en San Fernando a su hermano Manuel Vidal como únicos herederos de D. Antonio Vidal (legado en Calle de la Cruz Verde, Madrid).", meta: "DGS 005413929, imgs 884–887 (no nombra esposa — por confirmar!)" },
+        { year: "1846", text: "Abuelo paterno de Miguel José (2 jun 1846): «Calafate en dicho Arsenal de la Carraca».", meta: "DGS 004988696, imgs 244–245" },
+        { year: "1848", text: "Abuelo paterno de Ramón Francisco (16 feb 1848): «Propietario natural de Madrid».", meta: "DGS 004988696, img 611" },
+        { year: "1855–58", text: "Mencionado en las Quintas/Matrícula de Mar de su hijo Francisco Vidal Soler («h.o de otro y Josefa Soler»).", meta: "DGS 004995361/157 y 004995365/435" }
+      ],
+      sources: [
+        { title: "Poder especial 2 sep 1814 (pista padre D. Antonio Vidal)", cite: "DGS 005413929, imgs 884–887 · Calle de la Cruz Verde, Madrid", url: "https://www.familysearch.org/ark:/61903/3:1:3QS7-89MF-WFDN?view=fullText&keywords=Francisco%20Vidal%2CMadrid&searchForm=advanced&lang=en" },
+        { title: "Bautismo nieto Miguel José (7 jun 1846)", cite: "DGS 004988696, imgs 244–245 · Calafate en la Carraca", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG2-928B?view=fullText&keywords=Francisco+Vidal%2CSoler%2CSan+Fernando%2CC%C3%A1diz&searchForm=advanced&lang=en" },
+        { title: "Nacimiento nieto Ramón Francisco (16 feb 1848)", cite: "DGS 004988696, img 611 · Propietario natural de Madrid", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRG2-SS2N?wc=QD7V-CVB%3A377115001%2C377115002%2C377705201%26cc%3D2015325&cc=2015325&lang=en&i=800" },
+        { title: "Bautismo nieto Francisco de Asís (nov 1849)", cite: "DGS 004988697, img 689 · Parroquia Castrense", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRGM-9GL4?view=fullText&keywords=Francisco+Vidal%2CSoler%2CSan+Fernando%2CC%C3%A1diz&searchForm=advanced&lang=en&groupId=M94X-QQP" },
+        { title: "Quinta 1855 / Matrícula 1858 (hijo Francisco)", cite: "DGS 004995361/157 y 004995365/435", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRY6-SDW2?view=fullText&keywords=Francisco+Vidal%2CSoler%2CSan+Fernando&searchForm=advanced&lang=en" }
+      ]
     },
     {
       id: "GWJB-9MH",
@@ -1229,7 +1247,7 @@ window.FAMILY_DATA = {
     { town: "Morón de la Frontera (Sevilla)", who: "Mª Encarnación García Aguilar (1778)" },
     { town: "Estepa (Sevilla)", who: "Francisco Rodríguez Honorato (esposo de Luisa)" },
     { town: "Sevilla", who: "Domingo Pastoriza, Luisa Guizado, Benita (1819), Juana Vidal Benzo († 1885)" },
-    { town: "Madrid", who: "Francisco Vidal (1788, por verificar)" }
+    { town: "Madrid", who: "Francisco Vidal (1788, confirmado 1848; pista 1814 Calle de la Cruz Verde, D. Antonio Vidal)" }
   ],
 
   requests: [
