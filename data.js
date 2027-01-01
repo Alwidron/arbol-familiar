@@ -1563,5 +1563,209 @@ window.FAMILY_DATA = {
     { target: "colaborador FS (FamilySearch)", channel: "Chat privado FS", date: "1 ene 2027", status: "Enviado · respuestas activas", detail: "Confirmación del enlace Margarita Benzo × Francisco Vidal Soler (GWJB-998, 1865) y defunción de Juana (1885)." },
     { target: "colaborador FS (FamilySearch)", channel: "Chat privado FS", date: "1 ene 2027", status: "Enviado · respuestas activas", detail: "Hallazgos sobre Rafael (hijo de Luisa), Romualdo (1881 vs 1900) y homónimo hospital Jerez 1869." },
     { target: "colaborador FS (FamilySearch)", channel: "Chat privado FS", date: "1 ene 2027", status: "Enviado · respuestas activas", detail: "Mismos hallazgos y consulta sobre actas de 1900 / matrimonio de Romualdo." }
+  ],
+
+  // 9 real cropped manuscript scans (1814–1924) stored locally in assets/docs/
+  artifacts: [
+    {
+      id: "doc-1814-poder",
+      year: 1814,
+      dateLabel: "2 sep 1814",
+      title: "Poder especial de Don Francisco Vidal (Calle de la Cruz Verde, Madrid)",
+      place: "San Fernando → Madrid",
+      cite: "DGS 005413929 · Testamentos San Fernando 1813–1814 · Imgs 884–887 · ARK 3QS7-89MF-WFDN",
+      img: "assets/docs/doc-1814-poder-vidal.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:3QS7-89MF-WFDN?view=fullText&keywords=Francisco%20Vidal%2CMadrid&searchForm=advanced&lang=en",
+      branch: "vidal",
+      grade: "lead",
+      peopleIds: ["GWJY-BH3", "LEAD-AV-1814", "COL-MVD-1814"],
+      whyItMatters: "Pista notarial más antigua de la rama Vidal: nombra a su padre difunto D. Antonio Vidal, a su hermano Manuel Vidal y un legado de 500 pesos fuertes sobre una casa en Madrid.",
+      transcription: "«Sello Quarto, Quarenta Maravedís, Año de Mil Ochocientos Catorce... Don Francisco Vidal, Soldado del cuerpo de Voluntarios distinguidos de esta Ciudad, de estado casado, y Vecino de ella... siendo yo y Manuel Vidal, mi hermano, únicos herederos del citado nuestro Padre D. Antonio Vidal... quinientos pesos fuertes señalados en una casa... sita en la Calle de la Cruz Verde de la Villa y Corte de Madrid...» (Firmado: Francisco Vidal)."
+    },
+    {
+      id: "doc-1841-sebastiana",
+      year: 1841,
+      dateLabel: "24 may 1841",
+      title: "Defunción civil de Sebastiana Romero García (prueba Gen 9)",
+      place: "Jerez de la Frontera, Cádiz",
+      cite: "DGS 005158455 · Defunciones 1841–42 · Libro 76, Núm. 302 · Img 154/647 · ARK QLYZ-LNQK",
+      img: "assets/docs/doc-1841-sebastiana-romero.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9YTB-S9NM?view=explore&action=view&cc=2015325",
+      branch: "roncero",
+      grade: "proven",
+      peopleIds: ["GZ71-XYD", "GY6T-2KH", "GY6T-KWZ"],
+      whyItMatters: "Documento primario más antiguo que prueba directamente la Generación 9: Sebastián Romero y Francisca García, naturales de Jerez, profesión Campo.",
+      transcription: "«Su enfermedad: tisis pulmonar · Testamento: no lo hizo · Vivía en: la Calle de la Merced nº 20 · Se ha enterrado en: el Cementerio general · Padres: Sebastián Romero y Franca. García · Pueblo de su naturaleza: ambos de esta Ciud. · Provincia: Cádiz · Su profesión: Campo»."
+    },
+    {
+      id: "doc-1846-boda-vidal",
+      year: 1846,
+      dateLabel: "Abr 1846",
+      title: "Matrimonio de Juan Vidal Soler y Margarita Benzo García",
+      place: "San Fernando, Cádiz (Parroquia Castrense)",
+      cite: "DGS 004988696 · Estado civil 1845–48 · Imgs 220–221/773 · ARK 33SQ-GRG2-91PC",
+      img: "assets/docs/doc-1846-boda-vidal-benzo.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRG2-91PC?view=fullText&action=view&cc=2015325",
+      branch: "vidal",
+      grade: "proven",
+      peopleIds: ["GWJB-MRP", "GWJY-BJ4", "GWJY-BH3", "GWJB-9MH", "GQTR-62T", "GQTR-8XL"],
+      whyItMatters: "Prueba a los 4 padres en tinta original, confirma que padre e hijo eran Calafates en el Arsenal de la Carraca y corrige la edad de Margarita a 20 años (~1826).",
+      transcription: "«Juan Vidal, natural y vecino de esta Ciudad, Calafate en el Arsenal de la Carraca, hijo legítimo de Fran.co Vidal Calafate y de Josefa Soler... contrae Matrimonio con Margarita Venzo... hija legítima de Nicolás Venzo, Pintor y de María de la Encarnación García... de edad de veinte y cinco él y ella de veinte»."
+    },
+    {
+      id: "doc-1846-boda-pastoriza",
+      year: 1846,
+      dateLabel: "15 ago 1846",
+      title: "Matrimonio de Domingo Rodríguez y Benita Pastoriza",
+      place: "Jerez de la Frontera (Parroquia de San Marcos)",
+      cite: "DGS 005586097 · Matrimonios Libro 41 · Img 135/246 · ARK 3QS7-89S6-66WX",
+      img: "assets/docs/doc-1846-boda-rodriguez-pastoriza.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:3QS7-89S6-66WX?view=explore&action=view&cc=2015325",
+      branch: "roncero",
+      grade: "proven",
+      peopleIds: ["LDQ1-HTJ", "LDQ1-CQT", "G2L2-MZJ", "G2L2-6Z4", "LDQ1-CH7", "LDQ1-CCK"],
+      whyItMatters: "Prueba a los 4 padres (Gen 7) y corrige un error clave del árbol: Benita Pastoriza, Domingo Pastoriza y Luisa Guisado eran naturales de Jerez de la Frontera, NO de Sevilla.",
+      transcription: "«Domingo Rodríguez, natural de esta de Jerez, edad 24 años, del Campo... con Benita Pastoriza, natural de esta de Jerez, edad 27 años... Padres del contrayente: Manuel Rodríguez (del Campo) y Mariana Ávalos. Padres de la contrayente: Domingo Pastoriza (Jerez, Campo) y Luisa Guisado»."
+    },
+    {
+      id: "doc-1848-nacimiento-ramon",
+      year: 1848,
+      dateLabel: "16 feb 1848",
+      title: "Nacimiento civil de Ramón Francisco Vidal Benzo",
+      place: "San Fernando, Cádiz",
+      cite: "DGS 004988696 · Estado civil 1845–48 · Img 611/773 · ARK 33SQ-GRG2-SS2N",
+      img: "assets/docs/doc-1848-nacimiento-ramon-vidal.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRG2-SS2N?wc=QD7V-CVB%3A377115001%2C377115002%2C377705201%26cc%3D2015325&cc=2015325&lang=en&i=800",
+      branch: "vidal",
+      grade: "proven",
+      peopleIds: ["GWJB-MYX", "GWJB-MRP", "GWJY-BJ4", "GWJY-BH3", "GWJB-9MH"],
+      whyItMatters: "Prueba la filiación de Ramón Francisco Vidal Benzo y confirma en tinta que su abuelo paterno Francisco Vidal era «Propietario, natural de Madrid».",
+      transcription: "«Ramón Francisco que nació en 16 [feb 1848] a las 2 de la madrugada, hijo legítimo de Juan Vidal Calafate del Arsenal de la Carraca y de Margarita Benzo... Abuelos Paternos: Francisco Vidal, Propietario natural de Madrid, y Josefa Soler natural de S. Fernando»."
+    },
+    {
+      id: "doc-1885-rodriguez-la",
+      year: 1885,
+      dateLabel: "1885–1886",
+      title: "Padrón de San Fernando — Casa nº 3 y 4 (padres de María Lá Brenes)",
+      place: "San Fernando, Cádiz",
+      cite: "DGS 004988687 · Padrón 1885–86 · Folio 92, Img 489/985 · ARK KNL9-J6Y",
+      img: "assets/docs/doc-1885-padron-rodriguez-la.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RLT-6YY?view=explore&cc=2015325",
+      branch: "roncero",
+      grade: "probable",
+      peopleIds: ["P71G-YT3", "P71P-44D", "SF-SLB", "SF-GBB", "COL-MRL-1885"],
+      whyItMatters: "Descubrió una generación entera nueva (Gen 6): Francisco Rodríguez Fernández y María Lá Brenes vivían recién casados en la misma Casa nº 3 y 4 que Santiago Lá Baronil y Gerónima Brenes Barea.",
+      transcription: "«Casa 3 y 4: Fran.co Rodríguez Fernández, 27, S. Fernando, Casado, Jornalero, Si · María Lá Brenes, 25, Casada, Si · Manuel Rodríguez Lá, 2 meses» (inmediatamente debajo de Santiago Lá Baronil, 50, y Gerónima Brenes Barea, 44)."
+    },
+    {
+      id: "doc-1904-vidal-teran",
+      year: 1904,
+      dateLabel: "1904",
+      title: "Padrón de San Fernando — Calle Constitución nº 260 («Belizón» y Medina)",
+      place: "San Fernando, Cádiz",
+      cite: "DGS 004988692 · Caja 104 · Img 549/981 · ARK KNL7-VKK / KNL7-VKL",
+      img: "assets/docs/doc-1904-padron-vidal-teran.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRGV-S9R4?view=index&cc=2015325&lang=fr",
+      branch: "vidal",
+      grade: "probable",
+      peopleIds: ["GWJB-MYX", "P71J-V39", "P71J-8NC"],
+      whyItMatters: "Confirma que Ana Terán Estudillo nació en Medina Sidonia (30 años de residencia en San Fernando), el oficio Barquero de padre e hijo, y la curiosa mutación de «Benzo» a «Belizón» en la tinta.",
+      transcription: "«Calle Constitución #260: Ramón Vidal Belizón, 58, S. Fernando, Barquero, no · Ana Terán Estudillo, 41, Medina, 30 años res., no · Juan Vidal Terán, 20, S. Fernando, Soltero, Barquero»."
+    },
+    {
+      id: "doc-1914-vidal-sanchez",
+      year: 1914,
+      dateLabel: "1914",
+      title: "Padrón de San Fernando — Carmen Sánchez Estudillo y Encarnación",
+      place: "San Fernando, Cádiz",
+      cite: "DGS 004988694 · Padrón 1914–19 · Folio 7, Img 363/1050 · ARK KNLW-PZC",
+      img: "assets/docs/doc-1914-padron-vidal-sanchez.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RGQ-SS59?view=index&lang=fr",
+      branch: "vidal",
+      grade: "probable",
+      peopleIds: ["P71J-8NC", "P71G-PMX", "COL-ENC-1914"],
+      whyItMatters: "Zanjó la confusión del árbol (Ana vs Carmen Sánchez Estudillo) y descubrió a Encarnación Vidal Sánchez (n. 1 abr 1914), hermana mayor de José Vidal Sánchez.",
+      transcription: "«Juan Vidal Terán, 28, S. Fdo, Barquero, si|si · Carmen Sánchez Estudillo, 25, S. Fdo, no|no · Encarnación Vidal Sánchez, nacida 1º Abril 914»."
+    },
+    {
+      id: "doc-1919-munoz-ramos",
+      year: 1919,
+      dateLabel: "1919–1924",
+      title: "Padrón de San Fernando — Calle Constitución nº 302 (Muñoz / Ramos)",
+      place: "San Fernando, Cádiz",
+      cite: "DGS 004988705 · Caja 107 · Img 83/965 · ARK KNL4-26L",
+      img: "assets/docs/doc-1919-padron-munoz-ramos.jpg",
+      url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG1-CW8?view=explore&action=view&lang=en&groupId=TH-1951-23187-19691-36",
+      branch: "munoz",
+      grade: "probable",
+      peopleIds: ["ORAL-MM", "ORAL-LR", "COL-ISA-MUN"],
+      whyItMatters: "Localizó el hogar de los bisabuelos Muñoz–Ramos: coincide el oficio de Barbero, Leonor Ramos (Chiclana) y la hermana mayor Isabel (3 años, Chiclana), anotado en tinta como «Pascual Muñoz».",
+      transcription: "«Calle Constitución #302: Pascual Muñoz, 30, S. Fern.do, Casado, Barbero, No/No · Leonor Ramos, 35, Chiclana, s/c, No/No · Isabel Muñoz, 3, Chiclana»."
+    }
+  ],
+
+  // Animated migration map coordinates (mapped cleanly to our stylized Iberia + Liguria SVG projection)
+  migrations: [
+    { year: 1725, from: "Jerez de la Frontera", to: "Jerez de la Frontera", x1: 235, y1: 358, x2: 235, y2: 358, branch: "roncero", label: "Sebastián Romero y Francisca García (Gen 9 probada, Jerez)" },
+    { year: 1748, from: "Savona (Liguria, Italia)", to: "Sanlúcar de Barrameda", x1: 790, y1: 112, x2: 210, y2: 352, branch: "vidal", label: "Francisco Benzo (pista de Savona → Bahía de Cádiz)" },
+    { year: 1768, from: "Sanlúcar de Barrameda", to: "San Fernando", x1: 210, y1: 352, x2: 218, y2: 384, branch: "vidal", label: "Nicolás Benzo Vázquez (Pintor) se asienta en San Fernando" },
+    { year: 1778, from: "Morón de la Frontera", to: "San Fernando", x1: 292, y1: 326, x2: 218, y2: 384, branch: "vidal", label: "Mª de la Encarnación García Aguilar (Morón → San Fernando)" },
+    { year: 1788, from: "Madrid", to: "San Fernando", x1: 355, y1: 178, x2: 218, y2: 384, branch: "vidal", label: "Francisco Vidal (natural de Madrid → Calafate en la Carraca)" },
+    { year: 1849, from: "Los Barrios", to: "Jerez de la Frontera", x1: 274, y1: 405, x2: 235, y2: 358, branch: "roncero", label: "Francisco Roncero Ortega (Los Barrios → Jerez)" },
+    { year: 1875, from: "Medina Sidonia", to: "San Fernando", x1: 256, y1: 386, x2: 218, y2: 384, branch: "vidal", label: "Ana e Isabel Terán Estudillo (Medina Sidonia → San Fernando)" },
+    { year: 1881, from: "Jerez de la Frontera", to: "San Fernando", x1: 235, y1: 358, x2: 218, y2: 384, branch: "roncero", label: "Francisco Roncero y Concepción Rodríguez Pastoriza se mudan a Calle Real #1" },
+    { year: 1885, from: "San Fernando", to: "Sevilla", x1: 218, y1: 384, x2: 252, y2: 308, branch: "vidal", label: "Juana Vidal Benzo († 15 mar 1885, Hospital Central de la Sangre)" },
+    { year: 1919, from: "Chiclana de la Frontera", to: "San Fernando", x1: 229, y1: 396, x2: 218, y2: 384, branch: "munoz", label: "Leonor Ramos y Manuel/Pascual Muñoz (Barbero) en C/ Constitución #302" },
+    { year: 1926, from: "Chiclana de la Frontera", to: "Cádiz", x1: 229, y1: 396, x2: 204, y2: 382, branch: "munoz", label: "Manuela Muñoz Ramos (n. Chiclana 1926 · † Cádiz 2005)" },
+    { year: 2004, from: "San Fernando", to: "Puerto Real", x1: 218, y1: 384, x2: 226, y2: 374, branch: "roncero", label: "Francisco de Paula Roncero Rodríguez (San Fernando → Puerto Real)" }
+  ],
+
+  // Narrative book chapters for the Story ("Historia") view
+  chapters: [
+    {
+      num: "Capítulo I",
+      title: "De Madrid al Arsenal de la Carraca: los Vidal y los Benzo",
+      span: "1748 – 1990",
+      branch: "vidal",
+      docId: "doc-1848-nacimiento-ramon",
+      paragraphs: [
+        "La rama paterna se ancla en el mar y en los astilleros de la Bahía de Cádiz. En el siglo XVIII, según el árbol familiar, Francisco Benzo habría llegado desde Savona (Liguria, Italia) a Sanlúcar de Barrameda —una ruta clásica de la colonia genovesa en Andalucía—. Su hijo Nicolás Benzo Vázquez, pintor de oficio, se casó con la moronense María de la Encarnación García Aguilar y formó una gran familia en San Fernando.",
+        "Al mismo tiempo, desde la Villa y Corte de Madrid llegó Francisco Vidal (n. ~1788), a quien las actas originales retratan con tres oficios sucesivos: Calafate en el Arsenal de la Carraca (1846), Propietario (1848) y Albañil (1852). En 1814 aparece en San Fernando una fascinante pista notarial: Don Francisco Vidal, casado, y su hermano Manuel Vidal firman un poder como únicos herederos de su difunto padre D. Antonio Vidal para cobrar 500 pesos fuertes sobre una casa en la madrileña Calle de la Cruz Verde.",
+        "Su hijo Juan Vidal Soler heredó el oficio de calafate y carpintero en la Carraca y casó en abril de 1846 con Margarita Benzo García, pero murió joven en 1851 de tisis pulmonar en el Patio de Picolo. Su hijo Ramón Francisco Vidal Benzo (1848) y su nieto Juan Vidal Terán (1884) continuaron vinculados a la bahía como barqueros; Juan aprendió a leer y escribir de adulto, se casó con Carmen Sánchez Estudillo y fueron padres de Encarnación (1914) y de José Vidal Sánchez (1919–1990)."
+      ]
+    },
+    {
+      num: "Capítulo II",
+      title: "Tierra de campiña y empleados: los Roncero, Pastoriza y Lá",
+      span: "1725 – 2004",
+      branch: "roncero",
+      docId: "doc-1841-sebastiana",
+      paragraphs: [
+        "El rastro documentado más antiguo del archivo familiar nos lleva a la campiña de Jerez de la Frontera hacia 1725: allí nacieron Sebastián Romero y Francisca García, trabajadores del campo cuya hija Sebastiana Romero García vivió cerca de noventa años (1751–1841) en la Calle de la Merced nº 20. Su nieta y biznietos enlazaron con la familia de Domingo Pastoriza y Luisa Guisado —a quienes las actas originales de 1846 y 1852 devolvieron su verdadero origen jerezano frente al error «Sevilla» del árbol.",
+        "En 1881, María de la Concepción Rodríguez Pastoriza y su marido Francisco Roncero Ortega (natural de Los Barrios, empleado) se instalaron en la Calle Real nº 1 de San Fernando. Allí nació Romualdo Roncero Rodríguez el 22 de mayo de 1881, estudiante alfabetizado que casó con Rosario Rodríguez Lá —hija de jornaleros alfabetizados y nieta de Santiago Lá Baronil y Gerónima Brenes Barea, descubiertos en la Casa nº 3 y 4 del padrón de 1885–1886."
+      ]
+    },
+    {
+      num: "Capítulo III",
+      title: "El barbero de la Calle Constitución: los Muñoz y los Ramos",
+      span: "~1884 – 2005",
+      branch: "munoz",
+      docId: "doc-1919-munoz-ramos",
+      paragraphs: [
+        "Partiendo únicamente de la memoria familiar —Manuel Muñoz, barbero fallecido antes de 1956, y Leonor Ramos, fallecida hacia 1972, padres de Manuela Muñoz Ramos (Chiclana, 1926 – Cádiz, 2005) y de su hermana mayor Isabel—, la auditoría de padrones localizó su vivienda exacta en la Calle Constitución nº 302 de San Fernando (1919–1924).",
+        "En aquel folio manuscrito aparecen el oficio de barbero, Leonor Ramos (natural de Chiclana) y la pequeña Isabel (3 años, nacida en Chiclana), aunque el escribiente anotó al padre como «Pascual Muñoz». El certificado literal solicitado al Registro Civil de Chiclana despejará su nombre compuesto o segundo apellido y abrirá las generaciones anteriores."
+      ]
+    },
+    {
+      num: "Capítulo IV",
+      title: "Vecinos puerta con puerta en 1904: Romero y Sucino",
+      span: "1782 – 2020",
+      branch: "romero",
+      docId: "doc-1904-vidal-teran",
+      paragraphs: [
+        "La historia más entrañable del archivo surgió al leer el padrón de San Fernando de 1904: en la Casa nº 177 vivía el hortelano Juan Antonio Sucino Lagostena con su esposa Ana Martínez Vila y su hija pequeña Ángeles (6 años, ~1898); literalmente en la puerta de al lado, Casa nº 178, vivía Rafael Romero Bernal (7 años, nacido en marzo de 1897).",
+        "A la espera de que el certificado literal de 1928 de María del Carmen Romero Sucino (1928–2020) confirme formalmente este enlace, la rama Sucino–Lagóstena ya aparece extensamente documentada en FamilySearch hasta 1782 (Rafael Sucino Lanceta, María del Carmen Lagostena Añino, Antonio Sucino Marín y Francisco Lagóstena Migliona)."
+      ]
+    }
   ]
 };
