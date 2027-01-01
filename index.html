@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Archivo Familiar · Vidal – Muñoz – Roncero – Romero</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.6" opacity="0.35"/>
+            <path d="M18 28V16M18 19c-4-1-6-4-6-8M18 17c4-1 6-4 6-8M18 22c-3-1-8-1-10-4M18 22c3-1 8-1 10-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="10" r="2" fill="currentColor"/>
+            <circle cx="24" cy="10" r="2" fill="currentColor"/>
+            <circle cx="8" cy="17" r="1.6" fill="currentColor" opacity="0.7"/>
+            <circle cx="28" cy="17" r="1.6" fill="currentColor" opacity="0.7"/>
+            <circle cx="18" cy="28" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Edición pública sin personas vivas · metodología <em>paper-trail</em></p>
+          <h1>Árbol Familiar · Vidal – Muñoz – Roncero – Romero</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="updated-pill" id="last-updated">Actualizado: 1 ene 2027</span>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <span class="theme-icon-light" aria-hidden="true">☾</span>
+          <span class="theme-icon-dark" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stats-strip" id="stats-strip" aria-label="Resumen de investigación"></div>
+
+    <nav class="toolbar" aria-label="Vistas y filtros">
+      <div class="tabs" role="tablist" aria-label="Secciones del archivo">
+        <button type="button" role="tab" class="tab-btn active" data-view="tree" aria-selected="true" id="tab-tree">Árbol interactivo</button>
+        <button type="button" role="tab" class="tab-btn" data-view="generations" aria-selected="false" id="tab-generations">Por generaciones</button>
+        <button type="button" role="tab" class="tab-btn" data-view="audit" aria-selected="false" id="tab-audit">Alertas y pistas</button>
+        <button type="button" role="tab" class="tab-btn" data-view="requests" aria-selected="false" id="tab-requests">Solicitudes enviadas</button>
+      </div>
+
+      <div class="search-wrap">
+        <label for="search-input" class="sr-only">Buscar antepasado, ID, pueblo u oficio</label>
+        <input type="search" id="search-input" placeholder="Buscar nombre, ID, pueblo, oficio… (/)" autocomplete="off" />
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Filter bar shown on tree & generations views -->
+    <div class="filter-bar" id="filter-bar">
+      <div class="filter-group" role="group" aria-label="Filtrar por rama">
+        <span class="filter-label">Rama:</span>
+        <button type="button" class="chip active" data-branch="all">Todas</button>
+        <button type="button" class="chip chip-vidal" data-branch="vidal">Vidal</button>
+        <button type="button" class="chip chip-munoz" data-branch="munoz">Muñoz</button>
+        <button type="button" class="chip chip-roncero" data-branch="roncero">Roncero</button>
+        <button type="button" class="chip chip-romero" data-branch="romero">Romero</button>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filtrar por estado">
+        <span class="filter-label">Estado:</span>
+        <button type="button" class="chip active" data-status="all">Todos</button>
+        <button type="button" class="chip" data-status="alerts">Con alertas</button>
+        <button type="button" class="chip" data-status="gaps">Huecos sin padres</button>
+        <button type="button" class="chip" data-status="sources">Con fuentes leídas</button>
+      </div>
+
+      <div class="zoom-controls" id="zoom-controls" aria-label="Controles de zoom del árbol">
+        <button type="button" class="icon-btn sm" id="zoom-out" aria-label="Alejar árbol">−</button>
+        <span id="zoom-label" class="zoom-label">100%</span>
+        <button type="button" class="icon-btn sm" id="zoom-in" aria-label="Acercar árbol">+</button>
+        <button type="button" class="text-btn sm" id="zoom-reset">Ajustar</button>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend" id="legend" aria-label="Leyenda de niveles de prueba">
+      <span><i class="badge-dot proven"></i> <strong>Probado</strong> (registro explícito leído)</span>
+      <span><i class="badge-dot probable"></i> <strong>Probable</strong> (evidencia fuerte con brecha nombrada)</span>
+      <span><i class="badge-dot lead"></i> <strong>Pista</strong> (árbol sin acta verificada)</span>
+      <span><i class="badge-dot gap"></i> <strong>Hueco</strong> (faltan padres)</span>
+      <span><i class="badge-dot alert"></i> <strong>Alerta</strong> (revisión pendiente)</span>
+    </div>
+
+    <!-- View 1: Interactive Tree -->
+    <section class="view active" id="view-tree" role="tabpanel" aria-labelledby="tab-tree">
+      <div class="tree-scroll" id="tree-scroll">
+        <div class="tree-sizer" id="tree-sizer">
+          <div class="tree-canvas" id="tree-canvas">
+            <svg class="tree-links" id="tree-links" aria-hidden="true"></svg>
+            <div class="tree-columns" id="tree-columns"></div>
+          </div>
+        </div>
+      </div>
+      <p class="tree-hint">Pulsa cualquier persona para abrir la ficha detallada de su vida, cronología de padrones, fuentes originales y enlaces a sus familiares.</p>
+    </section>
+
+    <!-- View 2: By Generations & Collaterals -->
+    <section class="view" id="view-generations" role="tabpanel" aria-labelledby="tab-generations" hidden>
+      <div id="generations-container"></div>
+    </section>
+
+    <!-- View 3: Red Flags, Surname Drift & Towns -->
+    <section class="view" id="view-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+      <div id="audit-container"></div>
+    </section>
+
+    <!-- View 4: Outbound Requests & Next Steps -->
+    <section class="view" id="view-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
+      <div id="requests-container"></div>
+    </section>
+  </main>
+
+  <!-- Native modal side-drawer for Person Life Dossier -->
+  <dialog class="dossier-dialog" id="dossier-dialog" aria-labelledby="dossier-name">
+    <div class="dossier-inner">
+      <div class="dossier-topbar">
+        <button type="button" class="text-btn" id="dossier-back" hidden>← Volver</button>
+        <span class="dossier-gen" id="dossier-gen"></span>
+        <button type="button" class="icon-btn" id="dossier-close" aria-label="Cerrar ficha">✕</button>
+      </div>
+      <div class="dossier-body" id="dossier-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p><strong>Privacidad.</strong> Edición pública: las personas vivas están completamente anonimizadas (sin nombres, años ni identificadores) y no se publican correos, teléfonos, DNI ni domicilios actuales. Los datos proceden de registros históricos leídos y del árbol de FamilySearch.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
