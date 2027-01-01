@@ -4,7 +4,7 @@ window.FAMILY_DATA = {
   lastUpdated: "1 ene 2027",
   stats: [
     { value: "8", label: "generaciones (hasta 1748)" },
-    { value: "18", label: "padrones manuscritos leídos" },
+    { value: "22", label: "padrones manuscritos leídos" },
     { value: "13", label: "actas/quintas/hospital leídas" },
     { value: "4", label: "Registros Civiles solicitados" },
     { value: "1", label: "Archivo Diocesano enviado" },
@@ -376,7 +376,7 @@ window.FAMILY_DATA = {
       spouses: ["ORAL-LR"],
       children: ["P7BC-QXQ"],
       fsSourcesCount: 0,
-      gapReason: "Evidencia oral familiar (sin registro aún). El certificado literal de nacimiento de Manuela Muñoz Ramos (Chiclana, 1926) confirmará su segundo apellido y lugar de origen.",
+      gapReason: "Evidencia oral familiar (sin registro aún). En 1919–24 (KNL4-26L, 004988705/83) aparece Leonor Ramos (35, Chiclana) casada con «Pascual Muñoz» (30, S. Fdo, [Barbero|?Obrero]) e hija Isabel (3, Chiclana). Confirmar si era Pascual/Manuel.",
       summary: "Abuelo materno del padre (pista oral familiar); fallecido antes de 1956.",
       notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de buscar en FamilySearch y Registro Civil."],
       timeline: [{ year: "<1956", text: "Fallece antes de 1956.", meta: "Memoria familiar — sin acta todavía" }],
@@ -397,7 +397,7 @@ window.FAMILY_DATA = {
       spouses: ["ORAL-MM"],
       children: ["P7BC-QXQ"],
       fsSourcesCount: 0,
-      gapReason: "Evidencia oral familiar (sin registro aún). El literal de Manuela (Chiclana, 1926) confirmará su segundo apellido y origen.",
+      gapReason: "GRAN PISTA (KNL4-26L, 004988705/83, 1919–24): Leonor Ramos (35, Chiclana) + Pascual Muñoz (30, S. Fdo) + Isabel Muñoz (3, Chiclana). Confirmar con literal de 1926 si es la misma pareja.",
       summary: "Abuela materna del padre (pista oral familiar); fallecida alrededor de 1972.",
       notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de buscar en FamilySearch y Registro Civil."],
       timeline: [{ year: "~1972", text: "Fallece alrededor de 1972.", meta: "Memoria familiar — sin acta todavía" }],
@@ -421,7 +421,7 @@ window.FAMILY_DATA = {
       fsSourcesCount: 0,
       gapReason: "HIPÓTESIS FUERTE (sin probar aún): en el padrón de 1904 (004988691/374) «Rafael Romero Bernal» (7 años, n. mar 1897, hijo de Pedro Romero de Chiclana y María Bernal) vivía en la casa #178, LITERALMENTE al lado de «Ángeles Susino» (#177). Confirmar con el literal de 1928.",
       summary: "Abuelo materno de la madre (pista oral familiar); fallecido alrededor de 1989.",
-      notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de confirmar apellido «Bernal»."],
+      notes: ["En ~1918–19 (KNLW-T8G, 004988694/970) Rafael Romero Bernal sigue soltero con su madre viuda María Bernal Marín (62) — ¡cuidado: existe OTRO homónimo en img 384 hijo de Ana Bernal Marín!", "Confirmar vínculo con el literal de 1928."],
       timeline: [{ year: "~1989", text: "Fallece alrededor de 1989.", meta: "Memoria familiar — sin acta todavía" }],
       sources: []
     },
@@ -443,7 +443,7 @@ window.FAMILY_DATA = {
       fsSourcesCount: 0,
       gapReason: "HIPÓTESIS FUERTE (sin probar aún): en 1904 (004988691/374, #177) y ~1907–08 (004988690/358, Pago Herrera) aparece «Ángeles Susino / Angela Sucino Martinez» (n. ~1898, hija de Juan Sucino Lagostena, Hortelano, y Ana Martinez Vila/Vela), ¡vecina puerta con puerta de Rafael Romero Bernal! Confirmar con el literal de 1928.",
       summary: "Abuela materna de la madre (pista oral familiar); fallecida hacia agosto de 1979.",
-      notes: ["Fuente: memoria familiar (1 ene 2027). Mes de fallecimiento por confirmar."],
+      notes: ["Su padre Juan Antonio Sucino Lagostena (KHCB-M2P, 1860–1922) enlaza con Rafael Sucino Lanceta (LKKR-6YT, 1828–1896) y Mª Carmen Lagostena Añino (KNR4-7MM, 1821–1906), m. 6 jun 1850.", "Investigadora activa: colaboradora (rama Lagóstena) (30 dic 2026). Confirmar con el literal de 1928."],
       timeline: [{ year: "1979", text: "Fallece en [?agosto] de 1979.", meta: "Memoria familiar — sin acta todavía" }],
       sources: []
     },
@@ -1165,6 +1165,12 @@ window.FAMILY_DATA = {
       status: "alert",
       statusLabel: "Pendiente",
       detail: "Tendría 12 años al nacer Juan Rodríguez de Avalo (GZVC-663). Probablemente nació ~10 años antes; conviene abrir las 8 fuentes adjuntas en FamilySearch."
+    },
+    {
+      title: "Dos homónimos Rafael Romero Bernal en 1914–1919 (KNLW-T8G vs KNLW-59P)",
+      status: "resolved",
+      statusLabel: "Separados",
+      detail: "KNLW-T8G (img 970, nuestro candidato, soltero, madre viuda María Bernal Marín) vs KNLW-59P (img 384, hijo de José Romero Barrio y Ana Bernal Marín — ¡no confundir!)."
     },
     {
       title: "Vecinos puerta con puerta en 1904: Rafael Romero Bernal × Ángela Sucino",
