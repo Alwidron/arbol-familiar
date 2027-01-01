@@ -16,6 +16,7 @@
     view: "tree",
     branch: "all",
     status: "all",
+    showExtended: false,
     query: "",
     zoom: 1,
     selectedId: null,
@@ -63,6 +64,7 @@
       const hay = norm([
         p.name, p.id, p.fsId, p.lifespan, p.birth, p.death, p.occupation,
         p.residence, p.placesSummary, p.summary, p.alertSummary,
+        ...(p.anecdotes || []),
         ...(p.notes || [])
       ].filter(Boolean).join(" "));
       return hay.includes(q);
@@ -101,28 +103,35 @@
     }
   }
 
-  // Build visible direct tree columns (shows real people + immediate missing-parent gap cards for Gen 3–4)
+  // Build visible tree columns (direct ancestry by default; adds siblings/collaterals when showExtended is active)
   function buildTreeColumns() {
     const cols = [];
-    for (let g = 1; g <= 8; g++) {
+    const rootPerson = DATA.people.find((p) => p.gen === 1 && p.role === "direct") || DATA.people[0];
+    for (let g = 1; g <= 9; g++) {
       const items = [];
       if (g === 1) {
-        items.push({ type: "person", p: byId.get("PRIV-ROOT") });
+        if (rootPerson) items.push({ type: "person", p: rootPerson });
       } else {
         const prev = cols[g - 2];
         for (const slot of prev) {
           if (slot.type !== "person") continue;
           const child = slot.p;
-          if (child.father) {
+          if (child.father && byId.has(child.father)) {
             items.push({ type: "person", p: byId.get(child.father), childId: child.id });
           } else if (g <= 4) {
             items.push({ type: "gap", label: "Padre desconocido", branch: child.branch, childId: child.id, forPerson: child });
           }
-          if (child.mother) {
+          if (child.mother && byId.has(child.mother)) {
             items.push({ type: "person", p: byId.get(child.mother), childId: child.id });
           } else if (g <= 4) {
             items.push({ type: "gap", label: "Madre desconocida", branch: child.branch, childId: child.id, forPerson: child });
           }
+        }
+      }
+      if (state.showExtended) {
+        const collaterals = DATA.people.filter((p) => p.gen === g && p.role === "collateral");
+        for (const c of collaterals) {
+          items.push({ type: "collateral", p: c, parentId: c.father || c.mother || "" });
         }
       }
       cols.push(items);
@@ -141,20 +150,23 @@
       const body = el("div", { class: "tree-col-body" });
 
       items.forEach((slot) => {
-        if (slot.type === "person") {
+        if (slot.type === "person" || slot.type === "collateral") {
           const p = slot.p;
           if (!p) return;
+          const isCol = slot.type === "collateral";
           const matches = personMatches(p);
           const btn = el("button", {
             type: "button",
-            class: `person-node branch-${p.branch}${filtering && !matches ? " dimmed" : ""}${state.selectedId === p.id ? " selected" : ""}`,
+            class: `person-node branch-${p.branch}${isCol ? " collateral-node" : ""}${filtering && !matches ? " dimmed" : ""}${state.selectedId === p.id ? " selected" : ""}`,
             "data-id": p.id,
             "data-child": slot.childId || "",
-            "aria-label": `${p.name}, ${p.lifespan}, ${GRADE_LABELS[p.grade] || ""}`,
+            "data-parent": slot.parentId || "",
+            "aria-label": `${p.name}, ${p.lifespan}, ${isCol ? "Familiar colateral, " : ""}${GRADE_LABELS[p.grade] || ""}`,
             onclick: () => openDossier(p.id, true)
           }, [
             el("div", { class: "node-top" }, [
               el("span", { class: "node-name", text: p.name }),
+              isCol ? el("span", { class: "col-badge", text: "Ext." }) : null,
               p.hasAlert ? el("span", { class: "node-alert-dot", title: "Alerta de auditoría", "aria-label": "Con alerta" }) : null
             ]),
             el("div", { class: "node-dates", text: p.lifespan }),
@@ -237,6 +249,32 @@
       }
       svg.appendChild(path);
     });
+
+    // Dashed connectors for extended family (collaterals -> parent in next column)
+    columnsEl.querySelectorAll(".person-node.collateral-node[data-parent]").forEach((colNode) => {
+      const parentId = colNode.dataset.parent;
+      if (!parentId) return;
+      const parentNode = byNodeId.get(parentId);
+      if (!parentNode) return;
+
+      const cRect = colNode.getBoundingClientRect();
+      const pRect = parentNode.getBoundingClientRect();
+      const x1 = (cRect.right - canvasRect.left) / scale;
+      const y1 = (cRect.top + cRect.height / 2 - canvasRect.top) / scale;
+      const x2 = (pRect.left - canvasRect.left) / scale;
+      const y2 = (pRect.top + pRect.height / 2 - canvasRect.top) / scale;
+      const mx = (x1 + x2) / 2;
+
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+      path.classList.add("collateral-link");
+      if (state.selectedId && (colNode.dataset.id === state.selectedId || parentId === state.selectedId)) {
+        path.classList.add("highlighted");
+      } else if (isFiltering() && (colNode.classList.contains("dimmed") || parentNode.classList.contains("dimmed"))) {
+        path.classList.add("dimmed");
+      }
+      svg.appendChild(path);
+    });
   }
 
   function applyZoom() {
@@ -299,8 +337,12 @@
     container.innerHTML = "";
     let totalShown = 0;
 
-    for (let g = 1; g <= 8; g++) {
-      const list = DATA.people.filter((p) => p.gen === g && personMatches(p));
+    for (let g = 1; g <= 9; g++) {
+      const list = DATA.people.filter((p) =>
+        p.gen === g &&
+        (state.showExtended || state.query.trim().length > 0 || p.role !== "collateral") &&
+        personMatches(p)
+      );
       if (!list.length) continue;
       totalShown += list.length;
 
@@ -497,12 +539,26 @@
       ]));
     }
 
-    // Relatives navigation
+    // Relatives navigation (including auto-computed siblings / extended family with certainty grade)
     const rels = [];
     if (p.father && byId.has(p.father)) rels.push({ id: p.father, role: "Padre" });
     if (p.mother && byId.has(p.mother)) rels.push({ id: p.mother, role: "Madre" });
     (p.spouses || []).forEach((s) => byId.has(s) && rels.push({ id: s, role: "Cónyuge" }));
     (p.children || []).forEach((c) => byId.has(c) && rels.push({ id: c, role: "Hijo/a" }));
+
+    // Auto-find siblings sharing father or mother
+    const seenRel = new Set(rels.map((r) => r.id));
+    if (p.father || p.mother) {
+      DATA.people.forEach((other) => {
+        if (other.id === p.id || seenRel.has(other.id)) return;
+        const sameFather = p.father && other.father && p.father === other.father;
+        const sameMother = p.mother && other.mother && p.mother === other.mother;
+        if (sameFather || sameMother) {
+          seenRel.add(other.id);
+          rels.push({ id: other.id, role: "Hermano/a" });
+        }
+      });
+    }
 
     if (rels.length) {
       dossierBody.appendChild(el("div", { class: "dossier-section" }, [
@@ -515,9 +571,20 @@
             onclick: () => openDossier(rel.id, false)
           }, [
             el("span", { class: "rel-role", text: r.role + ":" }),
-            el("span", { text: rel.name })
+            el("span", { text: rel.name }),
+            el("span", { class: `grade-pill grade-${rel.grade} rel-grade`, text: GRADE_LABELS[rel.grade] || rel.grade })
           ]);
         }))
+      ]));
+    }
+
+    // Dedicated Anecdotes section
+    if (p.anecdotes && p.anecdotes.length) {
+      dossierBody.appendChild(el("div", { class: "dossier-section" }, [
+        el("h3", { text: "Anécdotas y detalles de vida" }),
+        el("div", { class: "anecdotes-list" }, p.anecdotes.map((a) =>
+          el("blockquote", { class: "anecdote-card", text: a })
+        ))
       ]));
     }
 
@@ -628,6 +695,28 @@
       refreshDataViews();
     });
   });
+
+  // Extended family toggle (desktop filter bar + mobile FAB)
+  function toggleExtendedFamily() {
+    state.showExtended = !state.showExtended;
+    const deskBtn = document.getElementById("toggle-extended");
+    const mobBtn = document.getElementById("m-toggle-extended");
+    if (deskBtn) {
+      deskBtn.classList.toggle("active", state.showExtended);
+      deskBtn.setAttribute("aria-pressed", state.showExtended ? "true" : "false");
+      deskBtn.textContent = state.showExtended ? "✓ Familia extendida" : "+ Familia extendida";
+    }
+    if (mobBtn) {
+      mobBtn.classList.toggle("active", state.showExtended);
+      mobBtn.setAttribute("aria-pressed", state.showExtended ? "true" : "false");
+      mobBtn.textContent = state.showExtended ? "✓ Ext." : "+ Ext.";
+    }
+    refreshDataViews();
+  }
+  const deskExtBtn = document.getElementById("toggle-extended");
+  const mobExtBtn = document.getElementById("m-toggle-extended");
+  if (deskExtBtn) deskExtBtn.addEventListener("click", toggleExtendedFamily);
+  if (mobExtBtn) mobExtBtn.addEventListener("click", toggleExtendedFamily);
 
   const searchInput = document.getElementById("search-input");
   searchInput.addEventListener("input", (e) => {
