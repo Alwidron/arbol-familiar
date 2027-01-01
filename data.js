@@ -3,9 +3,9 @@
 window.FAMILY_DATA = {
   lastUpdated: "1 ene 2027",
   stats: [
-    { value: "9", label: "generaciones (hasta 1748 · Gen 9 probada)" },
-    { value: "26", label: "padrones manuscritos leídos" },
-    { value: "22", label: "actas/quintas/notaría leídas" },
+    { value: "11", label: "generaciones (1672–2020)" },
+    { value: "12", label: "documentos manuscritos visibles" },
+    { value: "30+", label: "padrones y actas leídas en tinta" },
     { value: "4", label: "Registros Civiles solicitados" },
     { value: "1", label: "Archivo Diocesano enviado" },
     { value: "4", label: "colaboradores avisados en FS" }
@@ -1584,10 +1584,28 @@ window.FAMILY_DATA = {
       detail: "La familia confirma que era Carmen Sánchez Estudillo — tal como escribió el padrón de 1914 (004988694/363, 25 años, b. 1889). El árbol FS la confundió probablemente con su suegra Ana Terán Estudillo."
     },
     {
-      title: "2ª unión con el cuñado (Margarita Benzo × GWJB-998)",
+      title: "2ª unión con el cuñado (Margarita Benzo × GWJB-998 · 16 abr 1865)",
       status: "lead",
       statusLabel: "Por confirmar",
-      detail: "Francisco Vidal Soler (1835, 15 años menor) figura con Margarita Benzo García (1820) y un hijo en 1865 (14 años tras morir Juan en 1851). Biológicamente posible pero 0 fuentes; se preguntó a colaborador FS en FamilySearch."
+      detail: "Francisco Vidal Soler (1835) figura con Margarita Benzo García (~1826, edad 20 en 1846) y un hijo Francisco Vidal Benzo nacido exactamente el 16 de abril de 1865 (GWJB-M8P, 0 fuentes). Ahora que tenemos la fecha exacta, es comprobable directamente en DGS 004988699."
+    },
+    {
+      title: "CONFLICTO CRÍTICO (15 may 1843): D. Nicolás Benzo — Sanlúcar vs Savona (Italia)",
+      status: "alert",
+      statusLabel: "Crítico",
+      detail: "La defunción original de D. Nicolás Benzo (15 may 1843, DGS 004988695/339, Calle de Vidal nº 19, firmada por su hijo Luís Benzo) nombra como padres a «D. Antonio Benzo de Sanlúcar [Tintorero|Pintorero] y D.ª Dolores Sánchez de Sanlúcar», contradiciendo el árbol FS (0 fuentes), que lo atribuía a Francisco Benzo (Savona, Italia) y Mª Josefa Vázquez. Sanlúcar tiene 0 libros parroquiales del s. XVIII en FS."
+    },
+    {
+      title: "HOMÓNIMO DESCARTADO (1849): Don Antonio Vidal (Oficial 1º de la Armada)",
+      status: "resolved",
+      statusLabel: "Descartado",
+      detail: "El protocolo de Cádiz del 29 may 1849 (paga de Tocas de su viuda Doña Manuela Toscano, 3Q9M-CS88-J7HH) probó que Don Antonio Vidal (padre de Don Manuel Vidal, Presbítero) murió en 1849 — 35 años después que nuestro D. Antonio Vidal del Poder especial del 2 sep 1814 (Calle de la Cruz Verde, Madrid)."
+    },
+    {
+      title: "HOMÓNIMO DESCARTADO (1914): José Sánchez Ponce vs Antonio Sánchez Cantos",
+      status: "resolved",
+      statusLabel: "Descartado",
+      detail: "En el padrón de 1914–1919 (004988694/313) la hija Carmen de José Sánchez Ponce tenía 14 años y era soltera, descartándolo como padre de tu bisabuela. El nuevo candidato fuerte (~1890) es Antonio Sánchez Cantos (Zapatero) × María Estudillo Huertas (LTRB-YH8), que abre hasta Gen 9 (Bebelagua)."
     },
     {
       title: "HOMÓNIMO MAYOR: D. Manuel Rodríguez (1854) y fantasma «de Perez»",
@@ -1596,10 +1614,10 @@ window.FAMILY_DATA = {
       detail: "El acta de 1854 (004458408/647) es de «D. Manuel Rodriguez» (DON, viudo, 63, Calle Bizcocheros, hijo de D. Fran.co Empleado y D.ª Ines Ramirez DE JEREZ). El OCR leyó «de Jerez» como «de Perez», creando la madre fantasma P3CT-PH2 en Gen 9. Tu antepasado real en 1846/1853/1860 era «del Campo» y esposo de Mariana Avalos."
     },
     {
-      title: "Savona, Liguria, Italia (Francisco Benzo, 1748)",
-      status: "lead",
-      statusLabel: "Por probar",
-      detail: "G15H-9C6 atribuye a Francisco Benzo origen en Savona, Italia (0 fuentes adjuntas, editado dic 2024 por colaborador FS). Muy plausible por la colonia genovesa en Cádiz, pero aún sin documento."
+      title: "Raíces italianas en Liguria: Lagóstena (Campomorone) y Añino (Sestri Ponente)",
+      status: "probable",
+      statusLabel: "Protocolos",
+      detail: "Mientras Savona en los Benzo entró en conflicto con el acta de 1843, la auditoría confirmó que la rama materna candidata Sucino–Lagóstena sí tiene sólido respaldo en protocolos notariales de Cádiz (cc=1918906) para Francisco Lagóstena Migliona (1782, Gallaneto, Génova, 38 fuentes) y Antonio Añino Marcenaro (1739, Sestri Ponente, Génova, 12 fuentes)."
     },
     {
       title: "Discrepancia 1846 vs 1848: abuela materna de Ramón Vidal",
@@ -1651,19 +1669,23 @@ window.FAMILY_DATA = {
   ],
 
   towns: [
-    { town: "San Fernando (Cádiz)", who: "Vidal, Benzo, Roncero, Rodríguez Laz, Romero Sucino" },
-    { town: "Chiclana de la Frontera (Cádiz)", who: "Manuela Muñoz Ramos (1926)" },
-    { town: "Puerto Real (Cádiz)", who: "Francisco de Paula Roncero Rodríguez († 2004)" },
-    { town: "Cádiz (capital)", who: "Manuela Muñoz Ramos († 2005)" },
-    { town: "Jerez de la Frontera (Cádiz)", who: "Rodríguez Abalos, Rodríguez Pastoriza, Roncero Ortega (1868–82)" },
-    { town: "Los Barrios (Cádiz)", who: "Francisco Roncero Ortega (n. 1849)" },
+    { town: "San Fernando (Cádiz)", who: "Vidal, Benzo, Roncero, Rodríguez Lá, Romero Sucino, Estudillo" },
+    { town: "Jerez de la Frontera (Cádiz)", who: "Rodríguez Ábalos, Pastoriza Guisado (corregido desde Sevilla!), Sebastián Romero (Gen 9, 1725)" },
+    { town: "Chiclana de la Frontera (Cádiz)", who: "Leonor Ramos (~1884), Manuela Muñoz Ramos (1926), Pedro Romero Macin[e] (1850)" },
+    { town: "Puerto Real (Cádiz)", who: "Juan Brenes Tocino (1797), Francisca Tocino Guerrero, Francisco de Paula Roncero († 2004)" },
+    { town: "Cádiz (capital)", who: "Manuela Muñoz Ramos († 2005), Andrés Bebelagua (~1750), Manuel Añino Copelo (1778)" },
+    { town: "El Puerto de Santa María (Cádiz)", who: "Antonio Sucino Marín (~1802), Mª Dolores Lanceta Moreno (1800)" },
+    { town: "Sanlúcar de Barrameda (Cádiz)", who: "D. Nicolás Benzo (~1769–1843), D. Antonio Benzo y D.ª Dolores Sánchez" },
     { town: "Medina Sidonia (Cádiz)", who: "Ana, Isabel y Antonio Terán Estudillo (~1857–62)" },
-    { town: "Savona, Liguria (Italia)", who: "Francisco Benzo (1748 — sin fuentes aún)" },
-    { town: "Sanlúcar de Barrameda (Cádiz)", who: "Nicolás Benzo Vázquez (1768, Pintor) y Mª Josefa Vázquez (1748)" },
-    { town: "Morón de la Frontera (Sevilla)", who: "Mª Encarnación García Aguilar (1778)" },
-    { town: "Estepa (Sevilla)", who: "Francisco Rodríguez Honorato (esposo de Luisa)" },
-    { town: "Sevilla", who: "Domingo Pastoriza, Luisa Guizado, Benita (1819), Juana Vidal Benzo († 1885)" },
-    { town: "Madrid", who: "Francisco Vidal (1788, confirmado 1848; pista 1814 Calle de la Cruz Verde, D. Antonio Vidal)" }
+    { town: "Los Barrios (Cádiz)", who: "Francisco Roncero Ortega (n. 12/13 dic 1849)" },
+    { town: "Alcalá de los Gazules & Bornos (Cádiz)", who: "Cristóbal Manuel Almagro Corrales (1734), Isabel María Corrales (1707)" },
+    { town: "Conil de la Frontera (Cádiz)", who: "Miguel Brenes Moreno (~1770, Gen 8)" },
+    { town: "Cortes de la Frontera (Málaga)", who: "Cristóbal Almagro (1672) y María Jiménez (1677) — Gen 11, siglo XVII!" },
+    { town: "Morón de la Frontera (Sevilla)", who: "D.ª Mª Encarnación García Aguilar (~1779–1841), D. Simón García y D.ª Gertrudis Aguilar (Gen 8 probada)" },
+    { town: "Sevilla & Estepa", who: "Juana Vidal Benzo († 1885, Hospital Central de la Sangre); Francisco Rodríguez Honorato (Estepa)" },
+    { town: "Madrid", who: "Francisco Vidal (1788, confirmado 1848/1852; pista 1814 Calle de la Cruz Verde, D. Antonio Vidal)" },
+    { town: "Balcarra, Huesca (Aragón)", who: "Antonio Las Roeyal (1791 — origen aragonés del apellido «Las / Lá / Laz»)" },
+    { town: "Génova / Sestri Ponente / Campomorone (Liguria, Italia)", who: "Giuseppe Agnino (1715), Antonio Añino Marcenaro (1739), Francisco Lagóstena Migliona (1782)" }
   ],
 
   requests: [
@@ -1864,9 +1886,10 @@ window.FAMILY_DATA = {
 
   // Animated migration map coordinates (mapped cleanly to our stylized Iberia + Liguria SVG projection)
   migrations: [
+    { year: 1672, from: "Cortes de la Frontera (Málaga)", to: "Alcalá de los Gazules", x1: 344, y1: 392, x2: 274, y2: 392, branch: "romero", label: "Cristóbal Almagro (1672, Gen 11) y Simón García Almagro (1702) — Cortes → Alcalá de los Gazules" },
+    { year: 1715, from: "Génova (Liguria, Italia)", to: "San Fernando", x1: 812, y1: 115, x2: 218, y2: 384, branch: "romero", label: "Giuseppe Agnino (1715) y Antonio Añino Marcenaro (Sestri Ponente, Génova → Isla de León)" },
     { year: 1725, from: "Jerez de la Frontera", to: "Jerez de la Frontera", x1: 235, y1: 358, x2: 235, y2: 358, branch: "roncero", label: "Sebastián Romero y Francisca García (Gen 9 probada, Jerez)" },
-    { year: 1748, from: "Savona (Liguria, Italia)", to: "Sanlúcar de Barrameda", x1: 790, y1: 112, x2: 210, y2: 352, branch: "vidal", label: "Francisco Benzo (pista de Savona → Bahía de Cádiz)" },
-    { year: 1768, from: "Sanlúcar de Barrameda", to: "San Fernando", x1: 210, y1: 352, x2: 218, y2: 384, branch: "vidal", label: "Nicolás Benzo Vázquez (Pintor) se asienta en San Fernando" },
+    { year: 1769, from: "Sanlúcar de Barrameda", to: "San Fernando", x1: 210, y1: 352, x2: 218, y2: 384, branch: "vidal", label: "D. Nicolás Benzo (Sanlúcar → Calle de Vidal nº 19, San Fernando)" },
     { year: 1778, from: "Morón de la Frontera", to: "San Fernando", x1: 292, y1: 326, x2: 218, y2: 384, branch: "vidal", label: "Mª de la Encarnación García Aguilar (Morón → San Fernando)" },
     { year: 1782, from: "Génova (Liguria, Italia)", to: "San Fernando", x1: 815, y1: 118, x2: 218, y2: 384, branch: "romero", label: "Francisco Lagóstena Migliona (Gallaneto, Génova → San Fernando, pista Sucino)" },
     { year: 1788, from: "Madrid", to: "San Fernando", x1: 355, y1: 178, x2: 218, y2: 384, branch: "vidal", label: "Francisco Vidal (natural de Madrid → Calafate en la Carraca)" },
@@ -1884,25 +1907,25 @@ window.FAMILY_DATA = {
   chapters: [
     {
       num: "Capítulo I",
-      title: "De Madrid al Arsenal de la Carraca: los Vidal y los Benzo",
-      span: "1748 – 1990",
+      title: "De Madrid y Sanlúcar al Arsenal de la Carraca: los Vidal, Benzo y Estudillo",
+      span: "1750 – 1990",
       branch: "vidal",
-      docId: "doc-1848-nacimiento-ramon",
+      docId: "doc-1841-encarnacion",
       paragraphs: [
-        "La rama paterna se ancla en el mar y en los astilleros de la Bahía de Cádiz. En el siglo XVIII, según el árbol familiar, Francisco Benzo habría llegado desde Savona (Liguria, Italia) a Sanlúcar de Barrameda —una ruta clásica de la colonia genovesa en Andalucía—. Su hijo Nicolás Benzo Vázquez, pintor de oficio, se casó con la moronense María de la Encarnación García Aguilar y formó una gran familia en San Fernando.",
-        "Al mismo tiempo, desde la Villa y Corte de Madrid llegó Francisco Vidal (n. ~1788), a quien las actas originales retratan con tres oficios sucesivos: Calafate en el Arsenal de la Carraca (1846), Propietario (1848) y Albañil (1852). En 1814 aparece en San Fernando una fascinante pista notarial: Don Francisco Vidal, casado, y su hermano Manuel Vidal firman un poder como únicos herederos de su difunto padre D. Antonio Vidal para cobrar 500 pesos fuertes sobre una casa en la madrileña Calle de la Cruz Verde.",
-        "Su hijo Juan Vidal Soler heredó el oficio de calafate y carpintero en la Carraca y casó en abril de 1846 con Margarita Benzo García, pero murió joven en 1851 de tisis pulmonar en el Patio de Picolo. Su hijo Ramón Francisco Vidal Benzo (1848) y su nieto Juan Vidal Terán (1884) continuaron vinculados a la bahía como barqueros; Juan aprendió a leer y escribir de adulto, se casó con Carmen Sánchez Estudillo y fueron padres de Encarnación (1914) y de José Vidal Sánchez (1919–1990)."
+        "La rama paterna se ancla en los astilleros de la Bahía de Cádiz. En la Calle de Vidal nº 19 de San Fernando vivieron el pintor sanluqueño D. Nicolás Benzo (~1769–1843) y la moronense D.ª María de la Encarnación García Aguilar (~1779–1841), padres de nueve hijos. Leer sus defunciones originales en tinta probó directamente a los padres de Encarnación en Gen 8 (D. Simón García y D.ª Gertrudis Aguilar, de Morón) y destapó un conflicto fascinante: el acta de 1843 de Nicolás nombra como padres a D. Antonio Benzo y D.ª Dolores Sánchez (de Sanlúcar), poniendo en revisión la vieja hipótesis sin fuentes de Savona (Italia).",
+        "Desde la Villa y Corte de Madrid llegó Francisco Vidal (n. ~1788), documentado como Calafate en el Arsenal de la Carraca (1846), Propietario (1848) y Albañil (1852). En 1814 aparece una pista notarial extraordinaria: Don Francisco Vidal, casado, y su hermano Manuel Vidal firman un poder como únicos herederos de su difunto padre D. Antonio Vidal para cobrar 500 pesos fuertes sobre una casa en la madrileña Calle de la Cruz Verde (tras descartar un homónimo de 1849 por la paga de Tocas de su viuda).",
+        "Su hijo Juan Vidal Soler casó en abril de 1846 con Margarita Benzo García (~1826), pero murió joven de tisis pulmonar en 1851 en el Patio de Picolo. Su hijo Ramón Francisco (1848) y su nieto Juan Vidal Terán (1884) trabajaron como barqueros; Juan aprendió a leer de adulto, casó con Carmen Sánchez Estudillo —cuya candidata de padres (Antonio Sánchez Cantos × María Estudillo Huertas) abre la rama hasta 1750 con el apellido italiano Bebelagua (Bevilacqua)— y fueron padres de Encarnación (1914) y José Vidal Sánchez (1919–1990)."
       ]
     },
     {
       num: "Capítulo II",
-      title: "Tierra de campiña y empleados: los Roncero, Pastoriza y Lá",
+      title: "De la campiña de Jerez y los Pirineos de Huesca a San Fernando: Roncero, Pastoriza y Lá",
       span: "1725 – 2004",
       branch: "roncero",
       docId: "doc-1841-sebastiana",
       paragraphs: [
-        "El rastro documentado más antiguo del archivo familiar nos lleva a la campiña de Jerez de la Frontera hacia 1725: allí nacieron Sebastián Romero y Francisca García, trabajadores del campo cuya hija Sebastiana Romero García vivió cerca de noventa años (1751–1841) en la Calle de la Merced nº 20. Su nieta y biznietos enlazaron con la familia de Domingo Pastoriza y Luisa Guisado —a quienes las actas originales de 1846 y 1852 devolvieron su verdadero origen jerezano frente al error «Sevilla» del árbol.",
-        "En 1881, María de la Concepción Rodríguez Pastoriza y su marido Francisco Roncero Ortega (natural de Los Barrios, empleado) se instalaron en la Calle Real nº 1 de San Fernando. Allí nació Romualdo Roncero Rodríguez el 22 de mayo de 1881, estudiante alfabetizado que casó con Rosario Rodríguez Lá —hija de jornaleros alfabetizados y nieta de Santiago Lá Baronil y Gerónima Brenes Barea, descubiertos en la Casa nº 3 y 4 del padrón de 1885–1886."
+        "El rastro primario probado más antiguo del archivo nos lleva a la campiña de Jerez de la Frontera hacia 1725: allí nacieron Sebastián Romero y Francisca García, trabajadores del campo cuya hija Sebastiana Romero García vivió cerca de noventa años (1751–1841) en la Calle de la Merced nº 20. Sus descendientes enlazaron con Domingo Pastoriza y Luisa Guisado —a quienes las actas originales de 1846 y 1852 devolvieron su verdadero origen jerezano frente al error «Sevilla» del árbol.",
+        "En 1881, María de la Concepción Rodríguez Pastoriza y Francisco Roncero Ortega (natural de Los Barrios, empleado) se instalaron en la Calle Real nº 1 de San Fernando. Su hijo Romualdo Roncero Rodríguez (n. 22 may 1881) casó con Rosario Rodríguez Lá, hija de jornaleros alfabetizados y nieta de Santiago Lá Baronil y Gerónima Brenes Barea (Casa nº 3 y 4 en 1885–86). La auditoría resolvió el enigma del rarísimo apellido «Lá / Laz»: vino desde Balcarra (Huesca, Aragón) con Antonio Las Roeyal (n. 1791), mientras los Brenes Tocino procedían de Puerto Real y Conil."
       ]
     },
     {
@@ -1913,18 +1936,18 @@ window.FAMILY_DATA = {
       docId: "doc-1919-munoz-ramos",
       paragraphs: [
         "Partiendo únicamente de la memoria familiar —Manuel Muñoz, barbero fallecido antes de 1956, y Leonor Ramos, fallecida hacia 1972, padres de Manuela Muñoz Ramos (Chiclana, 1926 – Cádiz, 2005) y de su hermana mayor Isabel—, la auditoría de padrones localizó su vivienda exacta en la Calle Constitución nº 302 de San Fernando (1919–1924).",
-        "En aquel folio manuscrito aparecen el oficio de barbero, Leonor Ramos (natural de Chiclana) y la pequeña Isabel (3 años, nacida en Chiclana), aunque el escribiente anotó al padre como «Pascual Muñoz». El certificado literal solicitado al Registro Civil de Chiclana despejará su nombre compuesto o segundo apellido y abrirá las generaciones anteriores."
+        "En aquel folio manuscrito aparecen el oficio de barbero, Leonor Ramos (natural de Chiclana) y la pequeña Isabel (3 años, nacida en Chiclana), anotado en tinta como «Pascual Muñoz». Tras comprobar con controles que Chiclana no tiene padrones ni registros indexados en FamilySearch, el certificado literal de 1926 ya solicitado al Registro Civil de Chiclana será la llave que abra sus generaciones anteriores."
       ]
     },
     {
       num: "Capítulo IV",
-      title: "Vecinos puerta con puerta en 1904: Romero y Sucino",
-      span: "1782 – 2020",
+      title: "Vecinos puerta con puerta en 1904 y la saga genovesa hasta 1672: Romero y Sucino",
+      span: "1672 – 2020",
       branch: "romero",
-      docId: "doc-1904-vidal-teran",
+      docId: "doc-1904-romero-sucino",
       paragraphs: [
-        "La historia más entrañable del archivo surgió al leer el padrón de San Fernando de 1904: en la Casa nº 177 vivía el hortelano Juan Antonio Sucino Lagostena con su esposa Ana Martínez Vila y su hija pequeña Ángeles (6 años, ~1898); literalmente en la puerta de al lado, Casa nº 178, vivía Rafael Romero Bernal (7 años, nacido en marzo de 1897).",
-        "A la espera de que el certificado literal de 1928 de María del Carmen Romero Sucino (1928–2020) confirme formalmente este enlace, la rama Sucino–Lagóstena ya aparece extensamente documentada en FamilySearch hasta 1782 (Rafael Sucino Lanceta, María del Carmen Lagostena Añino, Antonio Sucino Marín y Francisco Lagóstena Migliona)."
+        "La historia más entrañable del archivo surgió al leer el padrón de San Fernando de 1904 (img 374): en la Casa nº 177 vivía el hortelano Juan Antonio Sucino Lagóstena con Ana Martínez Vila y su hija Ángeles (6 años, ~1898); literalmente en la puerta de al lado, Casa nº 178, vivía Pedro Romero Macin[e] (de Chiclana) con María Bernal Marín y sus hijos —incluyendo a Rafael Romero Bernal (7 años, nacido en marzo de 1897) y su hermano mayor José (1876).",
+        "A la espera de que el certificado literal de 1928 de María del Carmen Romero Sucino (1928–2020) confirme formalmente el salto de generación, la rama Sucino–Lagóstena–Añino–Almagro está respaldada en FamilySearch por decenas de padrones y protocolos notariales de Cádiz (cc=1918906), remontándose a la Riviera de Génova (Gallaneto y Sestri Ponente, 1715–1782, con La Huerta del Contrabandista en San Fernando) y hasta el siglo XVII en Cortes de la Frontera (Cristóbal Almagro y María Jiménez, 1672, Generación 11)."
       ]
     }
   ]
