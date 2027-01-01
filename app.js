@@ -29,6 +29,7 @@
 
   const state = {
     view: "tree",
+    treeLayout: "fan", // "fan" | "classic"
     branch: "all",
     showExtended: false,
     selectedId: null,
@@ -42,6 +43,14 @@
     tx: 0,
     ty: 0,
     scale: 1,
+    // Pan & Zoom for classic tree
+    ctx: 12,
+    cty: 10,
+    cscale: 0.9,
+    // Pan & Zoom for migration map (SVG 900x480)
+    mtx: 0,
+    mty: 0,
+    mscale: 1,
     // Map animation
     mapYear: 2020,
     mapTimer: null
@@ -393,43 +402,262 @@
     applyFanTransform();
   }
 
-  // Smooth drag-to-pan & wheel zoom on fan viewport
-  let dragging = false, dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
-  fanViewport.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".fan-wedge")) return;
-    dragging = true;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
-    startTx = state.tx;
-    startTy = state.ty;
-    fanViewport.setPointerCapture(e.pointerId);
+  // Reusable 2-finger pinch-to-zoom + 1-finger drag-to-pan + wheel zoom helper
+  function attachPinchPan(container, getT, setT, opts = {}) {
+    const minS = opts.minScale || 0.25;
+    const maxS = opts.maxScale || 4.5;
+    const ignoreSelector = opts.ignoreSelector || null;
+    const pointers = new Map();
+    let startT = null;
+    let startMid = null;
+    let startDist = 0;
+
+    function getMidAndDist() {
+      const pts = Array.from(pointers.values());
+      if (pts.length === 1) return { x: pts[0].x, y: pts[0].y, dist: 0 };
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        x: (pts[0].x + pts[1].x) / 2,
+        y: (pts[0].y + pts[1].y) / 2,
+        dist: Math.hypot(dx, dy)
+      };
+    }
+
+    container.addEventListener("pointerdown", (e) => {
+      if (pointers.size === 0 && ignoreSelector && e.target.closest(ignoreSelector)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      container.setPointerCapture(e.pointerId);
+      startT = { ...getT() };
+      const md = getMidAndDist();
+      startMid = { x: md.x, y: md.y };
+      startDist = md.dist;
+    });
+
+    container.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId) || !startT) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const md = getMidAndDist();
+      if (pointers.size === 1) {
+        setT({
+          tx: startT.tx + (md.x - startMid.x),
+          ty: startT.ty + (md.y - startMid.y),
+          scale: startT.scale
+        });
+      } else if (pointers.size >= 2 && startDist > 8) {
+        const rect = container.getBoundingClientRect();
+        const ratio = md.dist / startDist;
+        const nextScale = Math.max(minS, Math.min(maxS, startT.scale * ratio));
+        const ox = startMid.x - rect.left - (opts.centerOrigin ? rect.width / 2 : 0);
+        const oy = startMid.y - rect.top - (opts.centerOrigin ? rect.height / 2 : 0);
+        const k = nextScale / startT.scale;
+        setT({
+          tx: (md.x - rect.left - (opts.centerOrigin ? rect.width / 2 : 0)) - (ox - startT.tx) * k,
+          ty: (md.y - rect.top - (opts.centerOrigin ? rect.height / 2 : 0)) - (oy - startT.ty) * k,
+          scale: +nextScale.toFixed(3)
+        });
+      }
+    });
+
+    function release(e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+      if (pointers.size > 0) {
+        startT = { ...getT() };
+        const md = getMidAndDist();
+        startMid = { x: md.x, y: md.y };
+        startDist = md.dist;
+      } else {
+        startT = null;
+      }
+    }
+    container.addEventListener("pointerup", release);
+    container.addEventListener("pointercancel", release);
+
+    container.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const cur = getT();
+      const factor = e.deltaY < 0 ? 1.14 : 0.88;
+      const nextScale = Math.max(minS, Math.min(maxS, +(cur.scale * factor).toFixed(3)));
+      const rect = container.getBoundingClientRect();
+      const ox = e.clientX - rect.left - (opts.centerOrigin ? rect.width / 2 : 0);
+      const oy = e.clientY - rect.top - (opts.centerOrigin ? rect.height / 2 : 0);
+      const k = nextScale / cur.scale;
+      setT({
+        tx: ox - (ox - cur.tx) * k,
+        ty: oy - (oy - cur.ty) * k,
+        scale: nextScale
+      });
+    }, { passive: false });
+  }
+
+  attachPinchPan(
+    fanViewport,
+    () => ({ tx: state.tx, ty: state.ty, scale: state.scale }),
+    (t) => { state.tx = t.tx; state.ty = t.ty; state.scale = t.scale; applyFanTransform(); },
+    { minScale: 0.24, maxScale: 3.6, centerOrigin: true, ignoreSelector: ".fan-wedge" }
+  );
+
+  // =========================================================================
+  // CLASSIC HORIZONTAL PEDIGREE TREE VIEW (Gen 1 -> Gen 11)
+  // =========================================================================
+  const classicViewport = document.getElementById("classic-viewport");
+  const classicStage = document.getElementById("classic-stage");
+  const classicCols = document.getElementById("classic-cols");
+  const classicLinks = document.getElementById("classic-links");
+
+  function applyClassicTransform() {
+    classicStage.style.transform = `translate(${state.ctx}px, ${state.cty}px) scale(${state.cscale})`;
+  }
+
+  function fitClassic() {
+    const rect = classicViewport.getBoundingClientRect();
+    state.cscale = rect.width <= 768 ? 0.72 : 0.88;
+    state.ctx = 12;
+    state.cty = 8;
+    applyClassicTransform();
+  }
+
+  attachPinchPan(
+    classicViewport,
+    () => ({ tx: state.ctx, ty: state.cty, scale: state.cscale }),
+    (t) => { state.ctx = t.tx; state.cty = t.ty; state.cscale = t.scale; applyClassicTransform(); },
+    { minScale: 0.28, maxScale: 2.6, centerOrigin: false, ignoreSelector: ".classic-card" }
+  );
+
+  function renderClassicTree() {
+    classicCols.innerHTML = "";
+    for (let gen = 1; gen <= state.growGen; gen++) {
+      const total = Math.pow(2, gen - 1);
+      const colEntries = [];
+      for (let slot = 0; slot < total; slot++) {
+        const entry = ahnMap.get(total + slot);
+        if (entry) colEntries.push(entry);
+      }
+      if (!colEntries.length) continue;
+
+      const col = el("div", { class: "classic-col" }, [
+        el("div", { class: "classic-col-head", text: DATA.generationLabels[gen] || `Gen ${gen}` })
+      ]);
+
+      colEntries.forEach((entry) => {
+        if (entry.empty) {
+          const btn = el("button", {
+            type: "button",
+            class: `classic-card empty-card branch-${entry.forPerson.branch}${state.branch !== "all" && entry.forPerson.branch !== state.branch ? " dimmed" : ""}`,
+            "data-child": entry.childId || "",
+            onclick: () => openEmptyDialog(entry)
+          }, [
+            el("span", { class: "classic-card-name", text: `? ${entry.emptyRole}` }),
+            el("span", { class: "classic-card-sub", text: `De ${shortName(entry.forPerson.name, 18)}` })
+          ]);
+          col.appendChild(btn);
+        } else {
+          const p = entry.p;
+          const isUnproven = p.grade === "lead" || p.grade === "gap";
+          const btn = el("button", {
+            type: "button",
+            class: `classic-card branch-${p.branch}${isUnproven ? " unproven" : ""}${state.selectedId === p.id ? " selected" : ""}${state.branch !== "all" && p.branch !== state.branch && p.branch !== "root" ? " dimmed" : ""}${state.rippleActive && state.rippleIds.has(p.id) ? " ghosted" : ""}`,
+            "data-id": p.id,
+            "data-child": entry.childId || "",
+            onclick: () => openPersonCard(p.id, true)
+          }, [
+            el("span", { class: "classic-card-name", text: p.name }),
+            el("span", { class: "classic-card-sub", text: `${p.lifespan} · ${GRADE_LABELS[p.grade] || p.grade}` })
+          ]);
+          col.appendChild(btn);
+        }
+      });
+
+      classicCols.appendChild(col);
+    }
+
+    applyClassicTransform();
+    requestAnimationFrame(drawClassicLinks);
+  }
+
+  function drawClassicLinks() {
+    if (state.treeLayout !== "classic") return;
+    const w = classicCols.scrollWidth;
+    const h = classicCols.scrollHeight;
+    classicLinks.setAttribute("width", String(w));
+    classicLinks.setAttribute("height", String(h));
+    classicLinks.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    classicLinks.innerHTML = "";
+
+    const stageRect = classicStage.getBoundingClientRect();
+    const s = state.cscale || 1;
+    const byNode = new Map();
+    classicCols.querySelectorAll(".classic-card[data-id]").forEach((n) => byNode.set(n.dataset.id, n));
+
+    classicCols.querySelectorAll(".classic-card[data-child]").forEach((parentEl) => {
+      const childId = parentEl.dataset.child;
+      if (!childId) return;
+      const childEl = byNode.get(childId);
+      if (!childEl) return;
+      const cR = childEl.getBoundingClientRect();
+      const pR = parentEl.getBoundingClientRect();
+      const x1 = (cR.right - stageRect.left) / s;
+      const y1 = (cR.top + cR.height / 2 - stageRect.top) / s;
+      const x2 = (pR.left - stageRect.left) / s;
+      const y2 = (pR.top + pR.height / 2 - stageRect.top) / s;
+      const mx = (x1 + x2) / 2;
+      const path = svgEl("path", { d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}` });
+      if (state.selectedId && (parentEl.dataset.id === state.selectedId || childId === state.selectedId)) {
+        path.classList.add("highlighted");
+      } else if (parentEl.classList.contains("dimmed") || childEl.classList.contains("dimmed")) {
+        path.classList.add("dimmed");
+      }
+      classicLinks.appendChild(path);
+    });
+  }
+
+  function renderActiveTree() {
+    if (state.treeLayout === "classic") {
+      fanViewport.hidden = true;
+      classicViewport.hidden = false;
+      renderClassicTree();
+    } else {
+      classicViewport.hidden = true;
+      fanViewport.hidden = false;
+      renderFanChart();
+    }
+  }
+
+  const btnLayout = document.getElementById("btn-layout");
+  btnLayout.addEventListener("click", () => {
+    state.treeLayout = state.treeLayout === "fan" ? "classic" : "fan";
+    const isClassic = state.treeLayout === "classic";
+    btnLayout.classList.toggle("active", isClassic);
+    btnLayout.setAttribute("aria-pressed", isClassic ? "true" : "false");
+    btnLayout.textContent = isClassic ? "Abanico" : "Clásico";
+    renderActiveTree();
+    if (isClassic) fitClassic(); else fitFan();
   });
-  fanViewport.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    state.tx = startTx + (e.clientX - dragStartX);
-    state.ty = startTy + (e.clientY - dragStartY);
-    applyFanTransform();
-  });
-  fanViewport.addEventListener("pointerup", () => { dragging = false; });
-  fanViewport.addEventListener("pointercancel", () => { dragging = false; });
-  fanViewport.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    state.scale = Math.max(0.24, Math.min(3.2, +(state.scale * factor).toFixed(3)));
-    applyFanTransform();
-  }, { passive: false });
 
   document.getElementById("btn-zoom-in").addEventListener("click", () => {
-    state.scale = Math.min(3.2, +(state.scale * 1.22).toFixed(3));
-    applyFanTransform();
+    if (state.treeLayout === "classic") {
+      state.cscale = Math.min(2.6, +(state.cscale * 1.2).toFixed(3));
+      applyClassicTransform();
+    } else {
+      state.scale = Math.min(3.6, +(state.scale * 1.22).toFixed(3));
+      applyFanTransform();
+    }
   });
   document.getElementById("btn-zoom-out").addEventListener("click", () => {
-    state.scale = Math.max(0.24, +(state.scale * 0.82).toFixed(3));
-    applyFanTransform();
+    if (state.treeLayout === "classic") {
+      state.cscale = Math.max(0.28, +(state.cscale * 0.84).toFixed(3));
+      applyClassicTransform();
+    } else {
+      state.scale = Math.max(0.24, +(state.scale * 0.82).toFixed(3));
+      applyFanTransform();
+    }
   });
-  document.getElementById("btn-fit").addEventListener("click", fitFan);
+  document.getElementById("btn-fit").addEventListener("click", () => {
+    if (state.treeLayout === "classic") fitClassic(); else fitFan();
+  });
 
-  // Signature Grow Animation ("Generación 1 de 9" -> bloom outward!)
+  // Signature Grow Animation ("Generación 1 de 11" -> bloom outward!)
   const growPill = document.getElementById("grow-indicator");
   document.getElementById("btn-grow").addEventListener("click", () => {
     if (state.growTimer) {
@@ -437,20 +665,20 @@
       state.growTimer = null;
       state.growGen = 11;
       growPill.hidden = true;
-      renderFanChart();
-      fitFan();
+      renderActiveTree();
+      if (state.treeLayout === "classic") fitClassic(); else fitFan();
       return;
     }
     state.growGen = 1;
     growPill.hidden = false;
     growPill.textContent = "Generación 1 de 11";
-    renderFanChart();
-    fitFan();
+    renderActiveTree();
+    if (state.treeLayout === "fan") fitFan();
     state.growTimer = setInterval(() => {
       state.growGen++;
       growPill.textContent = `Generación ${state.growGen} de 11`;
-      renderFanChart();
-      fitFan();
+      renderActiveTree();
+      if (state.treeLayout === "fan") fitFan();
       if (state.growGen >= 11) {
         clearInterval(state.growTimer);
         state.growTimer = null;
@@ -544,7 +772,7 @@
 
     personCard.hidden = false;
     renderPersonTab();
-    renderFanChart();
+    renderActiveTree();
   }
 
   function renderPersonTab() {
@@ -585,7 +813,7 @@
             state.rippleActive = !state.rippleActive;
             state.rippleIds = state.rippleActive ? new Set(chain.map((x) => x.id)) : new Set();
             renderPersonTab();
-            renderFanChart();
+            renderActiveTree();
           }
         });
         pcBody.appendChild(el("div", { class: "ripple-card" }, [
@@ -724,7 +952,7 @@
     state.selectedId = null;
     state.rippleActive = false;
     state.rippleIds.clear();
-    renderFanChart();
+    renderActiveTree();
   });
 
   // =========================================================================
@@ -839,20 +1067,80 @@
   }
 
   // =========================================================================
-  // VIEW 4: ANIMATED MIGRATION MAP (Places)
+  // VIEW 4: ANIMATED MIGRATION MAP (Places) WITH 2-FINGER PINCH-TO-ZOOM!
   // =========================================================================
+  const mapViewport = document.getElementById("map-viewport");
+  function applyMapTransform() {
+    const g = document.getElementById("map-transform-group");
+    if (!g) return;
+    g.setAttribute("transform", `translate(${state.mtx},${state.mty}) scale(${state.mscale})`);
+  }
+
+  attachPinchPan(
+    mapViewport,
+    () => ({ tx: state.mtx, ty: state.mty, scale: state.mscale }),
+    (t) => {
+      // Convert viewport pixel deltas to SVG viewBox (900x480) coordinates
+      const rect = mapViewport.getBoundingClientRect();
+      const sx = rect.width > 0 ? 900 / rect.width : 1;
+      const sy = rect.height > 0 ? 480 / rect.height : 1;
+      state.mtx = t.tx;
+      state.mty = t.ty;
+      state.mscale = t.scale;
+      const g = document.getElementById("map-transform-group");
+      if (g) g.setAttribute("transform", `translate(${t.tx * sx},${t.ty * sy}) scale(${t.scale})`);
+    },
+    { minScale: 1, maxScale: 6, centerOrigin: false }
+  );
+
+  function resetMapZoom() {
+    state.mtx = 0; state.mty = 0; state.mscale = 1;
+    applyMapTransform();
+  }
+  document.getElementById("map-zoom-in").addEventListener("click", () => {
+    const rect = mapViewport.getBoundingClientRect();
+    const next = Math.min(6, +(state.mscale * 1.35).toFixed(3));
+    const k = next / state.mscale;
+    const cx = rect.width / 2, cy = rect.height / 2;
+    state.mtx = cx - (cx - state.mtx) * k;
+    state.mty = cy - (cy - state.mty) * k;
+    state.mscale = next;
+    const sx = rect.width > 0 ? 900 / rect.width : 1;
+    const sy = rect.height > 0 ? 480 / rect.height : 1;
+    const g = document.getElementById("map-transform-group");
+    if (g) g.setAttribute("transform", `translate(${state.mtx * sx},${state.mty * sy}) scale(${state.mscale})`);
+  });
+  document.getElementById("map-zoom-out").addEventListener("click", () => {
+    const rect = mapViewport.getBoundingClientRect();
+    const next = Math.max(1, +(state.mscale * 0.75).toFixed(3));
+    if (next <= 1.02) { resetMapZoom(); return; }
+    const k = next / state.mscale;
+    const cx = rect.width / 2, cy = rect.height / 2;
+    state.mtx = cx - (cx - state.mtx) * k;
+    state.mty = cy - (cy - state.mty) * k;
+    state.mscale = next;
+    const sx = rect.width > 0 ? 900 / rect.width : 1;
+    const sy = rect.height > 0 ? 480 / rect.height : 1;
+    const g = document.getElementById("map-transform-group");
+    if (g) g.setAttribute("transform", `translate(${state.mtx * sx},${state.mty * sy}) scale(${state.mscale})`);
+  });
+  document.getElementById("map-zoom-reset").addEventListener("click", resetMapZoom);
+
   function renderMigrationMap(year) {
     const svg = document.getElementById("migration-svg");
     svg.innerHTML = "";
+    const gMap = svgEl("g", { id: "map-transform-group" });
+    svg.appendChild(gMap);
+
     // Stylized Iberia + Western Mediterranean + Liguria backdrop
-    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 900, height: 480, fill: "var(--surface-soft)" }));
+    gMap.appendChild(svgEl("rect", { x: 0, y: 0, width: 900, height: 480, fill: "var(--surface-soft)" }));
     // Stylized Iberia silhouette
-    svg.appendChild(svgEl("path", {
+    gMap.appendChild(svgEl("path", {
       d: "M 135 120 L 440 108 L 515 155 L 472 255 L 405 335 L 285 418 L 195 405 L 145 345 L 128 240 Z",
       fill: "var(--surface)", stroke: "var(--border-strong)", "stroke-width": 1.4
     }));
     // Stylized Liguria / NW Italy coast
-    svg.appendChild(svgEl("path", {
+    gMap.appendChild(svgEl("path", {
       d: "M 730 135 Q 785 95 855 125 L 885 215 L 815 225 L 775 160 Z",
       fill: "var(--surface)", stroke: "var(--border-strong)", "stroke-width": 1.4
     }));
@@ -867,7 +1155,7 @@
       if (m.x1 !== m.x2 || m.y1 !== m.y2) {
         const mx = (m.x1 + m.x2) / 2;
         const my = Math.min(m.y1, m.y2) - 42;
-        svg.appendChild(svgEl("path", {
+        gMap.appendChild(svgEl("path", {
           d: `M ${m.x1} ${m.y1} Q ${mx} ${my} ${m.x2} ${m.y2}`,
           fill: "none", stroke: col,
           "stroke-width": isLatest ? 3 : 1.9,
@@ -875,8 +1163,8 @@
           opacity: isLatest ? 1 : 0.65
         }));
       }
-      svg.appendChild(svgEl("circle", { cx: m.x1, cy: m.y1, r: isLatest ? 6 : 4, fill: col }));
-      svg.appendChild(svgEl("circle", { cx: m.x2, cy: m.y2, r: isLatest ? 6.5 : 4.2, fill: col, stroke: "#fff", "stroke-width": 1.5 }));
+      gMap.appendChild(svgEl("circle", { cx: m.x1, cy: m.y1, r: isLatest ? 6 : 4, fill: col }));
+      gMap.appendChild(svgEl("circle", { cx: m.x2, cy: m.y2, r: isLatest ? 6.5 : 4.2, fill: col, stroke: "#fff", "stroke-width": 1.5 }));
     });
 
     // Key city labels
@@ -897,8 +1185,14 @@
     cities.forEach((c) => {
       const t = svgEl("text", { x: c.x, y: c.y, fill: "var(--text)", "font-size": 11, "font-weight": 600, "text-anchor": "middle" });
       t.textContent = c.name;
-      svg.appendChild(t);
+      gMap.appendChild(t);
     });
+
+    // Preserve current zoom/pan while playing animation!
+    const rect = mapViewport.getBoundingClientRect();
+    const sx = rect.width > 0 ? 900 / rect.width : 1;
+    const sy = rect.height > 0 ? 480 / rect.height : 1;
+    gMap.setAttribute("transform", `translate(${state.mtx * sx},${state.mty * sy}) scale(${state.mscale})`);
 
     const latest = active[active.length - 1];
     document.getElementById("map-caption").textContent = latest
@@ -1136,13 +1430,15 @@
     b.addEventListener("click", () => {
       state.branch = b.dataset.branch;
       document.querySelectorAll(".legend-item[data-branch]").forEach((x) => x.classList.toggle("active", x === b));
-      renderFanChart();
+      renderActiveTree();
       if (state.showExtended) renderExtendedTray();
     });
   });
 
   window.addEventListener("resize", () => {
-    if (state.view === "tree") fitFan();
+    if (state.view === "tree") {
+      if (state.treeLayout === "classic") drawClassicLinks(); else fitFan();
+    }
   });
 
   // Init
