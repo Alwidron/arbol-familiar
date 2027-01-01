@@ -4,153 +4,245 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Archivo Familiar · Vidal – Muñoz – Roncero – Romero</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Árbol familiar · Vidal – Muñoz – Roncero – Romero</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <a class="skip-link" href="#main-stage">Saltar al contenido principal</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.6" opacity="0.35"/>
-            <path d="M18 28V16M18 19c-4-1-6-4-6-8M18 17c4-1 6-4 6-8M18 22c-3-1-8-1-10-4M18 22c3-1 8-1 10-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="12" cy="10" r="2" fill="currentColor"/>
-            <circle cx="24" cy="10" r="2" fill="currentColor"/>
-            <circle cx="8" cy="17" r="1.6" fill="currentColor" opacity="0.7"/>
-            <circle cx="28" cy="17" r="1.6" fill="currentColor" opacity="0.7"/>
-            <circle cx="18" cy="28" r="2.2" fill="currentColor"/>
-          </svg>
+  <!-- Top-left floating editorial brand & legend -->
+  <div class="float-top-left">
+    <div class="pill brand-pill">
+      <button type="button" class="brand-title-btn" id="brand-home" title="Volver al árbol">
+        <span class="brand-serif">Árbol familiar</span>
+      </button>
+      <span class="brand-badge" id="brand-meta">9 gen · 1725–2020</span>
+    </div>
+
+    <div class="pill legend-pill" id="legend-pill" aria-label="Leyenda de ramas y certeza">
+      <button type="button" class="legend-item active" data-branch="all" title="Mostrar todas las ramas">
+        <span class="swatch sw-all"></span><span>Todas</span>
+      </button>
+      <button type="button" class="legend-item" data-branch="vidal">
+        <span class="swatch sw-vidal"></span><span>Vidal</span>
+      </button>
+      <button type="button" class="legend-item" data-branch="munoz">
+        <span class="swatch sw-munoz"></span><span>Muñoz</span>
+      </button>
+      <button type="button" class="legend-item" data-branch="roncero">
+        <span class="swatch sw-roncero"></span><span>Roncero</span>
+      </button>
+      <button type="button" class="legend-item" data-branch="romero">
+        <span class="swatch sw-romero"></span><span>Romero</span>
+      </button>
+      <span class="legend-sep" aria-hidden="true"></span>
+      <span class="legend-note" title="Borde discontinuo y rayado = hipótesis o pista pendiente de acta">
+        <span class="swatch sw-unproven"></span><span>Sin probar aún</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Top-center Grow animation status pill -->
+  <div class="grow-indicator" id="grow-indicator" hidden aria-live="polite"></div>
+
+  <!-- Top-right floating utility pill -->
+  <div class="float-top-right">
+    <div class="pill util-pill">
+      <button type="button" class="pill-btn" id="btn-extended" aria-pressed="false" title="Mostrar u ocultar hermanos y familia extendida">
+        <span id="extended-label">+ Ext.</span>
+      </button>
+      <span class="pill-div" aria-hidden="true"></span>
+      <button type="button" class="pill-btn" id="btn-search" aria-label="Buscar en el archivo" title="Buscar (/)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="hide-xs">Buscar</span>
+      </button>
+      <span class="pill-div" aria-hidden="true"></span>
+      <button type="button" class="pill-btn icon-only" id="btn-theme" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+        <span class="theme-light" aria-hidden="true">☾</span>
+        <span class="theme-dark" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Stage -->
+  <main id="main-stage">
+    <!-- VIEW 1: Full-bleed Interactive Radial Fan Chart -->
+    <section class="stage-view active" id="view-tree" role="tabpanel" aria-label="Árbol radial interactivo">
+      <div class="fan-viewport" id="fan-viewport">
+        <svg class="fan-svg" id="fan-svg" role="img" aria-label="Árbol genealógico radial de 9 generaciones"></svg>
+      </div>
+      <!-- Extended family floating tray when +Ext is active -->
+      <aside class="ext-tray" id="ext-tray" hidden aria-label="Familia extendida y hermanos descubiertos">
+        <div class="ext-tray-head">
+          <strong>Familia extendida y hermanos</strong>
+          <button type="button" class="mini-close" id="ext-tray-close" aria-label="Ocultar bandeja">✕</button>
         </div>
-        <div>
-          <p class="eyebrow">Edición pública sin personas vivas · metodología <em>paper-trail</em></p>
-          <h1><span class="title-desktop">Árbol Familiar · Vidal – Muñoz – Roncero – Romero</span><span class="title-mobile">Árbol Familiar</span></h1>
-        </div>
+        <div class="ext-tray-list" id="ext-tray-list"></div>
+      </aside>
+    </section>
+
+    <!-- VIEW 2: Documents / Artifacts Gallery -->
+    <section class="stage-view scroll-view" id="view-artifacts" role="tabpanel" hidden>
+      <div class="editorial-wrap">
+        <header class="page-head">
+          <p class="kicker">Fuentes primarias leídas en tinta</p>
+          <h1>Documentos originales</h1>
+          <p class="lead-copy">Capturas reales de los padrones municipales, actas civiles, bautismos y escrituras notariales (1814–1924) que sostienen cada enlace del árbol. Pulsa cualquier documento para ampliarlo y leer su transcripción.</p>
+        </header>
+        <div class="artifacts-grid" id="artifacts-grid"></div>
       </div>
+    </section>
 
-      <div class="header-actions">
-        <span class="updated-pill" id="last-updated">Actualizado: 1 ene 2027</span>
-        <button type="button" class="icon-btn mobile-only" id="mobile-controls-toggle" aria-expanded="false" aria-controls="search-wrap" aria-label="Buscar y filtrar" title="Buscar y filtrar">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-          </svg>
-        </button>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
-          <span class="theme-icon-light" aria-hidden="true">☾</span>
-          <span class="theme-icon-dark" aria-hidden="true">☀</span>
-        </button>
+    <!-- VIEW 3: Timeline -->
+    <section class="stage-view scroll-view" id="view-timeline" role="tabpanel" hidden>
+      <div class="editorial-wrap narrow">
+        <header class="page-head">
+          <p class="kicker">Tres siglos de historia familiar</p>
+          <h1>Cronología (1725 – 2020)</h1>
+          <p class="lead-copy">Desde la campiña de Jerez y Savona hasta el Arsenal de la Carraca y San Fernando.</p>
+        </header>
+        <div class="chrono-list" id="chrono-list"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="stats-strip" id="stats-strip" aria-label="Resumen de investigación"></div>
-
-    <nav class="toolbar" aria-label="Vistas y filtros">
-      <div class="tabs" role="tablist" aria-label="Secciones del archivo">
-        <button type="button" role="tab" class="tab-btn active" data-view="tree" aria-selected="true" id="tab-tree"><span class="tab-label-desktop">Árbol interactivo</span><span class="tab-label-mobile">Árbol</span></button>
-        <button type="button" role="tab" class="tab-btn" data-view="generations" aria-selected="false" id="tab-generations"><span class="tab-label-desktop">Por generaciones</span><span class="tab-label-mobile">Lista</span></button>
-        <button type="button" role="tab" class="tab-btn" data-view="audit" aria-selected="false" id="tab-audit"><span class="tab-label-desktop">Alertas y pistas</span><span class="tab-label-mobile">Alertas</span></button>
-        <button type="button" role="tab" class="tab-btn" data-view="requests" aria-selected="false" id="tab-requests"><span class="tab-label-desktop">Solicitudes enviadas</span><span class="tab-label-mobile">Envíos</span></button>
-      </div>
-
-      <div class="search-wrap" id="search-wrap">
-        <label for="search-input" class="sr-only">Buscar antepasado, ID, pueblo u oficio</label>
-        <input type="search" id="search-input" placeholder="Buscar nombre, ID, pueblo, oficio… (/)" autocomplete="off" />
-      </div>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <!-- Filter bar shown on tree & generations views -->
-    <div class="filter-bar" id="filter-bar">
-      <div class="filter-group" role="group" aria-label="Filtrar por rama">
-        <span class="filter-label">Rama:</span>
-        <button type="button" class="chip active" data-branch="all">Todas</button>
-        <button type="button" class="chip chip-vidal" data-branch="vidal">Vidal</button>
-        <button type="button" class="chip chip-munoz" data-branch="munoz">Muñoz</button>
-        <button type="button" class="chip chip-roncero" data-branch="roncero">Roncero</button>
-        <button type="button" class="chip chip-romero" data-branch="romero">Romero</button>
-      </div>
-
-      <div class="filter-group" role="group" aria-label="Filtrar por estado">
-        <span class="filter-label">Estado:</span>
-        <button type="button" class="chip active" data-status="all">Todos</button>
-        <button type="button" class="chip" data-status="alerts">Con alertas</button>
-        <button type="button" class="chip" data-status="gaps">Huecos sin padres</button>
-        <button type="button" class="chip" data-status="sources">Con fuentes leídas</button>
-        <button type="button" class="chip chip-extended" id="toggle-extended" aria-pressed="false" title="Mostrar hermanos y familiares colaterales descubiertos">+ Familia extendida</button>
-      </div>
-
-      <div class="zoom-controls" id="zoom-controls" aria-label="Controles de zoom del árbol">
-        <button type="button" class="icon-btn sm" id="zoom-out" aria-label="Alejar árbol">−</button>
-        <span id="zoom-label" class="zoom-label">100%</span>
-        <button type="button" class="icon-btn sm" id="zoom-in" aria-label="Acercar árbol">+</button>
-        <button type="button" class="text-btn sm" id="zoom-reset">Ajustar</button>
-      </div>
-    </div>
-
-    <!-- Legend -->
-    <div class="legend" id="legend" aria-label="Leyenda de niveles de prueba">
-      <span><i class="badge-dot proven"></i> <strong>Probado</strong> (registro explícito leído)</span>
-      <span><i class="badge-dot probable"></i> <strong>Probable</strong> (evidencia fuerte con brecha nombrada)</span>
-      <span><i class="badge-dot lead"></i> <strong>Pista</strong> (árbol sin acta verificada)</span>
-      <span><i class="badge-dot gap"></i> <strong>Hueco</strong> (faltan padres)</span>
-      <span><i class="badge-dot alert"></i> <strong>Alerta</strong> (revisión pendiente)</span>
-    </div>
-
-    <!-- View 1: Interactive Tree -->
-    <section class="view active" id="view-tree" role="tabpanel" aria-labelledby="tab-tree">
-      <div class="tree-scroll" id="tree-scroll">
-        <div class="tree-sizer" id="tree-sizer">
-          <div class="tree-canvas" id="tree-canvas">
-            <svg class="tree-links" id="tree-links" aria-hidden="true"></svg>
-            <div class="tree-columns" id="tree-columns"></div>
+    <!-- VIEW 4: Animated Migration Map (Places) -->
+    <section class="stage-view scroll-view" id="view-places" role="tabpanel" hidden>
+      <div class="editorial-wrap">
+        <header class="page-head">
+          <p class="kicker">Rutas y orígenes</p>
+          <h1>Lugares y migraciones</h1>
+          <p class="lead-copy">Pulsa <strong>Reproducir</strong> para ver cómo convergieron las cuatro ramas desde Italia, Madrid, Sevilla, Jerez, Los Barrios, Medina Sidonia y Chiclana hacia San Fernando.</p>
+        </header>
+        <div class="map-card">
+          <div class="map-controls">
+            <button type="button" class="amber-btn" id="map-play">▶ Reproducir</button>
+            <input type="range" id="map-slider" min="1725" max="2020" value="2020" step="1" aria-label="Año del mapa de migraciones" />
+            <span class="map-year-badge" id="map-year">2020</span>
           </div>
+          <div class="map-canvas-wrap">
+            <svg id="migration-svg" viewBox="0 0 900 480" role="img" aria-label="Mapa animado de migraciones familiares"></svg>
+          </div>
+          <div class="map-caption" id="map-caption">Todas las rutas documentadas (1725–2020)</div>
         </div>
+        <div class="towns-grid" id="towns-grid"></div>
       </div>
-      <div class="mobile-zoom-fab mobile-only" aria-label="Controles rápidos del árbol">
-        <button type="button" class="text-btn sm" id="m-toggle-extended" aria-pressed="false" title="Mostrar u ocultar familia extendida">+ Ext.</button>
-        <button type="button" class="icon-btn sm" id="m-zoom-out" aria-label="Alejar árbol">−</button>
-        <button type="button" class="text-btn sm" id="m-zoom-reset">Ajustar</button>
-        <button type="button" class="icon-btn sm" id="m-zoom-in" aria-label="Acercar árbol">+</button>
+    </section>
+
+    <!-- VIEW 5: Narrative Family Story -->
+    <section class="stage-view scroll-view" id="view-story" role="tabpanel" hidden>
+      <div class="editorial-wrap narrow">
+        <header class="page-head">
+          <p class="kicker">Crónica familiar</p>
+          <h1>La historia de cuatro ramas</h1>
+          <p class="lead-copy">Cada capítulo resume lo que dicen directamente los documentos originales, separando hechos probados de pistas abiertas.</p>
+        </header>
+        <div class="chapters-wrap" id="chapters-wrap"></div>
       </div>
-      <p class="tree-hint">Pulsa cualquier persona para abrir la ficha detallada de su vida, cronología de padrones, fuentes originales y enlaces a sus familiares.</p>
     </section>
 
-    <!-- View 2: By Generations & Collaterals -->
-    <section class="view" id="view-generations" role="tabpanel" aria-labelledby="tab-generations" hidden>
-      <div id="generations-container"></div>
-    </section>
-
-    <!-- View 3: Red Flags, Surname Drift & Towns -->
-    <section class="view" id="view-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
-      <div id="audit-container"></div>
-    </section>
-
-    <!-- View 4: Outbound Requests & Next Steps -->
-    <section class="view" id="view-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
-      <div id="requests-container"></div>
+    <!-- VIEW 6: Unsolved Mysteries & Outbound Requests -->
+    <section class="stage-view scroll-view" id="view-mysteries" role="tabpanel" hidden>
+      <div class="editorial-wrap">
+        <header class="page-head">
+          <p class="kicker">Auditoría · metodología paper-trail</p>
+          <h1>Misterios abiertos y solicitudes</h1>
+          <p class="lead-copy">Huecos pendientes, trampas de apellidos resueltas, homónimos descartados y estado de las consultas enviadas a Registros Civiles y archivos.</p>
+        </header>
+        <div id="mysteries-wrap"></div>
+      </div>
     </section>
   </main>
 
-  <!-- Native modal side-drawer for Person Life Dossier -->
-  <dialog class="dossier-dialog" id="dossier-dialog" aria-labelledby="dossier-name">
-    <div class="dossier-inner">
-      <div class="dossier-topbar">
-        <button type="button" class="text-btn" id="dossier-back" hidden>← Volver</button>
-        <span class="dossier-gen" id="dossier-gen"></span>
-        <button type="button" class="icon-btn" id="dossier-close" aria-label="Cerrar ficha">✕</button>
+  <!-- Bottom-left floating 6-view navigation dock -->
+  <nav class="float-bottom-left" aria-label="Secciones del archivo familiar">
+    <div class="pill dock-pill" role="tablist">
+      <button type="button" role="tab" class="dock-btn active" data-view="tree" aria-selected="true">Árbol</button>
+      <button type="button" role="tab" class="dock-btn" data-view="artifacts" aria-selected="false">Documentos</button>
+      <button type="button" role="tab" class="dock-btn" data-view="timeline" aria-selected="false">Cronología</button>
+      <button type="button" role="tab" class="dock-btn" data-view="places" aria-selected="false">Lugares</button>
+      <button type="button" role="tab" class="dock-btn" data-view="story" aria-selected="false">Historia</button>
+      <button type="button" role="tab" class="dock-btn" data-view="mysteries" aria-selected="false">Misterios</button>
+    </div>
+  </nav>
+
+  <!-- Bottom-right floating zoom & Grow controls (visible on Tree view) -->
+  <div class="float-bottom-right" id="tree-controls">
+    <div class="pill zoom-pill">
+      <button type="button" class="pill-btn icon-only" id="btn-zoom-out" aria-label="Alejar árbol">−</button>
+      <button type="button" class="pill-btn icon-only" id="btn-zoom-in" aria-label="Acercar árbol">+</button>
+      <span class="pill-div" aria-hidden="true"></span>
+      <button type="button" class="pill-btn" id="btn-fit">Ajustar</button>
+      <span class="pill-div" aria-hidden="true"></span>
+      <button type="button" class="pill-btn grow-btn" id="btn-grow" title="Animar el crecimiento generación a generación">▶ Crecer</button>
+    </div>
+  </div>
+
+  <!-- Floating Per-Person Editorial Card (right-side drawer on desktop, bottom sheet on mobile; keeps tree visible!) -->
+  <aside class="person-card" id="person-card" hidden aria-labelledby="pc-name">
+    <div class="pc-topbar">
+      <button type="button" class="pc-back" id="pc-back" hidden>← Volver</button>
+      <span class="pc-gen" id="pc-gen"></span>
+      <button type="button" class="mini-close" id="pc-close" aria-label="Cerrar ficha">✕</button>
+    </div>
+    <div class="pc-head" id="pc-head"></div>
+    <div class="pc-tabs" role="tablist" aria-label="Secciones de la persona">
+      <button type="button" role="tab" class="pc-tab active" data-ptab="story" aria-selected="true">Historia</button>
+      <button type="button" role="tab" class="pc-tab" data-ptab="family" aria-selected="false">Familia</button>
+      <button type="button" role="tab" class="pc-tab" data-ptab="docs" aria-selected="false">Documentos</button>
+      <button type="button" role="tab" class="pc-tab" data-ptab="notes" aria-selected="false">Notas</button>
+    </div>
+    <div class="pc-body" id="pc-body"></div>
+  </aside>
+
+  <!-- Native Modal: Search Overlay -->
+  <dialog class="modal-dialog search-dialog" id="search-dialog" aria-label="Buscar antepasado o documento">
+    <div class="modal-box">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="global-search-input" placeholder="Buscar nombre, apellido, pueblo, oficio, anécdota o ID…" autocomplete="off" />
+        <button type="button" class="mini-close" id="search-close" aria-label="Cerrar búsqueda">✕</button>
       </div>
-      <div class="dossier-body" id="dossier-body"></div>
+      <div class="search-results" id="search-results"></div>
     </div>
   </dialog>
 
-  <footer class="site-footer">
-    <p><strong>Privacidad.</strong> Edición pública: las personas vivas están completamente anonimizadas (sin nombres, años ni identificadores) y no se publican correos, teléfonos, DNI ni domicilios actuales. Los datos proceden de registros históricos leídos y del árbol de FamilySearch.</p>
-  </footer>
+  <!-- Native Modal: Document Manuscript Lightbox -->
+  <dialog class="modal-dialog lightbox-dialog" id="lightbox-dialog" aria-labelledby="lb-title">
+    <div class="lightbox-box">
+      <div class="lb-head">
+        <div>
+          <span class="lb-date" id="lb-date"></span>
+          <h2 id="lb-title"></h2>
+        </div>
+        <button type="button" class="mini-close" id="lb-close" aria-label="Cerrar documento">✕</button>
+      </div>
+      <div class="lb-grid">
+        <div class="lb-img-wrap">
+          <img id="lb-img" alt="" />
+        </div>
+        <div class="lb-info">
+          <p class="lb-why" id="lb-why"></p>
+          <blockquote class="lb-quote" id="lb-quote"></blockquote>
+          <p class="lb-cite" id="lb-cite"></p>
+          <div class="lb-people" id="lb-people"></div>
+          <a class="lb-ext" id="lb-url" target="_blank" rel="noopener noreferrer">Abrir imagen original en FamilySearch ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <!-- Native Modal: Empty Box ("¿Sabes quién va aquí?") -->
+  <dialog class="modal-dialog empty-dialog" id="empty-dialog" aria-labelledby="empty-title">
+    <div class="modal-box empty-box">
+      <div class="lb-head">
+        <h2 id="empty-title">¿Sabes quién va aquí?</h2>
+        <button type="button" class="mini-close" id="empty-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="empty-body"></div>
+    </div>
+  </dialog>
+
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
