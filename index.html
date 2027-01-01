@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark" />
   <title>Árbol familiar · Vidal – Muñoz – Roncero – Romero</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231d626e'/%3E%3Cpath d='M16 24V13M16 16c-4-1-5-4-5-7M16 15c4-1 5-4 5-7' stroke='%23f6f4ee' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <a class="skip-link" href="#main-stage">Saltar al contenido principal</a>
@@ -67,10 +67,16 @@
 
   <!-- Main Stage -->
   <main id="main-stage">
-    <!-- VIEW 1: Full-bleed Interactive Radial Fan Chart -->
-    <section class="stage-view active" id="view-tree" role="tabpanel" aria-label="Árbol radial interactivo">
+    <!-- VIEW 1: Full-bleed Interactive Tree (Radial Fan OR Classic Pedigree) -->
+    <section class="stage-view active" id="view-tree" role="tabpanel" aria-label="Árbol genealógico interactivo">
       <div class="fan-viewport" id="fan-viewport">
-        <svg class="fan-svg" id="fan-svg" role="img" aria-label="Árbol genealógico radial de 9 generaciones"></svg>
+        <svg class="fan-svg" id="fan-svg" role="img" aria-label="Árbol genealógico radial de 11 generaciones"></svg>
+      </div>
+      <div class="classic-viewport" id="classic-viewport" hidden>
+        <div class="classic-stage" id="classic-stage">
+          <svg class="classic-links" id="classic-links" aria-hidden="true"></svg>
+          <div class="classic-cols" id="classic-cols"></div>
+        </div>
       </div>
       <!-- Extended family floating tray when +Ext is active -->
       <aside class="ext-tray" id="ext-tray" hidden aria-label="Familia extendida y hermanos descubiertos">
@@ -119,8 +125,13 @@
             <button type="button" class="amber-btn" id="map-play">▶ Reproducir</button>
             <input type="range" id="map-slider" min="1672" max="2020" value="2020" step="1" aria-label="Año del mapa de migraciones" />
             <span class="map-year-badge" id="map-year">2020</span>
+            <div class="map-zoom-btns" aria-label="Zoom del mapa">
+              <button type="button" class="pill-btn icon-only" id="map-zoom-out" aria-label="Alejar mapa">−</button>
+              <button type="button" class="pill-btn icon-only" id="map-zoom-in" aria-label="Acercar mapa">+</button>
+              <button type="button" class="pill-btn" id="map-zoom-reset">Ajustar</button>
+            </div>
           </div>
-          <div class="map-canvas-wrap">
+          <div class="map-canvas-wrap" id="map-viewport">
             <svg id="migration-svg" viewBox="0 0 900 480" role="img" aria-label="Mapa animado de migraciones familiares"></svg>
           </div>
           <div class="map-caption" id="map-caption">Todas las rutas documentadas (1725–2020)</div>
@@ -166,9 +177,11 @@
     </div>
   </nav>
 
-  <!-- Bottom-right floating zoom & Grow controls (visible on Tree view) -->
+  <!-- Bottom-right floating layout, zoom & Grow controls (visible on Tree view) -->
   <div class="float-bottom-right" id="tree-controls">
     <div class="pill zoom-pill">
+      <button type="button" class="pill-btn" id="btn-layout" aria-pressed="false" title="Alternar entre Abanico radial y Árbol clásico">Clásico</button>
+      <span class="pill-div" aria-hidden="true"></span>
       <button type="button" class="pill-btn icon-only" id="btn-zoom-out" aria-label="Alejar árbol">−</button>
       <button type="button" class="pill-btn icon-only" id="btn-zoom-in" aria-label="Acercar árbol">+</button>
       <span class="pill-div" aria-hidden="true"></span>
@@ -243,7 +256,7 @@
     </div>
   </dialog>
 
-  <script src="data.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
