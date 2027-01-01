@@ -881,19 +881,21 @@
 
     // Key city labels
     const cities = [
-      { name: "Savona (Italia)", x: 790, y: 98 },
+      { name: "Génova / Savona (Italia)", x: 800, y: 98 },
+      { name: "Huesca", x: 455, y: 124 },
       { name: "Madrid", x: 355, y: 165 },
       { name: "Sevilla", x: 252, y: 294 },
-      { name: "Morón", x: 318, y: 328 },
-      { name: "Jerez", x: 255, y: 352 },
-      { name: "Sanlúcar", x: 180, y: 348 },
-      { name: "San Fernando", x: 170, y: 392 },
-      { name: "Medina Sidonia", x: 296, y: 386 },
-      { name: "Chiclana", x: 252, y: 412 },
-      { name: "Los Barrios", x: 314, y: 416 }
+      { name: "Morón", x: 318, y: 326 },
+      { name: "Cortes (Málaga)", x: 344, y: 382 },
+      { name: "Jerez", x: 248, y: 350 },
+      { name: "Sanlúcar", x: 178, y: 346 },
+      { name: "San Fernando", x: 166, y: 392 },
+      { name: "Medina Sidonia", x: 288, y: 384 },
+      { name: "Chiclana", x: 244, y: 414 },
+      { name: "Los Barrios", x: 312, y: 418 }
     ];
     cities.forEach((c) => {
-      const t = svgEl("text", { x: c.x, y: c.y, fill: "var(--text)", "font-size": 11.5, "font-weight": 600, "text-anchor": "middle" });
+      const t = svgEl("text", { x: c.x, y: c.y, fill: "var(--text)", "font-size": 11, "font-weight": 600, "text-anchor": "middle" });
       t.textContent = c.name;
       svg.appendChild(t);
     });
@@ -901,7 +903,7 @@
     const latest = active[active.length - 1];
     document.getElementById("map-caption").textContent = latest
       ? `${latest.year}: ${latest.label}`
-      : "1725: Inicio del recorrido familiar";
+      : "1672: Inicio del recorrido familiar";
     document.getElementById("map-year").textContent = String(year);
     document.getElementById("map-slider").value = String(year);
   }
@@ -930,7 +932,7 @@
       mapPlayBtn.textContent = "▶ Reproducir";
       return;
     }
-    state.mapYear = 1725;
+    state.mapYear = 1672;
     mapPlayBtn.textContent = "⏸ Pausar";
     renderMigrationMap(state.mapYear);
     state.mapTimer = setInterval(() => {
