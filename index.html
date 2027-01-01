@@ -79,6 +79,7 @@
         <button type="button" class="chip" data-status="alerts">Con alertas</button>
         <button type="button" class="chip" data-status="gaps">Huecos sin padres</button>
         <button type="button" class="chip" data-status="sources">Con fuentes leídas</button>
+        <button type="button" class="chip chip-extended" id="toggle-extended" aria-pressed="false" title="Mostrar hermanos y familiares colaterales descubiertos">+ Familia extendida</button>
       </div>
 
       <div class="zoom-controls" id="zoom-controls" aria-label="Controles de zoom del árbol">
@@ -108,7 +109,8 @@
           </div>
         </div>
       </div>
-      <div class="mobile-zoom-fab mobile-only" aria-label="Zoom del árbol">
+      <div class="mobile-zoom-fab mobile-only" aria-label="Controles rápidos del árbol">
+        <button type="button" class="text-btn sm" id="m-toggle-extended" aria-pressed="false" title="Mostrar u ocultar familia extendida">+ Ext.</button>
         <button type="button" class="icon-btn sm" id="m-zoom-out" aria-label="Alejar árbol">−</button>
         <button type="button" class="text-btn sm" id="m-zoom-reset">Ajustar</button>
         <button type="button" class="icon-btn sm" id="m-zoom-in" aria-label="Acercar árbol">+</button>
