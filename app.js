@@ -348,9 +348,9 @@
           ])),
           el("tbody", {}, DATA.surnameDrifts.map((d) =>
             el("tr", {}, [
-              el("td", {}, el("strong", { text: d.canonical })),
-              el("td", { text: d.seen }),
-              el("td", { text: d.note })
+              el("td", { "data-label": "Apellido" }, el("strong", { text: d.canonical })),
+              el("td", { "data-label": "Variantes vistas", text: d.seen }),
+              el("td", { "data-label": "Nota", text: d.note })
             ])
           ))
         ])
@@ -389,11 +389,11 @@
           ])),
           el("tbody", {}, DATA.requests.map((r) =>
             el("tr", {}, [
-              el("td", {}, el("strong", { text: r.target })),
-              el("td", { text: r.channel }),
-              el("td", { text: r.date }),
-              el("td", {}, el("span", { class: "grade-pill grade-probable", text: r.status })),
-              el("td", { text: r.detail })
+              el("td", { "data-label": "Destinatario" }, el("strong", { text: r.target })),
+              el("td", { "data-label": "Canal", text: r.channel }),
+              el("td", { "data-label": "Fecha", text: r.date }),
+              el("td", { "data-label": "Estado" }, el("span", { class: "grade-pill grade-probable", text: r.status })),
+              el("td", { "data-label": "Detalle", text: r.detail })
             ])
           ))
         ])
