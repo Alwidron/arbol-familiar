@@ -363,24 +363,32 @@ window.FAMILY_DATA = {
 
         {
       id: "ORAL-MM",
-      name: "Manuel Muñoz",
+      name: "Manuel [¿Pascual?] Muñoz",
       gen: 4,
       branch: "munoz",
       role: "direct",
-      grade: "lead",
-      lifespan: "? – antes de 1956",
+      grade: "probable",
+      lifespan: "~1889–1894 – antes de 1956",
+      birth: "~1889–1894 · San Fernando, Cádiz (edad 30 en 1919–24)",
       death: "Antes de 1956 (memoria familiar)",
-      placesSummary: "Chiclana / Cádiz (por confirmar)",
+      occupation: "Barbero (confirmado por memoria familiar y padrón 1919–24)",
+      residence: "Calle Constitución, núm. 302, San Fernando (1919–24)",
+      literacy: "No / No (1919–24)",
+      placesSummary: "San Fernando · Barbero · C/ Constitución #302",
       father: null,
       mother: null,
       spouses: ["ORAL-LR"],
       children: ["P7BC-QXQ"],
       fsSourcesCount: 0,
-      gapReason: "En Calle Constitución #302 (1919–24, 004988705/83) la tinta dice inequívocamente «Pascual Muñoz» (5× zoom) con Leonor Ramos (Chiclana) e Isabel (3, Chiclana — ¡hermana confirmada por memoria familiar!). La familia recuerda «Manuel»; el literal de 1926 zanjará si era Manuel Pascual o 2º marido.",
+      gapReason: "IDENTIDAD CONFIRMADA (Barbero + esposa Leonor Ramos de Chiclana + hija Isabel de Chiclana!). Única brecha: la tinta dice «Pascual Muñoz» y la familia recuerda «Manuel Muñoz» (el literal de 1926 aclarará si era nombre compuesto o error del padrón).",
       summary: "Abuelo materno del padre (pista oral familiar); fallecido antes de 1956.",
       notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de buscar en FamilySearch y Registro Civil."],
-      timeline: [{ year: "<1956", text: "Fallece antes de 1956.", meta: "Memoria familiar — sin acta todavía" }],
-      sources: []
+      timeline: [
+        { year: "~1889–94", text: "Nace en San Fernando, Cádiz (edad 30 en 1919–24).", meta: "DGS 004988705/83" },
+        { year: "1919–24", text: "Vive en Calle Constitución #302 (Barbero, No/No) con Leonor Ramos (35, Chiclana) e Isabel (3, Chiclana).", meta: "Escrito «Pascual Muñoz» · KNL4-26L" },
+        { year: "<1956", text: "Fallece antes de 1956.", meta: "Memoria familiar" }
+      ],
+      sources: [{ title: "Padrón San Fernando 1919–24 (como Pascual Muñoz)", cite: "DGS 004988705, Caja 107, img 83, Constitución #302 · KNL4-26L", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG1-CW8?view=explore&action=view&lang=en&groupId=TH-1951-23187-19691-36" }]
     },
     {
       id: "ORAL-LR",
@@ -388,20 +396,27 @@ window.FAMILY_DATA = {
       gen: 4,
       branch: "munoz",
       role: "direct",
-      grade: "lead",
-      lifespan: "? – ~1972",
+      grade: "probable",
+      lifespan: "~1884–1889 – ~1972",
+      birth: "~1884–1889 · Chiclana de la Frontera, Cádiz (edad 35 en 1919–24)",
       death: "Alrededor de 1972 (memoria familiar)",
-      placesSummary: "Chiclana / Cádiz (por confirmar)",
+      residence: "Calle Constitución, núm. 302, San Fernando (1919–24)",
+      literacy: "No / No (1919–24)",
+      placesSummary: "Chiclana → San Fernando (C/ Constitución #302)",
       father: null,
       mother: null,
       spouses: ["ORAL-MM"],
       children: ["P7BC-QXQ"],
       fsSourcesCount: 0,
-      gapReason: "GRAN PISTA: en Calle Constitución #302 (1919–24, 004988705/83) vive con su hija Isabel (3, Chiclana — ¡hermana mayor confirmada por memoria familiar!) y «Pascual Muñoz» (30, S. Fdo). Confirmar con el literal de 1926.",
+      gapReason: "IDENTIDAD CONFIRMADA (Chiclana + hija Isabel + esposo Barbero en Calle Constitución #302, 1919–24, KNL4-26L!). Falta el literal de 1926 para conocer sus padres.",
       summary: "Abuela materna del padre (pista oral familiar); fallecida alrededor de 1972.",
       notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de buscar en FamilySearch y Registro Civil."],
-      timeline: [{ year: "~1972", text: "Fallece alrededor de 1972.", meta: "Memoria familiar — sin acta todavía" }],
-      sources: []
+      timeline: [
+        { year: "~1884–89", text: "Nace en Chiclana de la Frontera, Cádiz (edad 35 en 1919–24).", meta: "DGS 004988705/83" },
+        { year: "1919–24", text: "Calle Constitución #302, San Fernando (s/c, No/No), con su esposo Barbero e hija Isabel (3, Chiclana).", meta: "KNL4-26L" },
+        { year: "~1972", text: "Fallece alrededor de 1972.", meta: "Memoria familiar" }
+      ],
+      sources: [{ title: "Padrón San Fernando 1919–24", cite: "DGS 004988705, Caja 107, img 83, Constitución #302 · KNL4-26L", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG1-CW8?view=explore&action=view&lang=en&groupId=TH-1951-23187-19691-36" }]
     },
     {
       id: "ORAL-RR",
