@@ -225,8 +225,7 @@ window.FAMILY_DATA = {
       spouses: ["P71G-PMX"],
       children: ["P7BH-R2R", "COL-ENC-1914"],
       fsSourcesCount: 0,
-      hasAlert: true,
-      alertSummary: "Su esposa en el padrón de 1914 figura como «Carmen Sanchez Estudillo» (25, n. 1889), mientras el árbol dice «Ana Sánchez Estudillo».",
+      hasAlert: false,
       gapReason: "Enlace Juan → Ana probado por padrón de 1907–09 («hijo»); enlace Juan → Ramón es probable (faltan acta de nacimiento/bautismo o matrimonio que aclare Benzo → Venso → Belizón).",
       summary: "Barquero de San Fernando; aprendido a leer de adulto. Seguido en 6 padrones seguidos (1885–1914).",
       notes: [
@@ -256,13 +255,13 @@ window.FAMILY_DATA = {
     },
     {
       id: "P71G-PMX",
-      name: "Ana (¿o Carmen?) Sánchez Estudillo",
+      name: "Carmen Sánchez Estudillo",
       gen: 4,
       branch: "vidal",
       role: "direct",
-      grade: "gap",
+      grade: "probable",
       lifespan: "~1889 – fallecida",
-      birth: "~1889 (si coincide con Carmen en 1914) · San Fernando, Cádiz",
+      birth: "~1889 (edad 25 en 1914) · San Fernando, Cádiz",
       death: "Fallecida (sin fecha/lugar)",
       literacy: "No (padrón 1914: no|no)",
       placesSummary: "San Fernando, Cádiz",
@@ -271,9 +270,8 @@ window.FAMILY_DATA = {
       spouses: ["P71J-8NC"],
       children: ["P7BH-R2R", "COL-ENC-1914"],
       fsSourcesCount: 0,
-      hasAlert: true,
-      alertSummary: "En 1914 la esposa de Juan Vidal Terán aparece escrita «Carmen Sanchez Estudillo» (25 años). Posible nombre compuesto «Ana del Carmen» o distinta esposa antes de 1919.",
-      gapReason: "Sin padres registrados y 0 fuentes. El certificado literal de José Vidal Sánchez (1919) aclarará su nombre completo y sus padres.",
+      hasAlert: false,
+      gapReason: "RESUELTO (es Carmen, confirmado por memoria familiar + padrón 1914!). El árbol FS (P71G-PMX) probablemente la confundió con su suegra Ana Terán Estudillo. Falta el literal de 1919 para conocer sus padres.",
       summary: "Comparte el segundo apellido «Estudillo» con su suegra Ana Terán Estudillo (posible pista familiar o geográfica).",
       notes: [
         "Nombre en el árbol de FamilySearch: «Ana Sánchez Estudillo».",
@@ -1147,9 +1145,9 @@ window.FAMILY_DATA = {
     },
     {
       title: "Ana vs Carmen Sánchez Estudillo (P71G-PMX, 1914)",
-      status: "alert",
-      statusLabel: "Pendiente",
-      detail: "En 1914 la esposa de Juan Vidal Terán se llama «Carmen Sanchez Estudillo» (25, n. 1889, madre de Encarnación b. 1 abr 1914). El certificado literal de José Vidal Sánchez (1919) resolverá si era «Ana del Carmen» o una esposa anterior."
+      status: "resolved",
+      statusLabel: "Resuelto",
+      detail: "La familia confirma que era Carmen Sánchez Estudillo — tal como escribió el padrón de 1914 (004988694/363, 25 años, b. 1889). El árbol FS la confundió probablemente con su suegra Ana Terán Estudillo."
     },
     {
       title: "2ª unión con el cuñado (Margarita Benzo × GWJB-998)",
