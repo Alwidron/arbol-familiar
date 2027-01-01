@@ -19,7 +19,8 @@ window.FAMILY_DATA = {
     5: "Gen 5 · Tatarabuelos",
     6: "Gen 6 · 3× tatarabuelos",
     7: "Gen 7 · 4× tatarabuelos",
-    8: "Gen 8 · 5× tatarabuelos"
+    8: "Gen 8 · 5× tatarabuelos",
+    9: "Gen 9 · 6× tatarabuelos"
   },
 
   // Ordered direct ancestry slots for the interactive pedigree chart (each generation has 2^(gen-1) slots).
@@ -228,6 +229,11 @@ window.FAMILY_DATA = {
       hasAlert: false,
       gapReason: "Enlace Juan → Ana probado por padrón de 1907–09 («hijo»); enlace Juan → Ramón es probable (faltan acta de nacimiento/bautismo o matrimonio que aclare Benzo → Venso → Belizón).",
       summary: "Barquero de San Fernando; aprendido a leer de adulto. Seguido en 6 padrones seguidos (1885–1914).",
+      anecdotes: [
+        "Aprendió a leer y escribir de adulto: en los padrones de niño figura como «No», pero desde ~1909 ya firma y sabe leer y escribir («si|si»), a diferencia de sus padres y su esposa.",
+        "Heredó el oficio marinero de su padre (Barquero en San Fernando) y vivió a solo cuatro portales de su tía materna Isabel Terán Estudillo en la Calle Alcedo (1907–1909).",
+        "Su apellido materno Terán fue un dolor de cabeza para los indexadores modernos: lo transcribieron como «Ferán», «Veran» y hasta «Torres»."
+      ],
       notes: [
         "En los índices de FamilySearch su apellido materno Terán aparece deformado como «Ferán» (~1909), «Veran» (1907–09) y «Torres» (1914).",
         "En 1889–90 el índice erróneamente le asignó «8 años, Casado» cuando la tinta dice claramente 5 años, Soltero.",
@@ -265,14 +271,18 @@ window.FAMILY_DATA = {
       death: "Fallecida (sin fecha/lugar)",
       literacy: "No (padrón 1914: no|no)",
       placesSummary: "San Fernando, Cádiz",
-      father: null,
-      mother: null,
+      father: "LEAD-ASC",
+      mother: "LEAD-MEH",
       spouses: ["P71J-8NC"],
       children: ["P7BH-R2R", "COL-ENC-1914"],
       fsSourcesCount: 0,
       hasAlert: false,
       gapReason: "RESUELTO (es Carmen, confirmado por memoria familiar + padrón 1914!). Descartada la pista anterior (José Sánchez Ponce: su Carmen tenía 14 años y era soltera en 1914–19, img 313). Nueva candidata fuerte (~1890): María del Carmen Sánchez Estudillo (4 años en 1894, 004988689/499, casa #20), hija de Antonio Sánchez [Cantos|Castro] (Zapatero) y María Estudillo Huerta. Confirmar con el literal de 1919.",
       summary: "Comparte el segundo apellido «Estudillo» con su suegra Ana Terán Estudillo; nueva candidata de padres de ~1890 hallada en el padrón de 1894.",
+      anecdotes: [
+        "En FamilySearch figuraba por error como «Ana Sánchez Estudillo» (probablemente confundida con su suegra Ana Terán Estudillo), pero el padrón de 1914 y la memoria familiar devolvieron su verdadero nombre: Carmen.",
+        "Una pista inicial la vinculó a la familia salinera de José Sánchez Ponce, pero revisar el padrón de 1914–1919 evitó el error: aquella otra Carmen tenía 14 años y seguía soltera en casa de sus padres."
+      ],
       notes: [
         "Nombre en el árbol de FamilySearch: «Ana Sánchez Estudillo» (corregido a Carmen por memoria familiar + padrón 1914).",
         "Candidatos a padres (lead, 1894 img 499, casa #20): Antonio Sánchez [Cantos|Castro] (30, S. Fernando, Zapatero) y María Estudillo Huerta, con hija María del Carmen Sánchez Estudillo (4 años, b. ~1890).",
@@ -309,6 +319,10 @@ window.FAMILY_DATA = {
       alertSummary: "Existe el perfil duplicado G4HZ-B2J («Romualdo, 1900»), creado por un error del índice de 1889 («1800») y el «4» de 1904. La edad escrita cae tras 1899 (4, 21, 25). No fusionar hasta ver su acta.",
       gapReason: "Falta acta de nacimiento o matrimonio (1921 de Francisco o boda con Rosario) que explique la deriva de edades tras 1899.",
       summary: "Primer hijo de Francisco y Concepción nacido en San Fernando (1881). Alfabetizado y estudiante en 1899.",
+      anecdotes: [
+        "En el padrón de 1899 aparece con 18 años como «Estudiante» (sabía leer y escribir, mientras su madre no), pero en 1904 un escribiente le anotó «4» años en lugar de 24 — un lapsus que creó un perfil fantasma en FamilySearch de un supuesto hermano nacido en 1900.",
+        "A lo largo de su vida los escribientes cambiaron constantemente su apellido «Roncero» por «Romero», incluso en la tinta original del padrón de ~1909–1912."
+      ],
       notes: [
         "En 1889 su padre declaró llevar 8 años y 2 meses residiendo en San Fernando; Romualdo nació allí el 22 de mayo de 1881.",
         "Errores de índice recurrentes: «Roumaldo» (1894, 1912), «Ramualdo» (1914–19) y apellido «Romero» en 1889, 1904, 1912 (tinta incluida) y 1914–19.",
@@ -377,10 +391,13 @@ window.FAMILY_DATA = {
       father: null,
       mother: null,
       spouses: ["ORAL-LR"],
-      children: ["P7BC-QXQ"],
+      children: ["P7BC-QXQ", "COL-ISA-MUN"],
       fsSourcesCount: 0,
       gapReason: "IDENTIDAD CONFIRMADA (Barbero + esposa Leonor Ramos de Chiclana + hija Isabel de Chiclana!). Única brecha: la tinta dice «Pascual Muñoz» y la familia recuerda «Manuel Muñoz» (el literal de 1926 aclarará si era nombre compuesto o error del padrón).",
       summary: "Abuelo materno del padre (pista oral familiar); fallecido antes de 1956.",
+      anecdotes: [
+        "En el padrón de 1919–1924 (Calle Constitución nº 302) aparece su oficio de Barbero —confirmado por la familia—, su esposa Leonor Ramos y su hija mayor Isabel (3 años, nacida en Chiclana), pero el escribiente lo anotó como «Pascual Muñoz» (e indexado como «Pasenal»): posible nombre compuesto Manuel Pascual o lapsus del padrón."
+      ],
       notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de buscar en FamilySearch y Registro Civil."],
       timeline: [
         { year: "~1889–94", text: "Nace en San Fernando, Cádiz (edad 30 en 1919–24).", meta: "DGS 004988705/83" },
@@ -405,10 +422,13 @@ window.FAMILY_DATA = {
       father: null,
       mother: null,
       spouses: ["ORAL-MM"],
-      children: ["P7BC-QXQ"],
+      children: ["P7BC-QXQ", "COL-ISA-MUN"],
       fsSourcesCount: 0,
       gapReason: "IDENTIDAD CONFIRMADA (Chiclana + hija Isabel + esposo Barbero en Calle Constitución #302, 1919–24, KNL4-26L!). Falta el literal de 1926 para conocer sus padres.",
       summary: "Abuela materna del padre (pista oral familiar); fallecida alrededor de 1972.",
+      anecdotes: [
+        "Natural de Chiclana de la Frontera; su hija mayor Isabel nació allí hacia 1916–1921 y luego se instalaron en la Calle Constitución nº 302 de San Fernando, aunque Manuela volvería a nacer en Chiclana en 1926."
+      ],
       notes: ["Fuente: memoria familiar (1 ene 2027). Pendiente de buscar en FamilySearch y Registro Civil."],
       timeline: [
         { year: "~1884–89", text: "Nace en Chiclana de la Frontera, Cádiz (edad 35 en 1919–24).", meta: "DGS 004988705/83" },
@@ -435,6 +455,10 @@ window.FAMILY_DATA = {
       fsSourcesCount: 0,
       gapReason: "HIPÓTESIS FUERTE (sin probar aún): en el padrón de 1904 (004988691/374) «Rafael Romero Bernal» (7 años, n. mar 1897, hijo de Pedro Romero de Chiclana y María Bernal) vivía en la casa #178, LITERALMENTE al lado de «Ángeles Susino» (#177). Confirmar con el literal de 1928.",
       summary: "Abuelo materno de la madre (pista oral familiar); fallecido alrededor de 1989.",
+      anecdotes: [
+        "¡Historia de vecinos puerta con puerta! En el padrón de San Fernando de 1904 (004988691/374), Rafael Romero Bernal (7 años) vivía en la Casa nº 178 y su futura esposa Ángela Sucino (6 años) vivía literalmente al lado, en la Casa nº 177.",
+        "En 1914–1919 existía otro Rafael Romero Bernal casi exacto en San Fernando (hijo de Ana Bernal Marín); la auditoría permitió separarlos para no mezclar familias."
+      ],
       notes: ["En ~1918–19 (KNLW-T8G, 004988694/970) Rafael Romero Bernal sigue soltero con su madre viuda María Bernal Marín (62) — ¡cuidado: existe OTRO homónimo en img 384 hijo de Ana Bernal Marín!", "Confirmar vínculo con el literal de 1928."],
       timeline: [{ year: "~1989", text: "Fallece alrededor de 1989.", meta: "Memoria familiar — sin acta todavía" }],
       sources: []
@@ -457,6 +481,10 @@ window.FAMILY_DATA = {
       fsSourcesCount: 0,
       gapReason: "HIPÓTESIS FUERTE (sin probar aún): en 1904 (004988691/374, #177) y ~1907–08 (004988690/358, Pago Herrera) aparece «Ángeles Susino / Angela Sucino Martinez» (n. ~1898, hija de Juan Sucino Lagostena, Hortelano, y Ana Martinez Vila/Vela), ¡vecina puerta con puerta de Rafael Romero Bernal! Confirmar con el literal de 1928.",
       summary: "Abuela materna de la madre (pista oral familiar); fallecida hacia agosto de 1979.",
+      anecdotes: [
+        "Creció en el Pago Herrera (San Fernando) como hija de hortelano y en 1904 era vecina puerta con puerta (Casa nº 177) de Rafael Romero Bernal (Casa nº 178).",
+        "Si el certificado literal de 1928 confirma su filiación, su rama conecta directamente con una genealogía muy documentada de los Sucino y Lagóstena en San Fernando hasta 1782."
+      ],
       notes: ["Perfil candidato en FS: Angela Sucino Martínez (LZD2-5PG, 1899), hija de Juan Antonio Sucino Lagostena (KHCB-M2P, 1860–1922) y Ana Martínez Vila (LZD2-5N4, 1874, m. 1894).", "Si el literal de 1928 lo confirma, desbloquea Gen 6–7 ya documentadas: Rafael Sucino Lanceta (LKKR-6YT, 1828–1896, 12 fuentes) × Mª Carmen Lagostena Añino (KNR4-7MM, 1821–1906, 16 fuentes) → Antonio Sucino Marín, Mª Dolores Lanceta Moreno, Francisco Lagóstena Migliona y Francisca Damiana Añino Almagro.", "Investigadora activa: colaborador FS (editó KHCB-M2P el 30 dic 2026)."],
       timeline: [{ year: "1979", text: "Fallece en [?agosto] de 1979.", meta: "Memoria familiar — sin acta todavía" }],
       sources: []
@@ -484,6 +512,9 @@ window.FAMILY_DATA = {
       fsSourcesCount: 1,
       gapReason: "PROVEN (Ramón → Juan Vidal & Margarita Benzo) por nacimiento civil 1848 (DGS 004988696/611, 16 feb 1848 2 AM), que confirma a Fran.co Vidal Propietario de Madrid. Discrepancia: abuela materna escrita «Maria Rodriguez».",
       summary: "Hijo de un carpintero del Arsenal de la Carraca; trabajó como jornalero y barquero en San Fernando.",
+      anecdotes: [
+        "Su apellido de origen ligur «Benzo» sufrió una mutación espectacular en los padrones manuscritos: los escribientes e índices lo anotaron como «Varco», «Berno», «Venso» y hasta «Belizón» (escrito así en la tinta de 1904)."
+      ],
       notes: [
         "Su apellido materno «Benzo» sufrió una deriva espectacular en los padrones: «Varco» (1885–86 idx), «Berno» (1889–90 idx), «Venso» (1894) y «Belizón» (escrito literalmente así en la tinta de 1904).",
         "En 1885–86 el escribiente le anotó «Medina» como lugar de nacimiento, pero en 1889–90, 1894 y 1904 dice San Fernando (coherente con su bautismo de 1848).",
@@ -527,6 +558,10 @@ window.FAMILY_DATA = {
       alertSummary: "Perfil duplicado en FamilySearch: GKFV-HG9 (1857, Medina-Sidonia), enlazado a sus hermanos Isabel (1860) y Antonio (1862). FamilySearch no tiene libros de Medina Sidonia digitalizados.",
       gapReason: "Consulta enviada al Archivo Histórico Diocesano de Cádiz (1 ene 2027) y mensaje enviado a colaborador FS en FamilySearch para hallar sus padres.",
       summary: "Gran descubrimiento de los padrones: nació en Medina Sidonia y se instaló en San Fernando hacia 1875.",
+      anecdotes: [
+        "El padrón de 1907–1909 reveló un detalle entrañable: ya viuda, Ana vivía con su hijo Juan en la Calle Alcedo nº 9, a solo cuatro portales de su hermana Isabel Terán Estudillo (Calle Alcedo nº 1).",
+        "En el padrón de 1889–1890 el índice automático convirtió «Ana Terán Estudillo» en «Ana Tesan Trujillo»."
+      ],
       notes: [
         "Los 5 padrones (1885–1909) confirman Medina / Medina Sidonia como lugar de nacimiento.",
         "El padrón de 1907–09 (Alcedo #9) la sitúa a 4 puertas de Isabel Terán Estudillo (Alcedo #1), probando al 100% que eran hermanas.",
@@ -573,6 +608,10 @@ window.FAMILY_DATA = {
       alertSummary: "AUDITORÍA 1868–1874 COMPLETADA: el hospital de 1869 (Vicente y Ana, Carrero, de Jerez) y Quintas 1874 #4 (Calle Molineros) son de «Romero», NO Roncero; Quintas 1868 (Calle Molineros 24) probablemente también. Los Barrios tiene 0 libros en el catálogo de FS.",
       gapReason: "Sin padres añadidos en el árbol. Su defunción (1899–1904) no está indexada en FamilySearch (solo 36 defunciones indexadas en todo San Fernando); solicitada al Registro Civil.",
       summary: "Natural de Los Barrios, pasó por Jerez (quintas 1868/1874) y se mudó a San Fernando hacia 1880–81 como empleado.",
+      anecdotes: [
+        "Durante años tuvo colgado como «hijo» a Rafael (1898), con una brecha imposible de 16 años; leer el padrón manuscrito de 1899 (Casa nº 6) resolvió el misterio: Rafael era en realidad su nieto, hijo de su hija Luisa.",
+        "La auditoría demostró que el ingreso hospitalario de 1869 en Jerez por oftalmía granulosa y la quinta de 1874 pertenecían a otro hombre (Francisco Romero Ortega, carrero de Jerez)."
+      ],
       notes: [
         "Su migración: Los Barrios (1849) → Jerez de la Frontera (donde nacieron Francisco 1875, Luisa 1876 y Concepción 1882) → San Fernando (~1880–81).",
         "Rafael (G4H8-MCZ, 1898) NO era su hijo, sino su nieto (hijo de Luisa). El supuesto bebé Romualdo de 1900 también quedó casi descartado.",
@@ -680,6 +719,10 @@ window.FAMILY_DATA = {
       fsSourcesCount: 0,
       gapReason: "PADRES HALLADOS (probable): en el padrón de 1885–86 (004988687/488–489, Casa #3 y 4) vive en la misma casa con sus padres Santiago Lá/Laa Baronil (50, Jornalero) y Gerónima Brenes Barea (44), y puso «Gerónima» a su hija de 1887!",
       summary: "Alfabetizada; sus padres Santiago Lá Baronil y Gerónima Brenes Barea fueron descubiertos en el padrón manuscrito de 1885–86.",
+      anecdotes: [
+        "En 1885–1886 vivía recién casada con su bebé Manuel (de 2 meses) en la misma Casa nº 3 y 4 que sus padres Santiago Lá Baronil y Gerónima Brenes Barea, y en 1887 puso el nombre «Gerónima» a su hija en honor a su madre.",
+        "Tanto ella como su marido Francisco sabían leer y escribir («Si»), algo poco habitual en familias jornaleras de finales del XIX."
+      ],
       notes: ["En la captura inicial borrosa parecía 1960; confirmado 1860.", "Su hermano Santiago Laa Brenes (KNLH-975) seguía viviendo junto a Francisco Rodríguez Fernández en 1907–09 (33SQ-GRGL-SSHV)."],
       timeline: [
         { year: "1860", text: "Nace en San Fernando, Cádiz.", meta: "Padrones 1885–86 (25) y 1894 (34)" },
@@ -709,7 +752,7 @@ window.FAMILY_DATA = {
       placesSummary: "San Fernando, Cádiz · Jornalero",
       father: null, mother: null,
       spouses: ["SF-GBB"],
-      children: ["P71P-44D"],
+      children: ["P71P-44D", "COL-LLB-H2", "COL-SLB-H1"],
       fsSourcesCount: 0,
       gapReason: "Descubierto en el padrón de 1885–86 (004988687/488–489) compartiendo la Casa #3 y 4 con su hija María Lá Brenes; en 1902–13 figura como «Santiago Laa Baraniel» (KNLQ-KTP).",
       summary: "Jornalero de San Fernando, padre de María Lá Brenes y al menos 6 hijos más (Leonor, Santiago, Ángel, Rosario, José y Luisa).",
@@ -731,7 +774,7 @@ window.FAMILY_DATA = {
       placesSummary: "San Fernando, Cádiz",
       father: null, mother: null,
       spouses: ["SF-SLB"],
-      children: ["P71P-44D"],
+      children: ["P71P-44D", "COL-LLB-H2", "COL-SLB-H1"],
       fsSourcesCount: 0,
       gapReason: "Descubierta en el padrón de 1885–86 (004988687/488–489) compartiendo la Casa #3 y 4 con María Lá Brenes (quien llamó «Gerónima» a su propia hija en 1887).",
       summary: "Natural de San Fernando; esposa de Santiago Lá Baronil y madre de María Lá Brenes.",
@@ -757,10 +800,14 @@ window.FAMILY_DATA = {
       father: "GWJY-BH3",
       mother: "GWJB-9MH",
       spouses: ["GWJY-BJ4"],
-      children: ["GWJB-MYX", "COL-JUA-1851"],
+      children: ["GWJB-MYX", "COL-MJV-1846", "COL-FAV-1849", "COL-JUA-1851"],
       fsSourcesCount: 2,
       gapReason: "Tiene 2 fuentes adjuntas («1846 Matrimonio» y «1851 Defuncion» por colaborador FS) pendientes de abrir y leer aquí.",
       summary: "Carpintero en el histórico Arsenal de la Carraca; murió joven (~30 años) de crisis pulmonar.",
+      anecdotes: [
+        "Trabajó como Calafate y Carpintero en el histórico Arsenal de la Carraca.",
+        "Falleció joven (~30 años) en abril de 1851 en el «Patio de Picolo nº [84|?88]» (Parroquia Castrense) de «Tisis pulmonal» — una lectura directa de la tinta corrigió el «Crisis pulmonar» del árbol."
+      ],
       notes: [
         "Su hija Juana Vidal Benzo (1851–1885) murió en el Hospital Central de la Sangre de Sevilla (acta ya leída!).",
         "Hermanos: Mª Cristina Vidal Soler (GWJB-3M2, 1832) y Francisco Vidal Soler (GWJB-998, 1835)."
@@ -852,6 +899,10 @@ window.FAMILY_DATA = {
       fsSourcesCount: 9,
       gapReason: "Tiene 9 fuentes adjuntas (incl. registro civil de 1852 indexado erróneamente como «Benita Parbula») pendientes de lectura directa.",
       summary: "Natural de Sevilla; casada en Jerez de la Frontera en 1846. Rama muy documentada (9 fuentes).",
+      anecdotes: [
+        "En el índice digital de 1852 su apellido «Pastoriza» quedó transcrito como «Benita Parbula».",
+        "Aunque FamilySearch la situaba nacida en Sevilla, su acta matrimonial original de 1846 en la Parroquia de San Marcos (Calle de la Carne) indica que tanto ella como sus padres eran naturales de Jerez de la Frontera."
+      ],
       notes: ["Curiosa trampa de índice: «Benita Parbula» (1852). Hermanas: Fancisca (1814–52) y Francisca (1827)."],
       timeline: [
         { year: "1819", text: "Nace en Sevilla, Andalucía.", meta: "Árbol FS" },
@@ -873,14 +924,18 @@ window.FAMILY_DATA = {
       death: "Fallecido (sin fecha/lugar)",
       occupation: "Calafate en el Arsenal de la Carraca (1846) · Propietario (1848) · Albañil (1852)",
       placesSummary: "Madrid → San Fernando · Calafate / Propietario / Albañil",
-      father: null, mother: null,
+      father: "LEAD-AV-1814", mother: null,
       spouses: ["GWJB-9MH"],
-      children: ["GWJB-MRP", "COL-FVS-1835"],
+      children: ["GWJB-MRP", "COL-MCV-1832", "COL-FVS-1835"],
       fsSourcesCount: 0,
       hasAlert: true,
       alertSummary: "GRAN PISTA (2 sep 1814, Poder especial 005413929/884): «Francisco Vidal», casado en San Fernando, hermano de Manuel Vidal e hijo del difunto D. Antonio Vidal, reclama 500 pesos sobre una casa en Calle de la Cruz Verde, Madrid. Falta confirmar que es el mismo esposo de Josefa Soler.",
       gapReason: "Confirmado «natural de la Villa y Corte de Madrid» (1848 y 22 may 1852, boda de Mª Cristina, 004988697/798). Falta confirmar si el Francisco Vidal del Poder de 1814 (padre D. Antonio Vidal) es el mismo hombre que casó con Josefa Soler.",
       summary: "Calafate del Arsenal de la Carraca, Propietario y Albañil, natural de la Villa y Corte de Madrid; con una extraordinaria pista notarial de 1814 (Calle de la Cruz Verde, Madrid).",
+      anecdotes: [
+        "Su pista más fascinante es un Poder especial del 2 de septiembre de 1814 ante el escribano de la Armada Cristóval Gómez (005413929/884): firmado de su puño y letra como «Francisco Vidal» (Soldado de Voluntarios distinguidos, casado), apodera a su hermano Manuel Vidal como únicos herederos de su difunto padre D. Antonio Vidal para cobrar un legado de 500 pesos fuertes sobre una casa en la Calle de la Cruz Verde de Madrid (albacea: el Contraste de la plata). Aún falta confirmar que sea el mismo hombre casado con Josefa Soler.",
+        "En solo seis años de registros de San Fernando aparece con tres oficios distintos: «Calafate en el Arsenal de la Carraca» (1846), «Propietario natural de Madrid» (1848) y «Albañil natural de la Villa y Corte de Madrid» (boda de Mª Cristina, 1852)."
+      ],
       notes: [
         "En 1846 (bautismo de Miguel José, img 244) figura como «Calafate en dicho Arsenal de la Carraca»; en 1848 (img 611) como «Propietario natural de Madrid»; el 22 may 1852 (boda de Mª Cristina, img 798) como «Albañil, natural de la Villa y Corte de Madrid»; en 1856 con domicilio «S. Bruno 4».",
         "Hijos conocidos: Juan (~1821–51), Mª Cristina (1832, m. Valentín Carrillo 22 may 1852) y Francisco (1835, Matriculado de Mar en 1855 y 1858)."
@@ -991,6 +1046,9 @@ window.FAMILY_DATA = {
       fsSourcesCount: 9,
       gapReason: "9 fuentes adjuntas (editadas recientemente por colaborador FS en 2025–2026) — pendientes de lectura directa.",
       summary: "Trabajador del campo en Jerez de la Frontera, residente en la Calle Bizcocheros.",
+      anecdotes: [
+        "¡Trampa de homónimo + OCR histórico! La defunción de 1854 adjunta en FamilySearch pertenecía a «D. Manuel Rodríguez» (con tratamiento de Don, hijo de un Empleado y de «D.ª Inés Ramírez de Jerez»). El OCR leyó «de Jerez» como «de Perez» y generó una madre fantasma en Generación 9. Tu antepasado real siempre figuró como trabajador «del Campo»."
+      ],
       notes: ["3 hermanos registrados: GRNB-C7C (1791–1854), PNM2-HKL (1800), GRFL-HL9 (1806–1867)."],
       timeline: [
         { year: "~1790", text: "Nace en Jerez de la Frontera.", meta: "5 fuentes adjuntas" },
@@ -1078,15 +1136,24 @@ window.FAMILY_DATA = {
       ]
     },
 
-    // GEN 8 — 5× GREAT-GRANDPARENTS (IDs discovered, NOT yet opened!)
-    { id: "G15H-9C6", name: "Francisco Benzo", gen: 8, branch: "vidal", role: "direct", grade: "lead", lifespan: "1748 – fallecido", placesSummary: "Savona, Liguria, Italia (0 fuentes)", father: null, mother: null, spouses: ["G154-4QR"], children: ["GQTR-62T"], fsSourcesCount: null, summary: "ID detectado desde Nicolás Benzo Vázquez (GQTR-62T); ficha aún sin abrir.", notes: ["Generación 8 todavía no visitada en FamilySearch."], timeline: [], sources: [] },
+    // NEW GEN 5 LEAD PARENTS OF CARMEN SÁNCHEZ ESTUDILLO (1894 CENSUS)
+    { id: "LEAD-ASC", name: "Antonio Sánchez [Cantos|Castro]", gen: 5, branch: "vidal", role: "direct", grade: "lead", lifespan: "~1864 – fallecido", birth: "~1864 · San Fernando, Cádiz (edad 30 en 1894)", occupation: "Zapatero (1894)", residence: "Casa #20, San Fernando (1894)", placesSummary: "San Fernando · Zapatero (pista 1894)", father: null, mother: null, spouses: ["LEAD-MEH"], children: ["P71G-PMX"], fsSourcesCount: 0, gapReason: "Pista fuerte (1894, 004988689/499, Casa #20): padre de María del Carmen Sánchez Estudillo (4 años, b. ~1890). Confirmar con el literal de 1919 de José Vidal Sánchez.", summary: "Zapatero de San Fernando; padre candidato de Carmen Sánchez Estudillo (~1890) según el padrón de 1894.", anecdotes: ["En el padrón de 1894 figura con oficio de Zapatero y cuatro hijos pequeños: Antonia, José, María del Carmen (4 años) y Diego."], notes: ["Indexado como «Antonio Sánchez Cantos» en FamilySearch."], timeline: [{ year: "1894", text: "Casa #20, 30 años, Casado, Zapatero, con María Estudillo Huerta e hijos.", meta: "DGS 004988689, img 499 · KNL3-VLR" }], sources: [{ title: "Padrón San Fernando 1894", cite: "DGS 004988689, img 499, Casa #20 · KNL3-VLR", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG2-YHB?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AKNL3-VLR&action=view&cc=2015325" }] },
+    { id: "LEAD-MEH", name: "María Estudillo Huerta", gen: 5, branch: "vidal", role: "direct", grade: "lead", lifespan: "~1865 – fallecida", residence: "Casa #20, San Fernando (1894)", placesSummary: "San Fernando (pista 1894)", father: null, mother: null, spouses: ["LEAD-ASC"], children: ["P71G-PMX"], fsSourcesCount: 0, gapReason: "Pista fuerte (1894, 004988689/499, Casa #20): madre de María del Carmen Sánchez Estudillo (~1890). Confirmar con el literal de 1919.", summary: "Esposa de Antonio Sánchez [Cantos|Castro]; madre candidata de Carmen Sánchez Estudillo.", anecdotes: [], notes: [], timeline: [{ year: "1894", text: "Casa #20 junto a Antonio Sánchez y sus hijos Antonia, José, María del Carmen y Diego.", meta: "DGS 004988689, img 499" }], sources: [{ title: "Padrón San Fernando 1894", cite: "DGS 004988689, img 499, Casa #20", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG2-YHB?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AKNL3-VLR&action=view&cc=2015325" }] },
+
+    // GEN 8 — 5× GREAT-GRANDPARENTS
+    { id: "LEAD-AV-1814", name: "D. Antonio Vidal", gen: 8, branch: "vidal", role: "direct", grade: "lead", lifespan: "† antes de sep 1814", death: "Fallecido antes del 2 sep 1814", placesSummary: "Madrid / San Fernando · Pista Poder 1814", father: null, mother: null, spouses: [], children: ["GWJY-BH3", "COL-MVD-1814"], fsSourcesCount: 0, hasAlert: true, alertSummary: "Pista de muy alto interés (Poder especial de 2 sep 1814, DGS 005413929/884): padre difunto de Francisco Vidal (casado en San Fernando) y Manuel Vidal, herederos de un legado sobre una casa en Calle de la Cruz Verde, Madrid. Falta confirmar que ese Francisco sea el esposo de Josefa Soler.", gapReason: "El Poder especial de 1814 no nombra a Josefa Soler; queda como pista (lead) hasta hallar un matrimonio o testamento puente.", summary: "Posible padre de Francisco Vidal (GWJY-BH3) y de Manuel Vidal según el Poder especial notarial del 2 de septiembre de 1814.", anecdotes: ["Tratamiento de «Don» («D. Antonio Vidal») en la escritura ante el escribano de la Armada Cristóval Gómez (1814), donde sus hijos reclaman 500 pesos fuertes ligados a una casa en la madrileña Calle de la Cruz Verde."], notes: ["No se halló su testamento propio en los protocolos de San Fernando 1790–1830 indexados en Full-Text."], timeline: [{ year: "<1814", text: "Ya había fallecido el 2 de septiembre de 1814 cuando sus hijos Francisco y Manuel Vidal otorgan poder en San Fernando.", meta: "DGS 005413929, imgs 884–887" }], sources: [{ title: "Poder especial 2 sep 1814 (San Fernando)", cite: "DGS 005413929, imgs 884–887 · 3QS7-89MF-WFDN", url: "https://www.familysearch.org/ark:/61903/3:1:3QS7-89MF-WFDN?view=fullText&keywords=Francisco%20Vidal%2CMadrid&searchForm=advanced&lang=en" }] },
+    { id: "G15H-9C6", name: "Francisco Benzo", gen: 8, branch: "vidal", role: "direct", grade: "lead", lifespan: "1748 – fallecido", placesSummary: "Savona, Liguria, Italia (0 fuentes)", father: null, mother: null, spouses: ["G154-4QR"], children: ["GQTR-62T", "COL-JBV-1782"], fsSourcesCount: 0, summary: "Posible origen italiano de la rama Benzo (Savona, Liguria); aún sin fuentes adjuntas en FamilySearch.", anecdotes: ["Atribuido a Savona (Liguria, Italia) — muy coherente con la histórica colonia mercantil genovesa asentada en la Bahía de Cádiz y Sanlúcar en el siglo XVIII, aunque todavía pendiente de prueba documental."], notes: ["Editado el 17 dic 2024 por colaborador FS (0 fuentes)."], timeline: [], sources: [] },
     { id: "G154-4QR", name: "Maria Josefa Vazquez", gen: 8, branch: "vidal", role: "direct", grade: "lead", lifespan: "1748 – fallecida", placesSummary: "Sanlúcar de Barrameda (0 fuentes)", father: null, mother: null, spouses: ["G15H-9C6"], children: ["GQTR-62T"], fsSourcesCount: null, summary: "ID detectado desde Nicolás Benzo Vázquez (GQTR-62T); ficha aún sin abrir.", notes: ["Generación 8 todavía no visitada en FamilySearch."], timeline: [], sources: [] },
     { id: "GWJY-51Y", name: "Juan Simón García", gen: 8, branch: "vidal", role: "direct", grade: "lead", lifespan: "Fallecido (sin fecha)", placesSummary: "No abierto todavía", father: null, mother: null, spouses: ["GWJY-TJW"], children: ["GQTR-8XL"], fsSourcesCount: null, summary: "ID detectado desde Mª Encarnación García Aguilar (GQTR-8XL); aún sin abrir.", notes: ["Generación 8 todavía no visitada en FamilySearch."], timeline: [], sources: [] },
     { id: "GWJY-TJW", name: "Gertrudis Aguilar", gen: 8, branch: "vidal", role: "direct", grade: "lead", lifespan: "Fallecida (sin fecha)", placesSummary: "No abierto todavía", father: null, mother: null, spouses: ["GWJY-51Y"], children: ["GQTR-8XL"], fsSourcesCount: null, summary: "ID detectado desde Mª Encarnación García Aguilar (GQTR-8XL); aún sin abrir.", notes: ["Generación 8 todavía no visitada en FamilySearch."], timeline: [], sources: [] },
     { id: "GRFL-WD9", name: "Francisco Rodriguez", gen: 8, branch: "roncero", role: "direct", grade: "lead", lifespan: "1770 – fallecido", placesSummary: "No abierto todavía", father: null, mother: null, spouses: ["GRFL-8DY"], children: ["G2L2-MZJ"], fsSourcesCount: null, summary: "ID detectado desde Manuel Rodríguez Ramírez (G2L2-MZJ); aún sin abrir.", notes: ["Generación 8 todavía no visitada en FamilySearch."], timeline: [], sources: [] },
     { id: "GRFL-8DY", name: "Inés Ramirez de Perez", gen: 8, branch: "roncero", role: "direct", grade: "lead", lifespan: "1770 – fallecida", placesSummary: "No abierto todavía", father: null, mother: null, spouses: ["GRFL-WD9"], children: ["G2L2-MZJ"], fsSourcesCount: null, summary: "ID detectado desde Manuel Rodríguez Ramírez (G2L2-MZJ); aún sin abrir.", notes: ["Generación 8 todavía no visitada en FamilySearch."], timeline: [], sources: [] },
     { id: "GZ71-F6J", name: "Domingo Abalo", gen: 8, branch: "roncero", role: "direct", grade: "lead", lifespan: "1750 – fallecido", placesSummary: "No abierto todavía", father: null, mother: null, spouses: ["GZ71-XYD"], children: ["G2L2-6Z4"], fsSourcesCount: null, summary: "ID detectado desde Mariana Ábalos Romero (G2L2-6Z4); aún sin abrir.", notes: ["Generación 8 todavía no visitada en FamilySearch."], timeline: [], sources: [] },
-    { id: "GZ71-XYD", name: "Sebastiana Romero García", gen: 8, branch: "roncero", role: "direct", grade: "proven", lifespan: "1751 – 24 may 1841", birth: "~1751 · Jerez de la Frontera, Cádiz", death: "24 may 1841 · Calle de la Merced nº 20, Jerez (tisis pulmonar)", placesSummary: "Jerez, C/ Merced 20 · Gen 9 PROBADA!", father: null, mother: null, spouses: ["GZ71-F6J"], children: ["G2L2-6Z4"], fsSourcesCount: 6, summary: "Defunción civil de 1841 leída en tinta (DGS 005158455/154): PRUEBA la Generación 9 — hija de Sebastián Romero (GY6T-2KH) y Francisca García (GY6T-KWZ), ambos de Jerez, profesión Campo.", notes: ["Falleció de tisis pulmonar, sin testamento, enterrada en el Cementerio general de Jerez."], timeline: [{ year: "1841", text: "Fallece el 24 may en Calle de la Merced nº 20, Jerez; padres Sebastián Romero y Francisca García (Campo).", meta: "DGS 005158455, img 154/647 · Libro 76, Núm. 302 · QLYZ-LNQK" }], sources: [{ title: "Defunción civil Jerez 24 may 1841 (Gen 9 probada)", cite: "DGS 005158455, img 154/647 · QLYZ-LNQK", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9YTB-S9NM?view=explore&action=view&cc=2015325" }] },
+    { id: "GZ71-XYD", name: "Sebastiana Romero García", gen: 8, branch: "roncero", role: "direct", grade: "proven", lifespan: "1751 – 24 may 1841", birth: "~1751 · Jerez de la Frontera, Cádiz", death: "24 may 1841 · Calle de la Merced nº 20, Jerez (tisis pulmonar)", placesSummary: "Jerez, C/ Merced 20 · Gen 9 PROBADA!", father: "GY6T-2KH", mother: "GY6T-KWZ", spouses: ["GZ71-F6J"], children: ["G2L2-6Z4"], fsSourcesCount: 6, summary: "Defunción civil de 1841 leída en tinta (DGS 005158455/154): PRUEBA la Generación 9 — hija de Sebastián Romero (GY6T-2KH) y Francisca García (GY6T-KWZ), ambos de Jerez, profesión Campo.", anecdotes: ["Vivió alrededor de 90 años (1751–1841) en Jerez de la Frontera, falleciendo en la Calle de la Merced nº 20 sin hacer testamento; su acta civil de 1841 es el registro primario más antiguo que nos abre la Generación 9."], notes: ["Falleció de tisis pulmonar, sin testamento, enterrada en el Cementerio general de Jerez."], timeline: [{ year: "1841", text: "Fallece el 24 may en Calle de la Merced nº 20, Jerez; padres Sebastián Romero y Francisca García (Campo).", meta: "DGS 005158455, img 154/647 · Libro 76, Núm. 302 · QLYZ-LNQK" }], sources: [{ title: "Defunción civil Jerez 24 may 1841 (Gen 9 probada)", cite: "DGS 005158455, img 154/647 · QLYZ-LNQK", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9YTB-S9NM?view=explore&action=view&cc=2015325" }] },
+
+    // GEN 9 — 6× GREAT-GRANDPARENTS (PROVED FROM 1841 DEATH RECORD!)
+    { id: "GY6T-2KH", name: "Sebastián Romero", gen: 9, branch: "roncero", role: "direct", grade: "proven", lifespan: "~1725 – fallecido", birth: "Natural de Jerez de la Frontera, Cádiz", occupation: "Campo", placesSummary: "Jerez de la Frontera · Campo", father: null, mother: null, spouses: ["GY6T-KWZ"], children: ["GZ71-XYD"], fsSourcesCount: 1, summary: "Antepasado más antiguo probado por acta original (defunción de su hija Sebastiana Romero García, 24 may 1841, Jerez).", anecdotes: ["Confirmado como natural de Jerez y trabajador del Campo en el libro 76 de defunciones civiles de 1841."], notes: [], timeline: [{ year: "1841", text: "Nombrado como padre de Sebastiana Romero García («Sebastian Romero y Franca. Garcia, ambos de esta Ciud., Campo»).", meta: "DGS 005158455, img 154/647" }], sources: [{ title: "Defunción de su hija Sebastiana (24 may 1841)", cite: "DGS 005158455, img 154/647 · QLYZ-LNQK", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9YTB-S9NM?view=explore&action=view&cc=2015325" }] },
+    { id: "GY6T-KWZ", name: "Francisca García", gen: 9, branch: "roncero", role: "direct", grade: "proven", lifespan: "~1725 – fallecida", birth: "Natural de Jerez de la Frontera, Cádiz", placesSummary: "Jerez de la Frontera, Cádiz", father: null, mother: null, spouses: ["GY6T-2KH"], children: ["GZ71-XYD"], fsSourcesCount: 1, summary: "Antepasada más antigua probada por acta original (defunción de su hija Sebastiana Romero García, 24 may 1841, Jerez).", anecdotes: [], notes: [], timeline: [{ year: "1841", text: "Nombrada como madre de Sebastiana Romero García («ambos de esta Ciud.»).", meta: "DGS 005158455, img 154/647" }], sources: [{ title: "Defunción de su hija Sebastiana (24 may 1841)", cite: "DGS 005158455, img 154/647 · QLYZ-LNQK", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9YTB-S9NM?view=explore&action=view&cc=2015325" }] },
 
     // KEY COLLATERALS DISCOVERED IN RECORDS
     {
@@ -1196,6 +1263,118 @@ window.FAMILY_DATA = {
       notes: ["Margarita tendría ~45 años y Francisco ~30 (posible biológicamente)."],
       timeline: [{ year: "1865", text: "Nacimiento listado en FamilySearch.", meta: "0 fuentes" }],
       sources: []
+    },
+    {
+      id: "COL-ISA-MUN", name: "Isabel Muñoz", gen: 3, branch: "munoz", role: "collateral", grade: "probable",
+      lifespan: "~1916–1921 – ?", birth: "~1916–1921 · Chiclana de la Frontera, Cádiz (3 años en 1919–24)", placesSummary: "Chiclana → San Fernando · Hermana mayor de Manuela Muñoz Ramos",
+      father: "ORAL-MM", mother: "ORAL-LR", spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermana mayor de Manuela Muñoz Ramos confirmada por la familia y localizada con 3 años en Calle Constitución nº 302 (1919–24).",
+      anecdotes: ["Su presencia en el padrón de 1919–1924 junto al oficio de Barbero permitió identificar sin duda el hogar de Manuel/Pascual Muñoz y Leonor Ramos."],
+      notes: [], timeline: [{ year: "1919–24", text: "Edad 3, nacida en Chiclana, en Calle Constitución #302.", meta: "DGS 004988705/83 · KNL4-26L" }],
+      sources: [{ title: "Padrón San Fernando 1919–24", cite: "DGS 004988705, img 83 · KNL4-26L", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG1-CW8?view=explore&action=view&lang=en&groupId=TH-1951-23187-19691-36" }]
+    },
+    {
+      id: "COL-LUI-1899", name: "Luis Rodríguez Roncero", gen: 3, branch: "roncero", role: "collateral", grade: "proven",
+      lifespan: "[5|?8] ago 1899 – ?", birth: "[5|?8] ago 1899 · San Fernando, Cádiz", placesSummary: "San Fernando · Hermano de Rafael Rodríguez Roncero",
+      father: null, mother: "COL-LUI-1876", spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Recién nacido en el padrón de 1899 (Casa #6), hijo de Luisa Roncero Rodríguez y Francisco Rodríguez Honorato.",
+      notes: [], timeline: [{ year: "1899", text: "Nace en agosto de 1899 en San Fernando.", meta: "DGS 004988689/833 · KNL3-17S" }],
+      sources: [{ title: "Padrón San Fernando 1899", cite: "DGS 004988689, img 833 · KNL3-17S", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG2-TS3?view=index&cc=2015325&lang=fr" }]
+    },
+    {
+      id: "COL-MRL-1885", name: "Manuel Rodríguez Lá", fsId: "P71P-795", gen: 4, branch: "roncero", role: "collateral", grade: "probable",
+      lifespan: "~1885 – ?", birth: "~1885 · San Fernando, Cádiz (2 meses en 1885–86)", placesSummary: "San Fernando · Hermano de Rosario Rodríguez Lá",
+      father: "P71G-YT3", mother: "P71P-44D", spouses: [], children: [], fsSourcesCount: 1,
+      summary: "Hermano mayor de Rosario Rodríguez Lá; aparece con 2 meses en 1885–86 (Casa #3 y 4) y en 1894 (Casa #9).",
+      notes: [], timeline: [{ year: "1885–86", text: "2 meses, Casa #3 y 4 con sus padres y abuelos maternos.", meta: "DGS 004988687/489" }],
+      sources: [{ title: "Padrón San Fernando 1885–86", cite: "DGS 004988687, img 489", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RLT-6YY?view=explore&cc=2015325" }]
+    },
+    {
+      id: "COL-GRL-1887", name: "Gerónima Rodríguez Lá", fsId: "P71G-4JB", gen: 4, branch: "roncero", role: "collateral", grade: "lead",
+      lifespan: "1887 – ?", birth: "1887 · San Fernando, Cádiz", placesSummary: "San Fernando · Hermana de Rosario Rodríguez Lá",
+      father: "P71G-YT3", mother: "P71P-44D", spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermana de Rosario Rodríguez Lá; recibió el nombre de su abuela materna Gerónima Brenes Barea.",
+      notes: [], timeline: [{ year: "1887", text: "Nace en San Fernando.", meta: "Árbol FS" }], sources: []
+    },
+    {
+      id: "COL-ANT-1862", name: "Antonio Terán Estudillo", fsId: "GKFV-37P", gen: 5, branch: "vidal", role: "collateral", grade: "lead",
+      lifespan: "~1862 – fallecido", birth: "~1862 · Medina Sidonia, Cádiz", placesSummary: "Medina Sidonia · Hermano de Ana e Isabel Terán Estudillo",
+      father: null, mother: null, spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermano de Ana Terán Estudillo listado en el perfil duplicado GKFV-HG9 (0 fuentes).",
+      notes: [], timeline: [{ year: "~1862", text: "Nace en Medina Sidonia.", meta: "Árbol FS (0 fuentes)" }], sources: []
+    },
+    {
+      id: "COL-MJV-1846", name: "Miguel José Vidal Benzo", fsId: "GWJB-SHP", gen: 5, branch: "vidal", role: "collateral", grade: "proven",
+      lifespan: "baut. 7 jun 1846 – ?", birth: "Jun 1846 · San Fernando, Cádiz", placesSummary: "San Fernando · Hermano mayor de Ramón Vidal Benzo",
+      father: "GWJB-MRP", mother: "GWJY-BJ4", spouses: [], children: [], fsSourcesCount: 1,
+      summary: "Primogénito de Juan Vidal Soler y Margarita Benzo García; su bautismo de 1846 confirmó que su abuelo Francisco Vidal era Calafate en el Arsenal de la Carraca.",
+      notes: [], timeline: [{ year: "1846", text: "Bautizado el 7 de junio en San Fernando.", meta: "DGS 004988696, imgs 244–245" }],
+      sources: [{ title: "Bautismo 7 jun 1846", cite: "DGS 004988696, imgs 244–245 · 33S7-9RG2-928B", url: "https://www.familysearch.org/ark:/61903/3:1:33S7-9RG2-928B?view=fullText&keywords=Francisco+Vidal%2CSoler%2CSan+Fernando%2CC%C3%A1diz&searchForm=advanced&lang=en" }]
+    },
+    {
+      id: "COL-FAV-1849", name: "Francisco de Asís Vidal Benzo", fsId: "GWJY-B4F", gen: 5, branch: "vidal", role: "collateral", grade: "proven",
+      lifespan: "nov 1849 – ?", birth: "Nov 1849 · San Fernando, Cádiz", placesSummary: "San Fernando · Hermano de Ramón Vidal Benzo",
+      father: "GWJB-MRP", mother: "GWJY-BJ4", spouses: [], children: [], fsSourcesCount: 1,
+      summary: "Hermano de Ramón Vidal Benzo; su bautismo de nov 1849 (Parroquia Castrense) resolvió el nombre exacto de su abuela materna María de la Encarnación García.",
+      notes: [], timeline: [{ year: "1849", text: "Bautizado en noviembre de 1849 en la Parroquia Castrense.", meta: "DGS 004988697, img 689" }],
+      sources: [{ title: "Bautismo nov 1849", cite: "DGS 004988697, img 689 · 33SQ-GRGM-9GL4", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRGM-9GL4?view=fullText&keywords=Francisco+Vidal%2CSoler%2CSan+Fernando%2CC%C3%A1diz&searchForm=advanced&lang=en&groupId=M94X-QQP" }]
+    },
+    {
+      id: "COL-SLB-H1", name: "Santiago Lá / Laa Brenes", gen: 5, branch: "roncero", role: "collateral", grade: "probable",
+      lifespan: "~1870 – ?", birth: "~1870 · San Fernando, Cádiz (15 años en 1885–86)", placesSummary: "San Fernando · Hermano de María Lá Brenes",
+      father: "SF-SLB", mother: "SF-GBB", spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermano de María Lá Brenes; en 1907–1909 (KNLH-975) seguía viviendo junto a su cuñado Francisco Rodríguez Fernández.",
+      notes: [], timeline: [{ year: "1885–86", text: "Edad 15, Casa #3 y 4 con sus padres y su hermana María.", meta: "DGS 004988687, img 488" }],
+      sources: [{ title: "Padrón San Fernando 1885–86", cite: "DGS 004988687, img 488", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRLT-XQF?view=explore&cc=2015325" }]
+    },
+    {
+      id: "COL-LLB-H2", name: "Leonor Lá Brenes", gen: 5, branch: "roncero", role: "collateral", grade: "probable",
+      lifespan: "~1867 – ?", birth: "~1867 · San Fernando, Cádiz (18 años en 1885–86)", placesSummary: "San Fernando · Hermana de María Lá Brenes",
+      father: "SF-SLB", mother: "SF-GBB", spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermana de María Lá Brenes (junto a Ángel, Rosario, José y Luisa en el padrón de 1885–86).",
+      notes: [], timeline: [{ year: "1885–86", text: "Edad 18, soltera, Casa #3 y 4.", meta: "DGS 004988687, img 488" }],
+      sources: [{ title: "Padrón San Fernando 1885–86", cite: "DGS 004988687, img 488", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRLT-XQF?view=explore&cc=2015325" }]
+    },
+    {
+      id: "COL-MCV-1832", name: "Mª Cristina Vidal Soler", fsId: "GWJB-3M2", gen: 6, branch: "vidal", role: "collateral", grade: "proven",
+      lifespan: "1832 – fallecida", birth: "1832 · San Fernando, Cádiz", marriage: "22 may 1852 · San Fernando (con Valentín Carrillo)", placesSummary: "San Fernando · Hermana de Juan Vidal Soler",
+      father: "GWJY-BH3", mother: "GWJB-9MH", spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermana de Juan Vidal Soler; su acta de matrimonio de 1852 confirmó que su padre Francisco Vidal era «Albañil, natural de la Villa y Corte de Madrid».",
+      notes: [], timeline: [{ year: "1852", text: "Se casa el 22 may con Valentín Carrillo en San Fernando.", meta: "DGS 004988697, img 798/935" }],
+      sources: [{ title: "Matrimonio 22 may 1852", cite: "DGS 004988697, img 798/935 · 33SQ-GRGM-9G4M", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRGM-9G4M" }]
+    },
+    {
+      id: "COL-FPG-1814", name: "Francisca Pastoriza Guisado", fsId: "LYJ7-MZW", gen: 6, branch: "roncero", role: "collateral", grade: "proven",
+      lifespan: "1814 – 12 nov 1852", birth: "1814 · Jerez de la Frontera", death: "12 nov 1852 · Jerez de la Frontera", placesSummary: "Jerez · Hermana de Benita Pastoriza Guisado",
+      father: "LDQ1-CH7", mother: "LDQ1-CCK", spouses: [], children: [], fsSourcesCount: 2,
+      summary: "Hermana mayor de Benita; su defunción civil de 1852 probó que Domingo Pastoriza ya había fallecido antes de nov 1852 y que ambos padres eran de Jerez.",
+      notes: [], timeline: [{ year: "1852", text: "Fallece el 12 de noviembre en Jerez.", meta: "DGS 005158466, img 604/667" }],
+      sources: [{ title: "Defunción 12 nov 1852", cite: "DGS 005158466, img 604/667 · QLYZ-872R", url: "https://www.familysearch.org/ark:/61903/3:1:33SQ-GYYM-9PNS?view=explore&action=view&cc=2015325" }]
+    },
+    {
+      id: "COL-JRA-1808", name: "Juan Rodríguez de Avalo", fsId: "GZVC-663", gen: 6, branch: "roncero", role: "collateral", grade: "proven",
+      lifespan: "~1808 – 1860", birth: "~1808 · Jerez de la Frontera", death: "1860 · Jerez de la Frontera (52 años)", placesSummary: "Jerez · Hermano de Domingo Rodríguez Abalos",
+      father: "G2L2-MZJ", mother: "G2L2-6Z4", spouses: [], children: [], fsSourcesCount: 3,
+      summary: "Hermano mayor de Domingo Rodríguez Abalos; su defunción de 1860 (52 años) demostró que su madre Mariana Ábalos no pudo nacer en 1796.",
+      notes: [], timeline: [{ year: "1860", text: "Fallece en Jerez con 52 años.", meta: "DGS 005158773, img 619" }],
+      sources: [{ title: "Defunción Jerez 1860", cite: "DGS 005158773, img 619" }]
+    },
+    {
+      id: "COL-MVD-1814", name: "Manuel Vidal", gen: 7, branch: "vidal", role: "collateral", grade: "lead",
+      lifespan: "Vivo en sep 1814", placesSummary: "Madrid / San Fernando · Hermano en Poder 1814",
+      father: "LEAD-AV-1814", mother: null, spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermano y coheredero de Francisco Vidal en el Poder especial del 2 de septiembre de 1814 (hijos del difunto D. Antonio Vidal).",
+      anecdotes: ["Apoderado por su hermano Francisco en 1814 para cobrar los 500 pesos fuertes del legado sobre la casa de la Calle de la Cruz Verde en Madrid."],
+      notes: ["Grado «Pista» (lead) hasta confirmar que el Francisco de 1814 es el mismo que el esposo de Josefa Soler."],
+      timeline: [{ year: "1814", text: "Recibe poder especial de su hermano Francisco Vidal en San Fernando.", meta: "DGS 005413929, imgs 884–887" }],
+      sources: [{ title: "Poder especial 2 sep 1814", cite: "DGS 005413929, imgs 884–887 · 3QS7-89MF-WFDN", url: "https://www.familysearch.org/ark:/61903/3:1:3QS7-89MF-WFDN?view=fullText&keywords=Francisco%20Vidal%2CMadrid&searchForm=advanced&lang=en" }]
+    },
+    {
+      id: "COL-JBV-1782", name: "José Benzo Vázquez", fsId: "G154-LBN", gen: 7, branch: "vidal", role: "collateral", grade: "lead",
+      lifespan: "1782 – fallecido", birth: "1782 · Sanlúcar de Barrameda", placesSummary: "Sanlúcar de Barrameda · Hermano de Nicolás Benzo",
+      father: "G15H-9C6", mother: "G154-4QR", spouses: [], children: [], fsSourcesCount: 0,
+      summary: "Hermano de Nicolás Benzo Vázquez listado en FamilySearch (0 fuentes).",
+      notes: [], timeline: [{ year: "1782", text: "Nace en Sanlúcar de Barrameda.", meta: "Árbol FS (0 fuentes)" }], sources: []
     }
   ],
 
