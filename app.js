@@ -167,7 +167,7 @@
   function getEvidence(p) {
     const docs = (DATA.artifacts || []).filter((d) => d.peopleIds.includes(p.id));
     const srcCount = (p.sources || []).length;
-    if (p.living) return { score: 5, text: "Persona viva · datos básicos del árbol familiar" };
+    if (p.living) return { score: 5, text: "Persona viva · datos básicos familiares" };
     if (p.grade === "proven") {
       const score = Math.min(5, Math.max(4, 3 + (docs.length ? 1 : 0) + (srcCount >= 2 ? 1 : 0)));
       return { score, text: `Probado · ${score}/5 · ${Math.max(srcCount, docs.length, 1)} fuente(s) leídas en tinta` };
@@ -178,7 +178,7 @@
     }
     if (p.grade === "lead") {
       const score = docs.length ? 2 : 1;
-      return { score, text: `Pista · ${score}/5 · hipótesis o árbol sin acta definitiva` };
+      return { score, text: `Pista · ${score}/5 · hipótesis pendiente de acta definitiva` };
     }
     return { score: 1, text: "Hueco · 1/5 · faltan registros de padres" };
   }
@@ -805,13 +805,10 @@
       [1, 2, 3, 4, 5].map((n) => el("i", { class: n <= ev.score ? "on" : "" }))
     );
 
-    const displayId = p.fsId || p.id;
-    const url = fsUrl(displayId);
     pcHead.innerHTML = "";
     pcHead.appendChild(el("h2", { id: "pc-name", text: p.name }));
     pcHead.appendChild(el("div", { class: "pc-sub" }, [
-      `${p.role === "collateral" ? "Colateral" : (REL_LABELS[p.gen] || `Gen ${p.gen}`)} · ${p.lifespan} `,
-      url ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer", style: "color:var(--amber);text-decoration:none;font-weight:600;", text: `· FS ${displayId} ↗` }) : ""
+      `${p.role === "collateral" ? "Colateral" : (REL_LABELS[p.gen] || `Gen ${p.gen}`)} · ${p.lifespan}`
     ]));
     pcHead.appendChild(el("div", { class: "confidence-bar" }, [
       bars,
@@ -868,7 +865,7 @@
           el("div", { class: "ripple-top" }, [
             el("div", {}, [
               el("div", { class: "ripple-kicker", text: "¿Y SI NO HUBIERA LLEGADO?" }),
-              el("div", { class: "ripple-sub", text: "Simulador de descendencia directa en el árbol" })
+              el("div", { class: "ripple-sub", text: "Simulador de descendencia directa" })
             ]),
             el("span", {
               class: `ripple-badge${state.rippleActive ? " gone" : ""}`,
