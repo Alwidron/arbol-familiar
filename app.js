@@ -403,14 +403,20 @@
   }
 
   // Reusable 2-finger pinch-to-zoom + 1-finger drag-to-pan + wheel zoom helper
+  // Supports starting drags/pinches directly on names, wedges, or cards without getting stuck.
   function attachPinchPan(container, getT, setT, opts = {}) {
     const minS = opts.minScale || 0.25;
     const maxS = opts.maxScale || 4.5;
     const ignoreSelector = opts.ignoreSelector || null;
+    const DRAG_THRESHOLD = 6;
     const pointers = new Map();
     let startT = null;
     let startMid = null;
     let startDist = 0;
+    let downOrigin = null;
+    let didDrag = false;
+    let suppressClick = false;
+    let suppressTimer = null;
 
     function getMidAndDist() {
       const pts = Array.from(pointers.values());
@@ -424,20 +430,54 @@
       };
     }
 
+    function captureAll() {
+      for (const id of pointers.keys()) {
+        try { container.setPointerCapture(id); } catch (_) {}
+      }
+    }
+
+    // Suppress accidental tap/click right after a drag or pinch gesture
+    container.addEventListener("click", (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
+
     container.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
       if (pointers.size === 0 && ignoreSelector && e.target.closest(ignoreSelector)) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      container.setPointerCapture(e.pointerId);
       startT = { ...getT() };
       const md = getMidAndDist();
       startMid = { x: md.x, y: md.y };
       startDist = md.dist;
+      if (pointers.size === 1) {
+        downOrigin = { x: md.x, y: md.y };
+        didDrag = false;
+      } else {
+        didDrag = true;
+        captureAll();
+      }
     });
 
     container.addEventListener("pointermove", (e) => {
       if (!pointers.has(e.pointerId) || !startT) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const md = getMidAndDist();
+      if (!didDrag) {
+        if (pointers.size >= 2 || (downOrigin && Math.hypot(md.x - downOrigin.x, md.y - downOrigin.y) >= DRAG_THRESHOLD)) {
+          didDrag = true;
+          captureAll();
+          // Re-anchor startMid so there is no initial jump past the threshold
+          startT = { ...getT() };
+          startMid = { x: md.x, y: md.y };
+          startDist = md.dist;
+        } else {
+          return;
+        }
+      }
       if (pointers.size === 1) {
         setT({
           tx: startT.tx + (md.x - startMid.x),
@@ -462,13 +502,21 @@
     function release(e) {
       if (!pointers.has(e.pointerId)) return;
       pointers.delete(e.pointerId);
+      try { if (container.hasPointerCapture(e.pointerId)) container.releasePointerCapture(e.pointerId); } catch (_) {}
       if (pointers.size > 0) {
         startT = { ...getT() };
         const md = getMidAndDist();
         startMid = { x: md.x, y: md.y };
         startDist = md.dist;
       } else {
+        if (didDrag) {
+          suppressClick = true;
+          clearTimeout(suppressTimer);
+          suppressTimer = setTimeout(() => { suppressClick = false; }, 120);
+        }
         startT = null;
+        downOrigin = null;
+        didDrag = false;
       }
     }
     container.addEventListener("pointerup", release);
@@ -495,7 +543,7 @@
     fanViewport,
     () => ({ tx: state.tx, ty: state.ty, scale: state.scale }),
     (t) => { state.tx = t.tx; state.ty = t.ty; state.scale = t.scale; applyFanTransform(); },
-    { minScale: 0.24, maxScale: 3.6, centerOrigin: true, ignoreSelector: ".fan-wedge" }
+    { minScale: 0.24, maxScale: 3.6, centerOrigin: true }
   );
 
   // =========================================================================
@@ -522,7 +570,7 @@
     classicViewport,
     () => ({ tx: state.ctx, ty: state.cty, scale: state.cscale }),
     (t) => { state.ctx = t.tx; state.cty = t.ty; state.cscale = t.scale; applyClassicTransform(); },
-    { minScale: 0.28, maxScale: 2.6, centerOrigin: false, ignoreSelector: ".classic-card" }
+    { minScale: 0.28, maxScale: 2.6, centerOrigin: false }
   );
 
   function renderClassicTree() {
