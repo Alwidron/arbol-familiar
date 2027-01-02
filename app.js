@@ -1217,18 +1217,21 @@
 
     // Key city labels
     const cities = [
-      { name: "Génova / Savona (Italia)", x: 800, y: 98 },
-      { name: "Huesca", x: 455, y: 124 },
+      { name: "Génova · Liguria (4 linajes)", x: 808, y: 95 },
+      { name: "Cantabria (Campoo)", x: 315, y: 103 },
+      { name: "Valcarca (Huesca)", x: 455, y: 124 },
       { name: "Madrid", x: 355, y: 165 },
-      { name: "Sevilla", x: 252, y: 294 },
-      { name: "Morón", x: 318, y: 326 },
-      { name: "Cortes (Málaga)", x: 344, y: 382 },
+      { name: "Santiponce / Sevilla", x: 248, y: 292 },
+      { name: "Morón", x: 314, y: 326 },
+      { name: "Málaga", x: 382, y: 386 },
+      { name: "Cortes", x: 324, y: 379 },
       { name: "Jerez", x: 248, y: 350 },
       { name: "Sanlúcar", x: 178, y: 346 },
-      { name: "San Fernando", x: 166, y: 392 },
-      { name: "Medina Sidonia", x: 288, y: 384 },
-      { name: "Chiclana", x: 244, y: 414 },
-      { name: "Los Barrios", x: 312, y: 418 }
+      { name: "El Puerto", x: 185, y: 369 },
+      { name: "San Fernando", x: 162, y: 392 },
+      { name: "Medina Sidonia", x: 286, y: 381 },
+      { name: "Chiclana / Conil", x: 234, y: 422 },
+      { name: "Los Barrios", x: 306, y: 416 }
     ];
     cities.forEach((c) => {
       const t = svgEl("text", { x: c.x, y: c.y, fill: "var(--text)", "font-size": 11, "font-weight": 600, "text-anchor": "middle" });
