@@ -1703,23 +1703,23 @@ window.FAMILY_DATA = {
   ],
 
   towns: [
-    { town: "San Fernando (Cádiz)", who: "Vidal, Benzo, Roncero, Rodríguez Lá, Romero Sucino, Estudillo" },
-    { town: "Jerez de la Frontera (Cádiz)", who: "Rodríguez Ábalos, Pastoriza Guisado (corregido desde Sevilla!), Sebastián Romero (Gen 9, 1725)" },
-    { town: "Chiclana de la Frontera (Cádiz)", who: "Leonor Ramos (~1884), Manuela Muñoz Ramos (1926), Pedro Romero Macin[e] (1850)" },
-    { town: "Puerto Real (Cádiz)", who: "Juan Brenes Tocino (1797), Francisca Tocino Guerrero, Francisco de Paula Roncero († 2004)" },
-    { town: "Cádiz (capital)", who: "Manuela Muñoz Ramos († 2005), Andrés Bebelagua (~1750), Manuel Añino Copelo (1778)" },
-    { town: "El Puerto de Santa María (Cádiz)", who: "Antonio Sucino Marín (~1802), Mª Dolores Lanceta Moreno (1800)" },
-    { town: "Sanlúcar de Barrameda (Cádiz)", who: "D. Nicolás Benzo (~1769–1843), D. Antonio Benzo y D.ª Dolores Sánchez" },
-    { town: "Medina Sidonia (Cádiz)", who: "Ana, Isabel y Antonio Terán Estudillo (~1857–62)" },
-    { town: "Los Barrios (Cádiz)", who: "Francisco Roncero Ortega (n. 12/13 dic 1849)" },
-    { town: "Alcalá de los Gazules & Bornos (Cádiz)", who: "Cristóbal Manuel Almagro Corrales (1734), Isabel María Corrales (1707)" },
-    { town: "Conil de la Frontera (Cádiz)", who: "Miguel Brenes Moreno (~1770, Gen 8)" },
-    { town: "Cortes de la Frontera (Málaga)", who: "Cristóbal Almagro (1672) y María Jiménez (1677) — Gen 11, siglo XVII!" },
-    { town: "Morón de la Frontera (Sevilla)", who: "D.ª Mª Encarnación García Aguilar (~1779–1841), D. Simón García y D.ª Gertrudis Aguilar (Gen 8 probada)" },
-    { town: "Sevilla & Estepa", who: "Juana Vidal Benzo († 1885, Hospital Central de la Sangre); Francisco Rodríguez Honorato (Estepa)" },
-    { town: "Madrid", who: "Francisco Vidal (1788, confirmado 1848/1852; pista 1814 Calle de la Cruz Verde, D. Antonio Vidal)" },
-    { town: "Balcarra, Huesca (Aragón)", who: "Antonio Las Roeyal (1791 — origen aragonés del apellido «Las / Lá / Laz»)" },
-    { town: "Génova / Sestri Ponente / Campomorone (Liguria, Italia)", who: "Giuseppe Agnino (1715), Antonio Añino Marcenaro (1739), Francisco Lagóstena Migliona (1782)" }
+    { town: "San Fernando (Cádiz)", who: "Corazón del árbol: Vidal, Benzo, Roncero, Rodríguez Lá, Sánchez Cantos, Estudillo, Romero, Sucino, Lagóstena, Añino, Almagro, Martínez Vila y Bernal (Huerta del Contrabandista, Huerta del Placer, Pago Albenda, Salina Tres Amigos, C/ Real, C/ Alcedo, C/ Amargura, C/ Vidal, C/ Constitución)" },
+    { town: "Génova y Liguria (Italia) · ¡4 linajes!", who: "Sestri Ponente / Génova: Giuseppe Agnino (1715) y Antonio Añino Marcenaro (Testamento 1791) · Gallaneto (Campomorone): Francisco Lagóstena Migliona (1782) · Sanvianzo: Lorenzo Marín (1783, Boda 1843) · San Giorgio di Bavari: Giuseppe Villa / José Vila (1790, Acta 1843) · Más rastro ligur en Bebelagua (Bevilacqua) y Caneva" },
+    { town: "Hermandad de Campoo de Suso (Cantabria)", who: "Migración montañesa (Soto, Santander): Juan Martínez Díez (1756), Antonia Rodríguez Cabanzón (1757) y su hijo Ciriaco Martínez Rodríguez (n. 14 jun 1793 → San Fernando)" },
+    { town: "Valcarca · Binaced (Huesca, Aragón)", who: "Antonio Las Roeyal (n. 1791, citado «Balcarra, Huesca»): origen aragonés del apellido «Las / Laá / Lá / Laz» en San Fernando" },
+    { town: "Madrid", who: "Francisco Vidal (n. ~1788, Villa y Corte de Madrid → Calafate en la Carraca) y pista notarial 1814 de D. Antonio Vidal (Calle de la Cruz Verde)" },
+    { town: "Santiponce y Sevilla", who: "Francisco Bernal García (~1785, Soldado de Dragones de Santiponce — ¡colapso de pedigrí por partida doble en 1843!); Juana Vidal Benzo († 1885, Hospital Central de la Sangre)" },
+    { town: "Morón de la Frontera (Sevilla)", who: "D.ª Mª de la Encarnación García Aguilar (~1779–1841), D. Simón García (campo) y D.ª Gertrudis Aguilar (Gen 8 probada en tinta en 1841)" },
+    { town: "Jerez de la Frontera (Cádiz)", who: "Sebastián Romero y Francisca García (Gen 9 probada, ~1725, campo), Sebastiana Romero García (1751–1841, C/ Merced 20), Domingo Pastoriza y Luisa Guisado (origen corregido desde Sevilla)" },
+    { town: "Sanlúcar de Barrameda (Cádiz)", who: "D. Nicolás Benzo (~1769–1843, pintor) y sus padres según acta original de 1843: D. Antonio Benzo y D.ª Dolores Sánchez (en conflicto con Savona)" },
+    { town: "Medina Sidonia (Cádiz) · Doble puente", who: "Alonso Estudillo (1770, probado natural de Medina en acta de 1842) y los tres hermanos Ana (~1857), Isabel (~1860) y Antonio (~1862) Terán Estudillo" },
+    { town: "El Puerto de Santa María (Cádiz)", who: "Antonio Sucino Marín (~1802) y Mª Dolores Lanceta Moreno (1800), probados naturales de El Puerto en tinta (acta de 1864)" },
+    { town: "Chiclana de la Frontera (Cádiz)", who: "Antonio de Mérida y Rafaela Arriaza (boda 1804), Pedro Romero Macine (n. 1850, llegó a San Fernando ~1860), Leonor Ramos (~1884) y Manuela Muñoz Ramos (n. 1926)" },
+    { town: "Puerto Real y Conil de la Frontera (Cádiz)", who: "Miguel Brenes (Conil, ~1770), Francisca Tocino y Juan Brenes Tocino (Puerto Real, ~1791–1850, probados en tinta); Francisco de Paula Roncero († 2004, Puerto Real)" },
+    { town: "Alcalá de los Gazules y Bornos (Cádiz)", who: "Cristóbal Manuel Almagro Corrales (1734, casado en Alcalá en 1756, Libro 12/37) e Isabel María Corrales (Bornos, ~1707)" },
+    { town: "Málaga y Cortes de la Frontera (Málaga)", who: "Cristóbal Almagro (1672) y María Jiménez (1677, Cortes de la Frontera, Gen 11); María Dolores Lanzetas (Málaga capital, probada en boda de 1843)" },
+    { town: "Los Barrios (Cádiz)", who: "Francisco Roncero Ortega (n. 12/13 dic 1849, dentro del histórico clúster Roncero de exiliados de Gibraltar de 1704)" },
+    { town: "Cádiz (capital)", who: "Andrés Bebelagua (~1750), Manuel Añino Copelo (n. 1778 en Cádiz, probado en defunción de 1851) y Manuela Muñoz Ramos († 2005)" }
   ],
 
   requests: [
@@ -2190,46 +2190,67 @@ window.FAMILY_DATA = {
 
   // Animated migration map coordinates (mapped cleanly to our stylized Iberia + Liguria SVG projection)
   migrations: [
-    { year: 1672, from: "Cortes de la Frontera (Málaga)", to: "Alcalá de los Gazules", x1: 344, y1: 392, x2: 274, y2: 392, branch: "romero", label: "Cristóbal Almagro (1672, Gen 11) y Simón García Almagro (1702) — Cortes → Alcalá de los Gazules" },
-    { year: 1715, from: "Génova (Liguria, Italia)", to: "San Fernando", x1: 812, y1: 115, x2: 218, y2: 384, branch: "romero", label: "Giuseppe Agnino (1715) y Antonio Añino Marcenaro (Sestri Ponente, Génova → Isla de León)" },
-    { year: 1725, from: "Jerez de la Frontera", to: "Jerez de la Frontera", x1: 235, y1: 358, x2: 235, y2: 358, branch: "roncero", label: "Sebastián Romero y Francisca García (Gen 9 probada, Jerez)" },
-    { year: 1769, from: "Sanlúcar de Barrameda", to: "San Fernando", x1: 210, y1: 352, x2: 218, y2: 384, branch: "vidal", label: "D. Nicolás Benzo (Sanlúcar → Calle de Vidal nº 19, San Fernando)" },
-    { year: 1778, from: "Morón de la Frontera", to: "San Fernando", x1: 292, y1: 326, x2: 218, y2: 384, branch: "vidal", label: "Mª de la Encarnación García Aguilar (Morón → San Fernando)" },
-    { year: 1782, from: "Génova (Liguria, Italia)", to: "San Fernando", x1: 815, y1: 118, x2: 218, y2: 384, branch: "romero", label: "Francisco Lagóstena Migliona (Gallaneto, Génova → San Fernando, pista Sucino)" },
-    { year: 1788, from: "Madrid", to: "San Fernando", x1: 355, y1: 178, x2: 218, y2: 384, branch: "vidal", label: "Francisco Vidal (natural de Madrid → Calafate en la Carraca)" },
-    { year: 1791, from: "Huesca (Aragón)", to: "San Fernando", x1: 455, y1: 138, x2: 218, y2: 384, branch: "roncero", label: "Antonio Las Roeyal (Balcarra, Huesca → San Fernando · origen del apellido «Lá»)" },
-    { year: 1849, from: "Los Barrios", to: "Jerez de la Frontera", x1: 274, y1: 405, x2: 235, y2: 358, branch: "roncero", label: "Francisco Roncero Ortega (Los Barrios → Jerez)" },
-    { year: 1875, from: "Medina Sidonia", to: "San Fernando", x1: 256, y1: 386, x2: 218, y2: 384, branch: "vidal", label: "Ana e Isabel Terán Estudillo (Medina Sidonia → San Fernando)" },
-    { year: 1881, from: "Jerez de la Frontera", to: "San Fernando", x1: 235, y1: 358, x2: 218, y2: 384, branch: "roncero", label: "Francisco Roncero y Concepción Rodríguez Pastoriza se mudan a Calle Real #1" },
-    { year: 1885, from: "San Fernando", to: "Sevilla", x1: 218, y1: 384, x2: 252, y2: 308, branch: "vidal", label: "Juana Vidal Benzo († 15 mar 1885, Hospital Central de la Sangre)" },
-    { year: 1919, from: "Chiclana de la Frontera", to: "San Fernando", x1: 229, y1: 396, x2: 218, y2: 384, branch: "munoz", label: "Leonor Ramos y Manuel/Pascual Muñoz (Barbero) en C/ Constitución #302" },
+    { year: 1672, from: "Cortes de la Frontera (Málaga)", to: "Alcalá de los Gazules", x1: 322, y1: 392, x2: 274, y2: 392, branch: "romero", label: "Cristóbal Almagro (1672, Gen 11) y Simón García Almagro (1702) — Cortes de la Frontera → Alcalá de los Gazules (boda 1756)" },
+    { year: 1715, from: "Génova (Liguria, Italia)", to: "San Fernando", x1: 806, y1: 114, x2: 218, y2: 384, branch: "romero", label: "Linaje genovés #1: Giuseppe Agnino (1715) y Antonio Añino Marcenaro (República de Génova → Isla de León, Testamento 1791)" },
+    { year: 1725, from: "Jerez de la Frontera", to: "Jerez de la Frontera", x1: 235, y1: 358, x2: 235, y2: 358, branch: "roncero", label: "Sebastián Romero y Francisca García (Gen 9 probada en tinta, campiña de Jerez)" },
+    { year: 1769, from: "Sanlúcar de Barrameda", to: "San Fernando", x1: 210, y1: 352, x2: 218, y2: 384, branch: "vidal", label: "D. Nicolás Benzo (Sanlúcar → Calle de Vidal nº 19, San Fernando, pintor)" },
+    { year: 1770, from: "Medina Sidonia", to: "San Fernando", x1: 256, y1: 386, x2: 218, y2: 384, branch: "vidal", label: "Alonso Estudillo (Medina Sidonia → San Fernando, casado con Joaquina Bevelagua; probado en tinta en 1842)" },
+    { year: 1778, from: "Morón de la Frontera", to: "San Fernando", x1: 292, y1: 326, x2: 218, y2: 384, branch: "vidal", label: "D.ª Mª de la Encarnación García Aguilar (Morón → San Fernando, hija de D. Simón García y D.ª Gertrudis Aguilar)" },
+    { year: 1782, from: "Gallaneto, Génova (Italia)", to: "San Fernando", x1: 814, y1: 118, x2: 218, y2: 384, branch: "romero", label: "Linaje genovés #2: Francisco Lagóstena Migliona (Gallaneto, Génova → Huerta del Contrabandista, San Fernando)" },
+    { year: 1783, from: "Sanvianzo, Génova (Italia)", to: "San Fernando", x1: 822, y1: 122, x2: 218, y2: 384, branch: "romero", label: "Linaje genovés #3: Lorenzo Marín (Sanvianzo, Génova → San Fernando, probado en boda de 1843)" },
+    { year: 1785, from: "Santiponce (Sevilla)", to: "San Fernando", x1: 248, y1: 304, x2: 218, y2: 384, branch: "romero", label: "Francisco Bernal García (Soldado de Dragones, Santiponce → San Fernando; antepasado por partida doble / colapso de pedigrí)" },
+    { year: 1788, from: "Madrid", to: "San Fernando", x1: 355, y1: 178, x2: 218, y2: 384, branch: "vidal", label: "Francisco Vidal (Villa y Corte de Madrid → Calafate en el Arsenal de la Carraca)" },
+    { year: 1790, from: "San Giorgio di Bavari, Génova", to: "San Fernando", x1: 828, y1: 114, x2: 218, y2: 384, branch: "romero", label: "Linaje genovés #4: Giuseppe Villa / José Vila (San Giorgio di Bavari, Génova → San Fernando, probado en acta de 1843)" },
+    { year: 1790, from: "Málaga", to: "San Fernando", x1: 368, y1: 388, x2: 218, y2: 384, branch: "romero", label: "María Dolores Lanzetas (Málaga → San Fernando, esposa del genovés Lorenzo Marín)" },
+    { year: 1791, from: "Valcarca, Huesca (Aragón)", to: "San Fernando", x1: 455, y1: 138, x2: 218, y2: 384, branch: "roncero", label: "Antonio Las Roeyal (Valcarca, Huesca → San Fernando · origen aragonés del apellido «Laá / Lá / Laz»)" },
+    { year: 1791, from: "Conil y Puerto Real", to: "San Fernando", x1: 238, y1: 407, x2: 218, y2: 384, branch: "roncero", label: "Miguel Brenes (Conil) y Juan Brenes Tocino (Puerto Real → San Fernando, probado en defunción de 1850)" },
+    { year: 1793, from: "Campoo de Suso (Cantabria)", to: "San Fernando", x1: 315, y1: 118, x2: 218, y2: 384, branch: "romero", label: "Migración montañesa: Ciriaco Martínez Rodríguez (Soto, Hermandad de Campoo de Suso, Cantabria → San Fernando)" },
+    { year: 1802, from: "El Puerto de Santa María", to: "San Fernando", x1: 218, y1: 369, x2: 218, y2: 384, branch: "romero", label: "Antonio Sucino Marín y Mª Dolores Lanceta Moreno (El Puerto de Santa María → San Fernando, probados en acta de 1864)" },
+    { year: 1849, from: "Los Barrios", to: "Jerez de la Frontera", x1: 274, y1: 405, x2: 235, y2: 358, branch: "roncero", label: "Francisco Roncero Ortega (Los Barrios → Jerez de la Frontera → San Fernando)" },
+    { year: 1860, from: "Chiclana de la Frontera", to: "San Fernando", x1: 229, y1: 396, x2: 218, y2: 384, branch: "romero", label: "Pedro Romero Macine (Chiclana → San Fernando hacia 1860 con ~10 años; 44 años residente en 1904)" },
+    { year: 1874, from: "Medina Sidonia", to: "San Fernando", x1: 256, y1: 386, x2: 218, y2: 384, branch: "vidal", label: "Ana, Isabel y Antonio Terán Estudillo (Medina Sidonia → San Fernando; Ana con 20 años de residencia en 1894)" },
+    { year: 1881, from: "Jerez de la Frontera", to: "San Fernando", x1: 235, y1: 358, x2: 218, y2: 384, branch: "roncero", label: "Francisco Roncero y Concepción Rodríguez Pastoriza se instalan en Calle Real nº 1" },
+    { year: 1885, from: "San Fernando", to: "Sevilla", x1: 218, y1: 384, x2: 252, y2: 308, branch: "vidal", label: "Juana Vidal Benzo († 15 mar 1885, Hospital Central de la Sangre, Sevilla)" },
+    { year: 1919, from: "Chiclana de la Frontera", to: "San Fernando", x1: 229, y1: 396, x2: 218, y2: 384, branch: "munoz", label: "Leonor Ramos y Manuel/Pascual Muñoz (Barbero) en Calle Constitución nº 302" },
     { year: 1926, from: "Chiclana de la Frontera", to: "Cádiz", x1: 229, y1: 396, x2: 204, y2: 382, branch: "munoz", label: "Manuela Muñoz Ramos (n. Chiclana 1926 · † Cádiz 2005)" },
     { year: 2004, from: "San Fernando", to: "Puerto Real", x1: 218, y1: 384, x2: 226, y2: 374, branch: "roncero", label: "Francisco de Paula Roncero Rodríguez (San Fernando → Puerto Real)" }
   ],
 
-  // Narrative book chapters for the Story ("Historia") view
+  // Narrative book chapters for the Story ("Historia") view — rewritten after 12 rounds of primary manuscript audits (30 documents, 1791–1924)
   chapters: [
     {
+      num: "Prólogo",
+      title: "Todos los caminos desembocaron en la Isla de León",
+      span: "1672 – 2020",
+      branch: "vidal",
+      docId: "doc-1791-testamento-anino",
+      paragraphs: [
+        "Si miras este árbol desde arriba, lo que sorprende no es solo que casi todas sus ramas acaben echando raíces en San Fernando, sino desde cuántos rincones de Europa y de España tuvieron que viajar tus antepasados para coincidir en la misma isla gaditana. En doce rondas de auditoría directa sobre 30 manuscritos originales (1791–1924), el rastro documental ha dibujado un mapa inesperado: cuatro linajes distintos llegados desde las aldeas de la República de Génova (Sestri Ponente, Gallaneto, Sanvianzo y San Giorgio di Bavari), un emigrante montañés bajado desde las montañas de Cantabria (Soto, Hermandad de Campoo de Suso), un antepasado aragonés venido desde Valcarca (Huesca), un calafate natural de la Villa y Corte de Madrid, un soldado de caballería de Dragones nacido junto a las ruinas de Itálica en Santiponce, y generaciones de familias andaluzas procedentes de Jerez, Sanlúcar, Morón, Medina Sidonia, Chiclana, Conil, Puerto Real, El Puerto de Santa María, Los Barrios, Málaga y Cortes de la Frontera.",
+        "Cada dato de esta crónica distingue con rigor entre lo que ya está probado en tinta original —leyendo actas de bautismo, matrimonios, defunciones, padrones y protocolos notariales— y los puentes que siguen etiquetados como pistas hasta que lleguen los certificados literales del siglo XX ya solicitados a los Registros Civiles. Porque en genealogía seria, una duda bien nombrada vale mucho más que una certeza inventada."
+      ]
+    },
+    {
       num: "Capítulo I",
-      title: "De Madrid y Sanlúcar al Arsenal de la Carraca: los Vidal, Benzo y Estudillo",
+      title: "Astilleros, salinas y zapateros: los Vidal, Benzo, Terán y Estudillo",
       span: "1750 – 1990",
       branch: "vidal",
       docId: "doc-1841-encarnacion",
       paragraphs: [
-        "La rama paterna se ancla en los astilleros de la Bahía de Cádiz. En la Calle de Vidal nº 19 de San Fernando vivieron el pintor sanluqueño D. Nicolás Benzo (~1769–1843) y la moronense D.ª María de la Encarnación García Aguilar (~1779–1841), padres de nueve hijos. Leer sus defunciones originales en tinta probó directamente a los padres de Encarnación en Gen 8 (D. Simón García y D.ª Gertrudis Aguilar, de Morón) y destapó un conflicto fascinante: el acta de 1843 de Nicolás nombra como padres a D. Antonio Benzo y D.ª Dolores Sánchez (de Sanlúcar), poniendo en revisión la vieja hipótesis sin fuentes de Savona (Italia).",
-        "Desde la Villa y Corte de Madrid llegó Francisco Vidal (n. ~1788), documentado como Calafate en el Arsenal de la Carraca (1846), Propietario (1848) y Albañil (1852). En 1814 aparece una pista notarial extraordinaria: Don Francisco Vidal, casado, y su hermano Manuel Vidal firman un poder como únicos herederos de su difunto padre D. Antonio Vidal para cobrar 500 pesos fuertes sobre una casa en la madrileña Calle de la Cruz Verde (tras descartar un homónimo de 1849 por la paga de Tocas de su viuda).",
-        "Su hijo Juan Vidal Soler casó en abril de 1846 con Margarita Benzo García (~1826), pero murió joven de tisis pulmonar en 1851 en el Patio de Picolo. Su hijo Ramón Francisco (1848) y su nieto Juan Vidal Terán (1884) trabajaron como barqueros; Juan aprendió a leer de adulto, casó con Carmen Sánchez Estudillo —cuya candidata de padres (Antonio Sánchez Cantos × María Estudillo Huertas) abre la rama hasta 1750 con el apellido italiano Bebelagua (Bevilacqua)— y fueron padres de Encarnación (1914) y José Vidal Sánchez (1919–1990)."
+        "Tu rama paterna respira mar, astilleros y salinas. En la Calle de Vidal nº 19 de San Fernando vivieron a comienzos del siglo XIX el pintor sanluqueño D. Nicolás Benzo (~1769–1843) y la moronense D.ª María de la Encarnación García Aguilar (~1779–1841), padres de nueve hijos. Leer sus defunciones originales en tinta probó directamente a los padres de Encarnación en Generación 8 (D. Simón García, del campo, y D.ª Gertrudis Aguilar, ambos de Morón) y destapó una lección clave de auditoría: mientras el árbol de internet atribuía a Nicolás un padre de Savona (Italia) con cero fuentes y cero notas, su propia defunción de 1843 —firmada por su hijo Luis— nombra en tinta a D. Antonio Benzo y D.ª Dolores Sánchez, ambos de Sanlúcar de Barrameda.",
+        "Desde Madrid llegó Francisco Vidal (n. ~1788), documentado en tinta como Calafate en el Arsenal de la Carraca (1846), Propietario (1848) y Albañil (1852). Un protocolo notarial de 1814 ante el escribano de la Real Armada conserva una pista fascinante: Don Francisco Vidal, casado, y su hermano Manuel Vidal otorgan poder como herederos de su difunto padre D. Antonio Vidal para reclamar 500 pesos fuertes sobre una casa en la madrileña Calle de la Cruz Verde (tras descartar a un homónimo de la Armada fallecido 35 años después). Su hijo Juan Vidal Soler casó en abril de 1846 con Margarita Benzo García, pero murió muy joven de tisis pulmonar en 1851 en el Patio de Picolo.",
+        "Su hijo Ramón Francisco Vidal Benzo (n. 1848, barquero y jornalero) casó entre 1874 y 1880 con Ana Terán Estudillo, llegada hacia 1874 desde Medina Sidonia (donde también nacieron sus hermanos Isabel y Antonio Terán Estudillo; ya viuda, Ana vivía en Calle Alcedo nº 9, a cuatro puertas de su hermana Isabel en Alcedo nº 1). Su hijo Juan Vidal Terán (n. 1884, barquero, que aprendió a leer de adulto) casó con Carmen Sánchez Estudillo y fueron padres de Encarnación (1914) y José Vidal Sánchez (1919–1990). En la rama materna de Carmen, los padrones originales ya han retratado al zapatero alfabetizado Antonio Sánchez Cantos (Casa nº 20 en 1894, mudado a Calle Real en 1895), a su madre viuda Rafaela Cantos Carmona (Calle Amargura nº 6 en 1889), al salinero Diego Estudillo Ortiz (Casa nº 22 en 1885) y, en tinta de 1842, a Alonso Estudillo —también natural de Medina Sidonia— casado con Joaquina Bevelagua (del italiano Bevilacqua)."
       ]
     },
     {
       num: "Capítulo II",
-      title: "De la campiña de Jerez y los Pirineos de Huesca a San Fernando: Roncero, Pastoriza y Lá",
+      title: "De la campiña de Jerez, Gibraltar y los Pirineos de Huesca a la Isla: Roncero, Pastoriza y Laá",
       span: "1725 – 2004",
       branch: "roncero",
       docId: "doc-1841-sebastiana",
       paragraphs: [
-        "El rastro primario probado más antiguo del archivo nos lleva a la campiña de Jerez de la Frontera hacia 1725: allí nacieron Sebastián Romero y Francisca García, trabajadores del campo cuya hija Sebastiana Romero García vivió cerca de noventa años (1751–1841) en la Calle de la Merced nº 20. Sus descendientes enlazaron con Domingo Pastoriza y Luisa Guisado —a quienes las actas originales de 1846 y 1852 devolvieron su verdadero origen jerezano frente al error «Sevilla» del árbol.",
-        "En 1881, María de la Concepción Rodríguez Pastoriza y Francisco Roncero Ortega (natural de Los Barrios, empleado) se instalaron en la Calle Real nº 1 de San Fernando. Su hijo Romualdo Roncero Rodríguez (n. 22 may 1881) casó con Rosario Rodríguez Lá, hija de jornaleros alfabetizados y nieta de Santiago Lá Baronil y Gerónima Brenes Barea (Casa nº 3 y 4 en 1885–86). La auditoría resolvió el enigma del rarísimo apellido «Lá / Laz»: vino desde Balcarra (Huesca, Aragón) con Antonio Las Roeyal (n. 1791), mientras los Brenes Tocino procedían de Puerto Real y Conil."
+        "El rastro primario probado de forma directa más antiguo de todo el archivo nos lleva a la campiña de Jerez de la Frontera hacia 1725: allí nacieron Sebastián Romero y Francisca García, trabajadores del campo cuya hija Sebastiana Romero García vivió cerca de noventa años (1751–1841) en la Calle de la Merced nº 20. Sus descendientes enlazaron con Domingo Pastoriza y Luisa Guisado —a quienes las actas originales de 1846 y 1852 devolvieron su verdadero origen jerezano frente al error «Sevilla» que arrastraba el árbol.",
+        "Su nieta María de la Concepción Rodríguez Pastoriza casó con Francisco Roncero Ortega (n. 12/13 dic 1849 en Los Barrios, perteneciente al gran tronco histórico de los Roncero asentados allí tras el éxodo de Gibraltar de 1704). Instalados en la Calle Real nº 1 de San Fernando como familia de empleados alfabetizados, fueron padres de Francisco, Luisa, Romualdo (n. 22 may 1881) y Concepción — aclarando la auditoría que el pequeño Rafael (1898) era en realidad su nieto, hijo de Luisa.",
+        "Romualdo Roncero Rodríguez casó con Rosario Rodríguez Lá, hija del jornalero alfabetizado Francisco Rodríguez Fernández y de María Lá Brenes (retratados en tinta en los padrones de 1885–86 y 1894). Tras el rarísimo apellido «Lá / Laz / Laá» se escondía una historia doble: por línea paterna vino desde Valcarca («Balcarra», municipio de Binaced, Huesca, Aragón) con Antonio Las Roeyal (1791), cuyos hijos Santiago, José María y Cristóbal Laá Baronil trabajaron junto a la Salina Tres Amigos en Extramuros Sur; por línea materna, la defunción original de 1850 de Juan Brenes Tocino probó en tinta sus raíces en Puerto Real y Conil de la Frontera."
       ]
     },
     {
@@ -2239,19 +2260,20 @@ window.FAMILY_DATA = {
       branch: "munoz",
       docId: "doc-1919-munoz-ramos",
       paragraphs: [
-        "Partiendo únicamente de la memoria familiar —Manuel Muñoz, barbero fallecido antes de 1956, y Leonor Ramos, fallecida hacia 1972, padres de Manuela Muñoz Ramos (Chiclana, 1926 – Cádiz, 2005) y de su hermana mayor Isabel—, la auditoría de padrones localizó su vivienda exacta en la Calle Constitución nº 302 de San Fernando (1919–1924).",
-        "En aquel folio manuscrito aparecen el oficio de barbero, Leonor Ramos (natural de Chiclana) y la pequeña Isabel (3 años, nacida en Chiclana), anotado en tinta como «Pascual Muñoz». Tras comprobar con controles que Chiclana no tiene padrones ni registros indexados en FamilySearch, el certificado literal de 1926 ya solicitado al Registro Civil de Chiclana será la llave que abra sus generaciones anteriores."
+        "Esta es la rama que mejor demuestra el valor de escuchar primero a la memoria familiar. Sin un solo registro previo en internet, partimos únicamente de lo que recordaba tu padre: sus abuelos fueron Manuel Muñoz (barbero, fallecido antes de 1956) y Leonor Ramos (fallecida hacia 1972), padres de Manuela Muñoz Ramos (Chiclana, 1926 – Cádiz, 2005) y de su hermana mayor Isabel.",
+        "Cruzando los padrones manuscritos de San Fernando de 1919–1924 dimos con su domicilio exacto en la Calle Constitución nº 302: allí constan el oficio de barbero, Leonor Ramos (35 años, natural de Chiclana) y la pequeña Isabel (3 años, nacida en Chiclana), aunque el padre fue inscrito en tinta como «Pascual Muñoz» (posible nombre compuesto o error de padrón). Con Chiclana sin registros del siglo XX indexados en FamilySearch, el certificado literal de nacimiento de Manuela (1926) ya solicitado al Registro Civil de Chiclana será la llave definitiva que abrirá esta rama hacia el siglo XIX."
       ]
     },
     {
       num: "Capítulo IV",
-      title: "Vecinos puerta con puerta en 1904 y la saga genovesa hasta 1672: Romero y Sucino",
+      title: "Cuatro linajes genoveses, un montañés cántabro y un colapso de pedigrí: Romero, Sucino y Bernal",
       span: "1672 – 2020",
       branch: "romero",
-      docId: "doc-1904-romero-sucino",
+      docId: "doc-1843-angela-vila-bernal",
       paragraphs: [
-        "La historia más entrañable del archivo surgió al leer el padrón de San Fernando de 1904 (img 374): en la Casa nº 177 vivía el hortelano Juan Antonio Sucino Lagóstena con Ana Martínez Vila y su hija Ángeles (6 años, ~1898); literalmente en la puerta de al lado, Casa nº 178, vivía Pedro Romero Macin[e] (de Chiclana) con María Bernal Marín y sus hijos —incluyendo a Rafael Romero Bernal (7 años, nacido en marzo de 1897) y su hermano mayor José (1876).",
-        "A la espera de que el certificado literal de 1928 de María del Carmen Romero Sucino (1928–2020) confirme formalmente el salto de generación, la rama Sucino–Lagóstena–Añino–Almagro está respaldada en FamilySearch por decenas de padrones y protocolos notariales de Cádiz (cc=1918906), remontándose a la Riviera de Génova (Gallaneto y Sestri Ponente, 1715–1782, con La Huerta del Contrabandista en San Fernando) y hasta el siglo XVII en Cortes de la Frontera (Cristóbal Almagro y María Jiménez, 1672, Generación 11)."
+        "La gran revelación de las rondas 6 a 12 ha sido el universo hortelano de los pagos rurales de San Fernando. En el padrón de 1904 (img 374) aparecieron viviendo literalmente pared con pared el hortelano Juan Antonio Sucino Lagóstena y Ana Martínez Vila con su hija Ángeles (6 años, Casa nº 177) y Pedro Romero Macine —llegado niño desde Chiclana hacia 1860— junto a María Bernal Marín y sus siete hijos, entre ellos el pequeño Rafael Romero Bernal (7 años, Casa nº 178).",
+        "Al tirar hacia atrás en tinta original —a la espera de que el literal de 1928 de María del Carmen Romero Sucino selle formalmente el salto de generación— emergió una auténtica epopeya mediterránea y peninsular: en 1791, bajo el sello real de Carlos IV, el genovés Antonio Añino dictaba testamento enfermo en cama firmando de su puño y letra «Antonio Agnino» (probando hasta la Generación 10 a sus padres Josef y María Marcenara); en 1843 y 1869, su yerno Francisco Lagóstena, natural de Gallaneto (Génova), recibía al notario a los 86 años en su Huerta del Contrabandista ó del Redondito; en 1864, Rafael Sucino y María Lagóstena criaban a sus hijos en la Huerta del Placer enlazando con los Sucino y Lanceta de El Puerto de Santa María; y las notas parroquiales de la Iglesia Mayor y Alcalá de los Gazules (1756) aclararon el viejo conflicto de 1842 sobre la línea Almagro, cuya pista llega hasta Cortes de la Frontera en 1672 (Generación 11).",
+        "Pero el golpe de efecto final llegó al leer dos manuscritos de 1843 en la rama materna: por el lado de Ana Martínez Vila (Pago Albenda) subimos hasta Soto, en la Hermandad de Campoo de Suso (Cantabria, 1793, migración montañesa de los Martínez Rodríguez) y hasta un cuarto linaje genovés —Giuseppe Villa / José Vila, de San Giorgio di Bavari (Génova)— además de Lorenzo Marín (Sanvianzo, Génova) y María Lanzeta (Málaga). Y, sorprendentemente, tanto Joaquín Bernal Ruiz (candidato de la rama Romero–Bernal) como Ana Bernal Ruiz (rama Sucino–Martínez–Vila) resultaron ser hermanos, ambos hijos del mismo Soldado de Dragones nacido en Santiponce (Sevilla), Francisco Bernal, y de Micaela Ruiz: un colapso de pedigrí probado en tinta que explica por qué ambas familias compartieron pago, vecindario e historia durante generaciones."
       ]
     }
   ]
