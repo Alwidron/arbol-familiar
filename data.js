@@ -48,7 +48,7 @@ window.FAMILY_DATA = {
       fsSourcesCount: null,
       notes: [
         "Persona raíz de la historia familiar (versión pública anonimizada: las personas vivas no muestran nombre ni fechas).",
-        "Bajo la metodología paper-trail, no se realiza investigación sobre personas vivas."
+        "Por respeto a la privacidad, no se realiza investigación sobre personas vivas."
       ],
       timeline: [],
       sources: []
@@ -120,7 +120,7 @@ window.FAMILY_DATA = {
       gapReason: "Certificado literal de nacimiento/defunción solicitado al Registro Civil de San Fernando el 1 ene 2027 (correo enviado) para probar sus padres y confirmar los abuelos maternos (candidatos Antonio Sánchez [Cantos|Castro] y María Estudillo Huerta).",
       summary: "Eslabón clave de la rama Vidal: su acta de 1919 probará toda la ascendencia hasta 1748.",
       anecdotes: [
-        "Durante la auditoría del padrón de 1914 (004988694/363) apareció su hermana mayor hasta ahora desconocida: Encarnación Vidal Sánchez, nacida el 1 de abril de 1914 (5 años antes que José)."
+        "Al revisar el padrón manuscrito de 1914 apareció su hermana mayor hasta ahora desconocida: Encarnación Vidal Sánchez, nacida el 1 de abril de 1914 (5 años antes que José)."
       ],
       notes: [
         "Fechas registradas: 1919–1990 en San Fernando.",
@@ -465,7 +465,7 @@ window.FAMILY_DATA = {
       summary: "Abuelo materno de la madre (pista oral familiar); fallecido alrededor de 1989.",
       anecdotes: [
         "¡Historia de vecinos puerta con puerta! En el padrón de San Fernando de 1904 (004988691/374), Rafael Romero Bernal (7 años) vivía en la Casa nº 178 y su futura esposa Ángela Sucino (6 años) vivía literalmente al lado, en la Casa nº 177.",
-        "En 1914–1919 existía otro Rafael Romero Bernal casi exacto en San Fernando (hijo de Ana Bernal Marín); la auditoría permitió separarlos para no mezclar familias."
+        "En 1914–1919 vivía otro Rafael Romero Bernal casi homónimo en San Fernando (hijo de Ana Bernal Marín); el contraste de los padrones permitió separarlos con claridad."
       ],
       notes: ["En ~1918–19 (KNLW-T8G, 004988694/970) Rafael Romero Bernal sigue soltero con su madre viuda María Bernal Marín (62) — ¡cuidado: existe OTRO homónimo en img 384 hijo de Ana Bernal Marín!", "Confirmar vínculo con el literal de 1928."],
       timeline: [{ year: "~1989", text: "Fallece alrededor de 1989.", meta: "Memoria familiar — sin acta todavía" }],
@@ -613,12 +613,12 @@ window.FAMILY_DATA = {
       children: ["COL-FRA-1875", "COL-LUI-1876", "P71J-YBZ", "COL-CON-1882"],
       fsSourcesCount: 8,
       hasAlert: true,
-      alertSummary: "AUDITORÍA 1868–1874 COMPLETADA: el hospital de 1869 (Vicente y Ana, Carrero, de Jerez) y Quintas 1874 #4 (Calle Molineros) son de «Romero», NO Roncero; Quintas 1868 (Calle Molineros 24) probablemente también. Los libros de Los Barrios no están digitalizados en línea.",
+      alertSummary: "Contraste documental 1868–1874: el ingreso hospitalario de 1869 (Vicente y Ana, carrero de Jerez) y las Quintas de 1874 (Calle Molineros) pertenecían a un homónimo («Romero», no Roncero). Los libros de Los Barrios requieren consulta directa en archivo.",
       gapReason: "Padres aún por documentar; defunción (1899–1904) solicitada al Registro Civil de San Fernando.",
       summary: "Natural de Los Barrios, pasó por Jerez (quintas 1868/1874) y se mudó a San Fernando hacia 1880–81 como empleado.",
       anecdotes: [
         "Durante años tuvo colgado como «hijo» a Rafael (1898), con una brecha imposible de 16 años; leer el padrón manuscrito de 1899 (Casa nº 6) resolvió el misterio: Rafael era en realidad su nieto, hijo de su hija Luisa.",
-        "La auditoría demostró que el ingreso hospitalario de 1869 en Jerez por oftalmía granulosa y la quinta de 1874 pertenecían a otro hombre (Francisco Romero Ortega, carrero de Jerez)."
+        "El contraste de las actas originales demostró que el ingreso hospitalario de 1869 en Jerez por oftalmía granulosa y la quinta de 1874 pertenecían a otro hombre (Francisco Romero Ortega, carrero de Jerez)."
       ],
       notes: [
         "Su migración: Los Barrios (1849) → Jerez de la Frontera (donde nacieron Francisco 1875, Luisa 1876 y Concepción 1882) → San Fernando (~1880–81).",
@@ -1661,7 +1661,7 @@ window.FAMILY_DATA = {
       title: "Raíces italianas en Liguria: Lagóstena (Campomorone) y Añino (Sestri Ponente)",
       status: "probable",
       statusLabel: "Protocolos",
-      detail: "Mientras Savona en los Benzo entró en conflicto con el acta de 1843, la auditoría confirmó que la rama materna candidata Sucino–Lagóstena sí tiene sólido respaldo en protocolos notariales de Cádiz (cc=1918906) para Francisco Lagóstena Migliona (1782, Gallaneto, Génova, 38 fuentes) y Antonio Añino Marcenaro (1739, Sestri Ponente, Génova, 12 fuentes)."
+      detail: "Mientras el origen en Savona de los Benzo entró en conflicto con el acta de 1843, los protocolos notariales de Cádiz y actas originales de San Fernando sí prueban cuatro linajes genoveses en la rama materna: Antonio Añino (Testamento de 1791), Francisco Lagóstena (Gallaneto, 1843 y 1869), Lorenzo Marín (Sanvianzo, 1843) y José Vila (San Giorgio di Bavari, ~1844 y 1850)."
     },
     {
       title: "Discrepancia 1846 vs 1848: abuela materna de Ramón Vidal",
@@ -1889,7 +1889,7 @@ window.FAMILY_DATA = {
       branch: "romero",
       grade: "proven",
       peopleIds: ["KNR4-7SG", "L8WP-J54"],
-      whyItMatters: "Hallazgo crítico de auditoría: aunque coincide fecha (9 may 1842), edad (65) y estado (casada), nombra como padres a «Ant.º Almagro y Mª García» sin pariente firmante, poniendo en revisión la cadena sin fuentes hasta Cortes de la Frontera (1672).",
+      whyItMatters: "Contraste curioso: aunque coincide fecha (9 may 1842), edad (65) y estado (casada), el parte municipal sin pariente firmante anotó «Ant.º Almagro y Mª García»; los libros parroquiales (Iglesia Mayor y Alcalá de los Gazules, 1756) respaldan a Cristóbal Almagro y Mª Josefa Rodríguez.",
       transcription: "«S.n Fern.do 9 de Mayo de 1842, hoy ha muerto Maria Almagro, nat.l de esta Ciudad, edad 65 a.s, Casada, pulmonia, no testó, vivia Calle de Caserones nº 2... Padres: Ant.o Almagro, nat.l de S.n Fern.do, Hortelano, y Mª Garcia, n.l de S.n Fern.do. — No tiene pariente q.e firme.»"
     },
     {
