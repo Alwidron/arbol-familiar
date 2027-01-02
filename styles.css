@@ -194,6 +194,9 @@ html, body {
 
 .fan-wedge {
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   transition: opacity 0.25s ease, filter 0.2s ease, transform 0.25s ease;
 }
 .fan-wedge:hover path { filter: brightness(0.95); }
@@ -509,6 +512,7 @@ html, body {
   border: 1px solid var(--border); border-left: 4px solid var(--border-strong);
   background: var(--surface); color: var(--text);
   border-radius: 10px; padding: 8px 10px; cursor: pointer; text-align: left;
+  touch-action: none; user-select: none; -webkit-user-select: none;
   box-shadow: var(--shadow-pill); transition: opacity 0.2s, transform 0.15s, border-color 0.15s;
 }
 .classic-card:hover { transform: translateY(-1px); border-color: var(--border-strong); }
